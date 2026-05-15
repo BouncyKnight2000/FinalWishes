@@ -1,19 +1,19 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useAuthContext } from "./AuthContext";
-// import { ForgotPasswordScreen } from "./screens/ForgotPassword";
-// import { HomeScreen } from "./screens/HomeScreen";
-// import { OnboardingScreen } from "./screens/Onboarding";
-// import { RegisterScreen } from "./screens/Register";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
+import { AuthScreen } from "./Screens/AuthScreen";
+import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
+import { VerifyOTPScreen } from "./Screens/VerifyOTPScreen";
+import { ResetPasswordScreen } from "./Screens/ResetPasswordScreen";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
     Onboarding: undefined;
-    // Login: undefined;
-    //     Register: undefined;
-    //     ForgotPassword: undefined;
-    //     VerifyOTP: undefined;
+    Auth: undefined;
+    ForgotPassword: undefined;
+    VerifyOTP: undefined;
+    ResetPassword: undefined;
 };
 
 const Auth = createNativeStackNavigator<AuthStackParamList>();
@@ -21,9 +21,10 @@ const Auth = createNativeStackNavigator<AuthStackParamList>();
 const AuthStack = () => (
     <Auth.Navigator id="auth" screenOptions={{ headerShown: false }}>
         <Auth.Screen name="Onboarding" component={OnboardingScreen} />
-        {/* //         <Auth.Screen name="Login" component={LoginScreen} /> */}
-        {/* //         <Auth.Screen name="Register" component={RegisterScreen} /> */}
-        {/* //         <Auth.Screen name="ForgotPassword" component={ForgotPasswordScreen} /> */}
+        <Auth.Screen name="Auth" component={AuthScreen} />
+        <Auth.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+        <Auth.Screen name="VerifyOTP" component={VerifyOTPScreen} />
+        <Auth.Screen name="ResetPassword" component={ResetPasswordScreen} />
     </Auth.Navigator>
 )
 
