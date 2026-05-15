@@ -4,34 +4,34 @@ import { Image } from "expo-image";
 import { Dimensions, FlatList, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Images } from "../image";
-
+ 
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../AppNavigator';
-
+ 
 const { width, height } = Dimensions.get('window');
-
+ 
 const ITEM_WIDTH = width * 0.75;
 const ITEM_SPACING = 20;
 const SNAP_INTERVAL = ITEM_WIDTH + ITEM_SPACING;
-
+ 
 // Infinite loop data
 const actualData = [1, 2, 3];
 const data = Array.from({ length: 300 }, (_, i) => actualData[i % 3]);
 const INITIAL_INDEX = 150; // Start in the middle
-
+ 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Onboarding'>;
-
+ 
 export const OnboardingScreen = ({ navigation }: Props) => {
     const [fontsLoaded] = useFonts({
         BreeSerif_400Regular,
         Inter_400Regular,
         Inter_600SemiBold,
     });
-
+ 
     if (!fontsLoaded) {
         return null;
     }
-
+ 
     const getItemLayout = (_: any, index: number) => {
         const paddingLeft = (width - ITEM_WIDTH - 60) / 2;
         return {
@@ -40,13 +40,13 @@ export const OnboardingScreen = ({ navigation }: Props) => {
             index,
         };
     };
-
+ 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FCF7F3' }} edges={['top', 'bottom']}>
             <View style={{ marginTop: 20, alignItems: 'center' }}>
                 <Text style={{ fontSize: 42, color: '#F2AAB1', fontFamily: 'BreeSerif_400Regular' }}>Final Wishes</Text>
             </View>
-
+ 
             <View style={{ flex: 1, justifyContent: 'center', marginTop: 20 }}>
                 <FlatList
                     data={data}
@@ -79,13 +79,13 @@ export const OnboardingScreen = ({ navigation }: Props) => {
                     )}
                 />
             </View>
-
+ 
             <View style={{ marginTop: 20, alignItems: "center" }}>
                 <Text style={{ fontSize: 24, color: '#1A1A1A', fontFamily: 'Inter_400Regular' }}>Get started with</Text>
                 <Text style={{ fontSize: 24, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold' }}>Final Wishes</Text>
                 <Text style={{ marginTop: 10, fontSize: 14, color: '#666666', fontFamily: 'Inter_400Regular' }}>Explore at your convenience.</Text>
             </View>
-
+ 
             <TouchableOpacity
                 onPress={() => navigation.replace('Auth')}
                 style={{
