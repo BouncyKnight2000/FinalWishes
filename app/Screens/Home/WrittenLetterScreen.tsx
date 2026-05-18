@@ -3,6 +3,8 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../../firebaseConfig';
 
 const { width } = Dimensions.get('window');
 
@@ -32,12 +34,31 @@ export const WrittenLetterScreen = () => {
     const [selectedOccasion, setSelectedOccasion] = useState<string>('anytime'); // Default to "Open Anytime"
     const [isSaving, setIsSaving] = useState(false);
 
-    const handleSave = () => {
+    const handleSave = async () => {
+        if (!recipient || !messageTitle || !personalMessage) {
+            Alert.alert('Error', 'Please fill in all fields (To, Title, Message).');
+            return;
+        }
         setIsSaving(true);
-        setTimeout(() => {
+        try {
+            await addDoc(collection(db, 'messages'), {
+                title: messageTitle,
+                recipient,
+                type: 'written',
+                badgeText: 'Text Document',
+                content: personalMessage,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                createdAt: new Date(),
+                occasion: selectedOccasion
+            });
             setIsSaving(false);
             Alert.alert('Success', 'Your letter has been saved successfully!');
-        }, 800);
+            navigation.goBack();
+        } catch (error) {
+            console.error("Error saving written letter: ", error);
+            setIsSaving(false);
+            Alert.alert('Error', 'Failed to save the letter.');
+        }
     };
 
     const handleSchedule = () => {

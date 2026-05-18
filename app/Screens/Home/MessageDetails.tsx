@@ -88,7 +88,7 @@ export default function MessageDetails() {
                                 <Feather name="book-open" size={16} color="#ED9A9C" />
                             </View>
                             <Text style={styles.cardHeaderTitle}>
-                                {message.type === 'written' ? 'Words of Wisdom for College' : 'Voice of Wisdom for College'}
+                                {message.title || (message.type === 'written' ? 'Words of Wisdom for College' : 'Voice of Wisdom for College')}
                             </Text>
                         </View>
 
@@ -107,14 +107,10 @@ export default function MessageDetails() {
                         {message.type === 'written' && (
                             /* IMAGE 1 DETAILS: Written Letter Body */
                             <View style={styles.letterBodyContainer}>
-                                <Text style={styles.letterTextBold}>Dear Michael,</Text>
+                                <Text style={styles.letterTextBold}>Dear {message.recipient ? message.recipient.split(' ')[0] : 'Michael'},</Text>
                                 
                                 <Text style={styles.letterText}>
-                                    As you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.
-                                </Text>
-                                
-                                <Text style={styles.letterText}>
-                                    Always trust your instincts, and never be afraid to ask for help when you need it. I am so proud of the man you are becoming.
+                                    {message.content || 'As you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.'}
                                 </Text>
                                 
                                 <Text style={styles.letterTextBold}>Love always, Mom</Text>

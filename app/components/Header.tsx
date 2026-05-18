@@ -3,16 +3,18 @@ import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { useAuthContext } from '../AuthContext';
 
 export default function Header() {
+    const { authData } = useAuthContext();
     return (
         <View style={styles.header}>
             <View>
                 <Text style={styles.welcome}>Welcome back</Text>
-                <Text style={styles.name}>Hi, Eleanor</Text>
+                <Text style={styles.name}>Hi, {authData?.name || 'Eleanor'}</Text>
             </View>
             <Image
-                source={homeImages.single_person}
+                source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person}
                 style={styles.profileImage}
             />
         </View>

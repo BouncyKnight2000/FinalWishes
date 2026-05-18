@@ -1,7 +1,8 @@
 import { AppColors } from "@/app/color";
+import Header from "@/app/components/Header";
+import HeroBanner from "@/app/components/HeroBanner";
 import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
-import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import {
     Image,
@@ -11,8 +12,6 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
-import Header from "@/app/components/Header";
-import HeroBanner from "@/app/components/HeroBanner";
 
 export default function Home() {
     return (

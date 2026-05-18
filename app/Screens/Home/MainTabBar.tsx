@@ -17,10 +17,7 @@ import Home from "./Home";
 import Message from "./Message";
 import MoreStack from "./MoreStack";
 
-
 const Tab = createBottomTabNavigator();
-
-
 
 export default function MainTabBar() {
   const navigation = useNavigation();
@@ -29,7 +26,6 @@ export default function MainTabBar() {
     <SafeAreaView style={{ flex: 1, backgroundColor: AppColors.bgColor }}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={{ flex: 1 }}>
-
         <Tab.Navigator
           initialRouteName="Home"
           screenOptions={{ headerShown: false }}
@@ -39,13 +35,9 @@ export default function MainTabBar() {
           <Tab.Screen name="About" component={About} />
           <Tab.Screen name="Messages" component={Message} />
           <Tab.Screen name="More" component={MoreStack} />
-
         </Tab.Navigator>
       </View>
-
     </SafeAreaView>
-
-
   );
 }
 
@@ -92,17 +84,7 @@ function CustomTabBar({ state, navigation }: any) {
               key={route.key}
               activeOpacity={0.8}
               style={styles.tabButton}
-              onPress={() => {
-                const event = navigation.emit({
-                  type: 'tabPress',
-                  target: route.key,
-                  canPreventDefault: true,
-                });
-
-                if (!isFocused && !event.defaultPrevented) {
-                  navigation.navigate({ name: route.name, merge: true });
-                }
-              }}
+              onPress={() => navigation.navigate(route.name)}
             >
               <Image
                 source={tab?.icon}
@@ -112,11 +94,10 @@ function CustomTabBar({ state, navigation }: any) {
                   {
                     tintColor: isFocused
                       ? AppColors.babyPink
-                      : AppColors.lightPink,
+                      : "#D9CFCB",
                   },
                 ]}
               />
-
               <Text
                 style={[
                   styles.label,

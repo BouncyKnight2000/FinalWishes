@@ -1,11 +1,12 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { AuthStackParamList } from '../AppNavigator';
 import { useAuthContext } from '../AuthContext';
-import { auth } from '../firebaseConfig';
+import { auth, db } from '../firebaseConfig';
 
 export const useAuthViewModel = () => {
     const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
@@ -59,7 +60,18 @@ export const useAuthViewModel = () => {
                 // 2. Set their visual display name in Firebase Auth
                 await updateProfile(user, { displayName: fullName.trim() });
 
-                // 3. Activate the confirmation screen overlay in AppNavigator
+                // 3. Save user profile info to Firestore
+                const userRef = doc(db, 'users', user.uid);
+                await setDoc(userRef, {
+                    id: user.uid,
+                    name: fullName.trim(),
+                    email: email.trim(),
+                    password: password, // NOTE: Stored as requested, but generally not recommended for production
+                    profilePic: null,
+                    createdAt: new Date().toISOString()
+                });
+
+                // 4. Activate the confirmation screen overlay in AppNavigator
                 setShowConfirmation(true);
 
                 // 4. Locally sync state instantly

@@ -3,11 +3,32 @@ import Header from '@/app/components/Header';
 import { homeImages, Images } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
 import { useNavigation } from "@react-navigation/native";
-import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
+import { db } from '../../firebaseConfig';
+import { useAuthContext } from '../../AuthContext';
 
 export default function Message() {
     const navigation = useNavigation();
+    const { authData } = useAuthContext();
+    const [recentMessages, setRecentMessages] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        // Fetch up to 3 most recent messages for the preview
+        const q = query(collection(db, 'messages'), limit(3)); // Optionally add orderBy('createdAt', 'desc')
+        const unsubscribe = onSnapshot(q, (snapshot) => {
+            const fetched: any[] = [];
+            snapshot.forEach((doc) => {
+                fetched.push({ id: doc.id, ...doc.data() });
+            });
+            setRecentMessages(fetched);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, []);
 
     return (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.contentContainer}>
@@ -17,9 +38,9 @@ export default function Message() {
             <View style={styles.heroSection}>
                 <Image source={Images.ProfileBG} style={styles.heroImage} resizeMode="cover" />
                 <View style={styles.profileCircleWrapper}>
-                    <Image source={homeImages.single_person} style={styles.heroProfile} />
+                    <Image source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person} style={styles.heroProfile} />
                 </View>
-                <Text style={styles.heroName}>Eleanor</Text>
+                <Text style={styles.heroName}>{authData?.name || 'Eleanor'}</Text>
                 <Text style={styles.heroSubtitle}>
                     A safe space to preserve your{'\n'}memories, accomplishments, and love.
                 </Text>
@@ -73,70 +94,53 @@ export default function Message() {
                 </TouchableOpacity>
             </View>
 
-            <View style={styles.messageCard}>
-                <View style={styles.messageTop}>
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.messageTitle}>My Final Wishes</Text>
-                        <Text style={styles.messageSubtitle}>Son Michael Jenkins</Text>
-                    </View>
-                    <View style={styles.messageDateWrapper}>
-                        <Text style={styles.messageDate}>Aug 15</Text>
-                        <Image source={homeImages.Right_Arrow} style={styles.arrow} resizeMode="contain" />
-                    </View>
+            {loading ? (
+                <View style={{ paddingVertical: 40, alignItems: 'center' }}>
+                    <ActivityIndicator size="small" color="#ED9A9C" />
                 </View>
-                <View style={styles.messageBottom}>
-                    <View style={styles.tagDetail}>
-                        <Image source={homeImages.text_document} style={styles.tagIcon} resizeMode="contain" />
-                        <Text style={styles.tagDetailText}>Text Document</Text>
-                    </View>
+            ) : recentMessages.length > 0 ? (
+                recentMessages.map((msg) => (
+                    <TouchableOpacity 
+                        key={msg.id} 
+                        style={styles.messageCard}
+                        onPress={() => (navigation as any).navigate('MessageDetails', { message: msg })}
+                    >
+                        <View style={styles.messageTop}>
+                            <View style={{ flex: 1 }}>
+                                <Text style={styles.messageTitle}>{msg.title}</Text>
+                                <Text style={styles.messageSubtitle}>{msg.recipient}</Text>
+                            </View>
+                            <View style={styles.messageDateWrapper}>
+                                <Text style={styles.messageDate}>{msg.date}</Text>
+                                <Image source={homeImages.Right_Arrow} style={styles.arrow} resizeMode="contain" />
+                            </View>
+                        </View>
+                        <View style={styles.messageBottom}>
+                            <View style={styles.tagDetail}>
+                                <Image 
+                                    source={
+                                        msg.type === 'written' ? homeImages.text_document : 
+                                        msg.type === 'audio' ? homeImages.audio_record : homeImages.video
+                                    } 
+                                    style={styles.tagIcon} 
+                                    resizeMode="contain" 
+                                />
+                                <Text style={styles.tagDetailText}>{msg.badgeText}</Text>
+                            </View>
+                            {msg.duration && (
+                                <View style={styles.tagDetail}>
+                                    <Image source={homeImages.clock} style={styles.tagIcon} resizeMode="contain" />
+                                    <Text style={styles.tagDetailText}>{msg.duration}</Text>
+                                </View>
+                            )}
+                        </View>
+                    </TouchableOpacity>
+                ))
+            ) : (
+                <View style={{ paddingVertical: 40, alignItems: 'center' }}>
+                    <Text style={{ color: '#888', fontFamily: fonts.InterRegular }}>No messages yet.</Text>
                 </View>
-            </View>
-
-            <View style={styles.messageCard}>
-                <View style={styles.messageTop}>
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.messageTitle}>Happy 18th Birthday</Text>
-                        <Text style={styles.messageSubtitle}>Son Michael Jenkins</Text>
-                    </View>
-                    <View style={styles.messageDateWrapper}>
-                        <Text style={styles.messageDate}>Aug 15</Text>
-                        <Image source={homeImages.Right_Arrow} style={styles.arrow} resizeMode="contain" />
-                    </View>
-                </View>
-                <View style={styles.messageBottom}>
-                    <View style={styles.tagDetail}>
-                        <Image source={homeImages.audio_record} style={styles.tagIcon} resizeMode="contain" />
-                        <Text style={styles.tagDetailText}>Audio Recording</Text>
-                    </View>
-                    <View style={styles.tagDetail}>
-                        <Image source={homeImages.clock} style={styles.tagIcon} resizeMode="contain" />
-                        <Text style={styles.tagDetailText}>3:45</Text>
-                    </View>
-                </View>
-            </View>
-
-            <View style={styles.messageCard}>
-                <View style={styles.messageTop}>
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.messageTitle}>A Song for You</Text>
-                        <Text style={styles.messageSubtitle}>Son Michael Jenkins</Text>
-                    </View>
-                    <View style={styles.messageDateWrapper}>
-                        <Text style={styles.messageDate}>Aug 15</Text>
-                        <Image source={homeImages.Right_Arrow} style={styles.arrow} resizeMode="contain" />
-                    </View>
-                </View>
-                <View style={styles.messageBottom}>
-                    <View style={styles.tagDetail}>
-                        <Image source={homeImages.video} style={styles.tagIcon} resizeMode="contain" />
-                        <Text style={styles.tagDetailText}>Audio Recording</Text>
-                    </View>
-                    <View style={styles.tagDetail}>
-                        <Image source={homeImages.clock} style={styles.tagIcon} resizeMode="contain" />
-                        <Text style={styles.tagDetailText}>3:45</Text>
-                    </View>
-                </View>
-            </View>
+            )}
 
             {/* <View style={{ height: 120 }} /> */}
         </ScrollView>

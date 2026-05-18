@@ -12,9 +12,12 @@ import {
     TouchableOpacity,
     View,
     StatusBar,
-    Alert
+    Alert,
+    ActivityIndicator
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
+import { db } from '../../firebaseConfig';
 
 const { width } = Dimensions.get('window');
 
@@ -26,6 +29,7 @@ interface MessageItem {
     type: 'written' | 'audio' | 'video';
     badgeText: string;
     duration?: string;
+    createdAt?: any;
 }
 
 export default function AllMessage() {
@@ -33,56 +37,40 @@ export default function AllMessage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedTab, setSelectedTab] = useState<'all' | 'written' | 'audio' | 'video'>('all');
 
-    // Default mock messages representing the exact cards in your screenshot
-    const mockMessages: MessageItem[] = [
-        {
-            id: '1',
-            title: 'My Final Wishes',
-            recipient: 'Son Michael Jenkins',
-            date: 'Aug 15',
-            type: 'written',
-            badgeText: 'Text Document'
-        },
-        {
-            id: '2',
-            title: 'Happy 18th Birthday',
-            recipient: 'Son Michael Jenkins',
-            date: 'Aug 15',
-            type: 'audio',
-            badgeText: 'Audio Recording',
-            duration: '3:45'
-        },
-        {
-            id: '3',
-            title: 'A Song for You',
-            recipient: 'Son Michael Jenkins',
-            date: 'Aug 15',
-            type: 'video',
-            badgeText: 'Video Recording',
-            duration: '3:45'
-        },
-        {
-            id: '4',
-            title: 'A Song for You',
-            recipient: 'Son Michael Jenkins',
-            date: 'Aug 15',
-            type: 'video',
-            badgeText: 'Video Recording',
-            duration: '3:45'
-        }
-    ];
+    const [messages, setMessages] = useState<MessageItem[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    React.useEffect(() => {
+        const q = query(collection(db, 'messages')); // Optionally add: orderBy('createdAt', 'desc')
+        const unsubscribe = onSnapshot(q, (snapshot) => {
+            const fetchedMessages: MessageItem[] = [];
+            snapshot.forEach((doc) => {
+                fetchedMessages.push({ id: doc.id, ...doc.data() } as MessageItem);
+            });
+            setMessages(fetchedMessages);
+            setLoading(false);
+        }, (error) => {
+            console.error("Error fetching messages: ", error);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, []);
 
     // Filter logic based on active tab and search query
-    const filteredMessages = mockMessages.filter(msg => {
-        const matchesTab = selectedTab === 'all' || msg.type === selectedTab;
-        const matchesSearch = msg.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              msg.recipient.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesTab && matchesSearch;
-    });
+    const filteredMessages = React.useMemo(() => {
+        return messages.filter(msg => {
+            const matchesTab = selectedTab === 'all' || msg.type === selectedTab;
+            const titleMatch = msg.title ? msg.title.toLowerCase().includes(searchQuery.toLowerCase()) : false;
+            const recipientMatch = msg.recipient ? msg.recipient.toLowerCase().includes(searchQuery.toLowerCase()) : false;
+            const matchesSearch = titleMatch || recipientMatch;
+            return matchesTab && matchesSearch;
+        });
+    }, [messages, selectedTab, searchQuery]);
 
-    const handleCardPress = (msg: MessageItem) => {
+    const handleCardPress = React.useCallback((msg: MessageItem) => {
         (navigation as any).navigate('MessageDetails', { message: msg });
-    };
+    }, [navigation]);
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: AppColors.bgColor }} edges={['top']}>
@@ -217,7 +205,12 @@ export default function AllMessage() {
                 {/* MESSAGES SECTION LIST */}
                 <Text style={styles.sectionHeader}>MESSAGES</Text>
 
-                {filteredMessages.length > 0 ? (
+                {loading ? (
+                    <View style={styles.emptyContainer}>
+                        <ActivityIndicator size="large" color="#ED9A9C" />
+                        <Text style={[styles.emptyText, { marginTop: 12 }]}>Loading messages...</Text>
+                    </View>
+                ) : filteredMessages.length > 0 ? (
                     filteredMessages.map((msg) => (
                         <TouchableOpacity
                             key={msg.id}

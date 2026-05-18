@@ -2,6 +2,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { Audio } from 'expo-av';
 import { useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../firebaseConfig';
 
 // Shared memory bridge for passing recorded state reliably between screens
 let globalRecordedData: {
@@ -156,13 +158,32 @@ export const useAudioMessageViewModel = () => {
         );
     };
 
-    const handleSave = () => {
+    const handleSave = async (mode: string = 'audio') => {
+        if (!recipient || !messageTitle) {
+            Alert.alert('Error', 'Please fill in recipient and message title.');
+            return;
+        }
         setIsSaving(true);
-        setTimeout(() => {
+        try {
+            await addDoc(collection(db, 'messages'), {
+                title: messageTitle,
+                recipient,
+                type: mode, // 'audio' or 'video'
+                badgeText: mode === 'audio' ? 'Audio Recording' : 'Video Recording',
+                duration: formatTime(recordedDuration),
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                createdAt: new Date(),
+                occasion: selectedOccasion,
+                mediaUri: recordedURI // Normally you'd upload this to Firebase Storage first!
+            });
             setIsSaving(false);
-            Alert.alert('Success', 'Your audio message has been saved successfully!');
+            Alert.alert('Success', 'Your message has been saved successfully!');
             navigation.goBack();
-        }, 800);
+        } catch (error) {
+            console.error("Error saving message: ", error);
+            setIsSaving(false);
+            Alert.alert('Error', 'Failed to save the message.');
+        }
     };
 
     const handleSchedule = () => {

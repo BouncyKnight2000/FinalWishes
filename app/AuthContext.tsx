@@ -1,8 +1,9 @@
 import * as SplashScreen from 'expo-splash-screen';
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import { doc, onSnapshot } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
 import { AuthData } from "./Model";
-import { auth } from "./firebaseConfig";
+import { auth, db } from "./firebaseConfig";
 
 interface AuthContextType {
     setAuthState: (token: string, email: string, name: string) => Promise<void>;
@@ -47,6 +48,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }, 2500);
 
         // Listen for Firebase Auth state changes
+        let profileUnsubscribe: (() => void) | undefined;
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
             try {
                 if (user) {
@@ -55,13 +57,24 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                         token,
                         email: user.email || '',
                         name: user.displayName || '',
+                        profilePic: null,
+                    });
+
+                    // Listen to real-time profile picture changes in Firestore
+                    const userRef = doc(db, 'users', user.uid);
+                    profileUnsubscribe = onSnapshot(userRef, (docSnap) => {
+                        if (docSnap.exists() && docSnap.data().profilePic) {
+                            setAuthData(prev => prev ? { ...prev, profilePic: docSnap.data().profilePic } : prev);
+                        }
                     });
                 } else {
                     setAuthData(null);
+                    if (profileUnsubscribe) profileUnsubscribe();
                 }
             } catch (error) {
                 console.error("Error retrieving user token: ", error);
                 setAuthData(null);
+                if (profileUnsubscribe) profileUnsubscribe();
             } finally {
                 // Ensure the custom splash screen is displayed for a minimum of 2 seconds
                 setTimeout(() => {
@@ -74,6 +87,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return () => {
             clearTimeout(safetyTimer);
             unsubscribe();
+            if (profileUnsubscribe) profileUnsubscribe();
         };
     }, []);
 

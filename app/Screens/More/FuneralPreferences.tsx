@@ -5,7 +5,7 @@ import { fonts } from "@/FontFamily/Fonts";
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 interface MusicItem {
@@ -189,7 +189,7 @@ export default function FuneralPreferences() {
                   <TouchableOpacity style={styles.discardButton} onPress={handleDiscardDisposition}>
                     <Text style={styles.discardButtonText}>Discard</Text>
                   </TouchableOpacity>
-                  
+
                   <TouchableOpacity onPress={() => Alert.alert('Added', 'Preferences saved to draft')} style={styles.addButtonContainer}>
                     <LinearGradient
                       colors={['#F5C7C8', '#E3A3A4']}
@@ -405,7 +405,7 @@ export default function FuneralPreferences() {
                 <Text style={styles.saveButtonText}>Save Funeral Preferences</Text>
               </LinearGradient>
             </TouchableOpacity>
-            
+
             <TouchableOpacity style={styles.undoButton} onPress={() => navigation.goBack()}>
               <Ionicons name="return-up-back" size={24} color={AppColors.lightBlack} />
             </TouchableOpacity>

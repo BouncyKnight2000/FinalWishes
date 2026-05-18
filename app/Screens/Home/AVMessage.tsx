@@ -544,7 +544,7 @@ export const AVMessage = () => {
                 <View style={{ height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10 }}>
                     {/* Save Button */}
                     <TouchableOpacity
-                        onPress={vm.handleSave}
+                        onPress={() => vm.handleSave(mode)}
                         disabled={vm.isSaving}
                         style={{ width: width * 0.26, height: 50, borderRadius: 25, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#EDE8E0' }}
                     >

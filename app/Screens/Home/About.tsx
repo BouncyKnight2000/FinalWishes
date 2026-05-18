@@ -5,12 +5,14 @@ import React from 'react';
 import { ActivityIndicator, Dimensions, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { AppColors } from '../../color';
 import Header from '../../components/Header';
+import { useAuthContext } from '../../AuthContext';
 import { useAboutViewModel } from '../../Hooks/useAboutViewModel';
 import { homeImages, Images } from '../../image';
 
 const { width } = Dimensions.get('window');
 
 export default function About() {
+    const { authData } = useAuthContext();
     const {
         fullName,
         setFullName,
@@ -55,9 +57,9 @@ export default function About() {
                 <View style={styles.heroSection}>
                     <Image source={Images.ProfileBG} style={styles.heroImage} resizeMode="cover" />
                     <View style={styles.profileCircleWrapper}>
-                        <Image source={homeImages.single_person} style={styles.heroProfile} />
+                        <Image source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person} style={styles.heroProfile} />
                     </View>
-                    <Text style={styles.heroName}>Eleanor</Text>
+                    <Text style={styles.heroName}>{authData?.name || 'Eleanor'}</Text>
                     <Text style={styles.heroSubtitle}>
                         A safe space to preserve your{'\n'}memories, accomplishments, and love.
                     </Text>
