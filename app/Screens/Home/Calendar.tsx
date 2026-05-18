@@ -1,9 +1,13 @@
 import { Feather } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
-import { Alert, Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Dimensions, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { collection, addDoc } from 'firebase/firestore';
+import { db, auth } from '../../firebaseConfig';
+import { AppStackParamList } from '../../AppNavigator';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 const { width } = Dimensions.get('window');
 
@@ -56,8 +60,11 @@ const DAYS_DATA: CalendarDay[] = [
 ];
 
 export default function Calendar() {
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+    const route = useRoute<any>();
+    const pendingMessage = route.params?.pendingMessage;
     const [selectedDay, setSelectedDay] = useState<number>(18);
+    const [isSaving, setIsSaving] = useState(false);
 
     const handleSelectDay = (day: CalendarDay) => {
         if (day.currentMonth) {
@@ -66,16 +73,36 @@ export default function Calendar() {
     };
 
     const handleScheduleConfirm = () => {
+        if (!pendingMessage) {
+            Alert.alert('Error', 'No message data received to schedule.');
+            return;
+        }
+        
         Alert.alert(
             'Confirm Schedule',
-            `Are you sure you want to schedule this letter for May ${selectedDay}, 2025?`,
+            `Are you sure you want to schedule this message for May ${selectedDay}, 2025?`,
             [
                 { text: 'Cancel', style: 'cancel' },
                 {
                     text: 'Confirm',
-                    onPress: () => {
-                        Alert.alert('Success', `Letter successfully scheduled for May ${selectedDay}, 2025!`);
-                        navigation.goBack();
+                    onPress: async () => {
+                        setIsSaving(true);
+                        try {
+                            const formattedDate = `May ${selectedDay}`;
+                            const currentUser = auth.currentUser;
+                            await addDoc(collection(db, 'messages'), {
+                                ...pendingMessage,
+                                date: formattedDate,
+                                ownerId: currentUser ? currentUser.uid : null
+                            });
+                            Alert.alert('Success', `Message successfully scheduled for May ${selectedDay}, 2025!`);
+                            navigation.navigate('MainTabBar', { screen: 'Messages' });
+                        } catch (e) {
+                            console.error('Error saving scheduled message:', e);
+                            Alert.alert('Error', 'Failed to schedule the message.');
+                        } finally {
+                            setIsSaving(false);
+                        }
                     }
                 }
             ]
@@ -173,6 +200,7 @@ export default function Calendar() {
 
                 <TouchableOpacity
                     onPress={handleScheduleConfirm}
+                    disabled={isSaving}
                     style={styles.scheduleButtonContainer}
                 >
                     <LinearGradient
@@ -181,7 +209,11 @@ export default function Calendar() {
                         end={{ x: 1, y: 1 }}
                         style={styles.scheduleGradient}
                     >
-                        <Text style={styles.scheduleButtonText}>Schedule</Text>
+                        {isSaving ? (
+                            <ActivityIndicator size="small" color="#FFFFFF" />
+                        ) : (
+                            <Text style={styles.scheduleButtonText}>Schedule</Text>
+                        )}
                     </LinearGradient>
                 </TouchableOpacity>
             </View>

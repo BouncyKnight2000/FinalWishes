@@ -16,8 +16,8 @@ import {
     ActivityIndicator
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { db, auth } from '../../firebaseConfig';
 
 const { width } = Dimensions.get('window');
 
@@ -30,6 +30,7 @@ interface MessageItem {
     badgeText: string;
     duration?: string;
     createdAt?: any;
+    ownerId?: string;
 }
 
 export default function AllMessage() {
@@ -41,7 +42,17 @@ export default function AllMessage() {
     const [loading, setLoading] = useState(true);
 
     React.useEffect(() => {
-        const q = query(collection(db, 'messages')); // Optionally add: orderBy('createdAt', 'desc')
+        const currentUser = auth.currentUser;
+        if (!currentUser) {
+            setMessages([]);
+            setLoading(false);
+            return;
+        }
+
+        const q = query(
+            collection(db, 'messages'),
+            where('ownerId', '==', currentUser.uid)
+        );
         const unsubscribe = onSnapshot(q, (snapshot) => {
             const fetchedMessages: MessageItem[] = [];
             snapshot.forEach((doc) => {

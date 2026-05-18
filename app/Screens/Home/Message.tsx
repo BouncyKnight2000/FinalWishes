@@ -5,8 +5,8 @@ import { fonts } from "@/FontFamily/Fonts";
 import { useNavigation } from "@react-navigation/native";
 import React, { useState, useEffect } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
+import { collection, onSnapshot, query, limit, where } from 'firebase/firestore';
+import { db, auth } from '../../firebaseConfig';
 import { useAuthContext } from '../../AuthContext';
 
 export default function Message() {
@@ -16,8 +16,19 @@ export default function Message() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        const currentUser = auth.currentUser;
+        if (!currentUser) {
+            setRecentMessages([]);
+            setLoading(false);
+            return;
+        }
+
         // Fetch up to 3 most recent messages for the preview
-        const q = query(collection(db, 'messages'), limit(3)); // Optionally add orderBy('createdAt', 'desc')
+        const q = query(
+            collection(db, 'messages'),
+            where('ownerId', '==', currentUser.uid),
+            limit(3)
+        );
         const unsubscribe = onSnapshot(q, (snapshot) => {
             const fetched: any[] = [];
             snapshot.forEach((doc) => {

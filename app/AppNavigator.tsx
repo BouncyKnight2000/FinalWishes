@@ -25,9 +25,9 @@ export type AuthStackParamList = {
 };
 
 export type AppStackParamList = {
-    MainTabBar: undefined;
+    MainTabBar: { screen?: 'Home' | 'About' | 'Messages' | 'More' } | undefined;
     WrittenLetter: undefined;
-    Calendar: undefined;
+    Calendar: { pendingMessage: any } | undefined;
     AVMessage: undefined;
     Record: undefined;
     AllMessage: undefined;

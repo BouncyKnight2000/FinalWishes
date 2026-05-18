@@ -4,7 +4,7 @@ import { Feather, FontAwesome6, MaterialCommunityIcons } from '@expo/vector-icon
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ResizeMode, Video } from 'expo-av';
 import React from 'react';
-import { ActivityIndicator, Alert, Dimensions, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Dimensions, Image, ScrollView, Text, TextInput, TouchableOpacity, View, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
@@ -54,10 +54,14 @@ export const AVMessage = () => {
             {/* Elegant Figma Header */}
 
 
-            <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 10, paddingBottom: 12 }}
-                showsVerticalScrollIndicator={false}
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{ flex: 1 }}
             >
+                <ScrollView
+                    contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 10, paddingBottom: 12 }}
+                    showsVerticalScrollIndicator={false}
+                >
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, paddingVertical: 18, backgroundColor: '#FFFFFF', borderRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.02, shadowRadius: 10, elevation: 2, marginBottom: 12 }}>
                     <TouchableOpacity
                         onPress={() => navigation.goBack()}
@@ -557,7 +561,7 @@ export const AVMessage = () => {
 
                     {/* Schedule Button */}
                     <TouchableOpacity
-                        onPress={vm.handleSchedule}
+                        onPress={() => vm.handleSchedule(mode)}
                         style={{ width: width * 0.40, height: 50, borderRadius: 25, overflow: 'hidden', backgroundColor: '#F3B9BC', justifyContent: 'center', alignItems: 'center', shadowColor: '#F3B9BC', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
                     >
                         <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Schedule</Text>
@@ -572,6 +576,7 @@ export const AVMessage = () => {
                     </TouchableOpacity>
                 </View>
             </ScrollView>
+            </KeyboardAvoidingView>
 
 
 

@@ -3,7 +3,9 @@ import { Audio } from 'expo-av';
 import { useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../firebaseConfig';
+import { db, auth } from '../firebaseConfig';
+import { AppStackParamList } from '../AppNavigator';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 // Shared memory bridge for passing recorded state reliably between screens
 let globalRecordedData: {
@@ -21,7 +23,7 @@ export const getGlobalRecordedData = () => {
 };
 
 export const useAudioMessageViewModel = () => {
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
     const route = useRoute<any>();
 
     // Form States
@@ -38,8 +40,20 @@ export const useAudioMessageViewModel = () => {
     // Replay Player States
     const [isReplaying, setIsReplaying] = useState(false);
     const [replayTime, setReplayTime] = useState(0);
-
     const soundRef = useRef<Audio.Sound | null>(null);
+
+    // Reset states on fresh mount
+    useEffect(() => {
+        setGlobalRecordedData(null);
+        setRecipient('');
+        setMessageTitle('');
+        setSelectedOccasion('anytime');
+        setHasRecordedAudio(false);
+        setRecordedDuration(0);
+        setRecordedURI(null);
+        setIsReplaying(false);
+        setReplayTime(0);
+    }, []);
 
     // Sync parameters from the shared memory bridge when returning
     useEffect(() => {
@@ -165,6 +179,7 @@ export const useAudioMessageViewModel = () => {
         }
         setIsSaving(true);
         try {
+            const currentUser = auth.currentUser;
             await addDoc(collection(db, 'messages'), {
                 title: messageTitle,
                 recipient,
@@ -174,7 +189,8 @@ export const useAudioMessageViewModel = () => {
                 date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
                 createdAt: new Date(),
                 occasion: selectedOccasion,
-                mediaUri: recordedURI // Normally you'd upload this to Firebase Storage first!
+                mediaUri: recordedURI, // Normally you'd upload this to Firebase Storage first!
+                ownerId: currentUser ? currentUser.uid : null
             });
             setIsSaving(false);
             Alert.alert('Success', 'Your message has been saved successfully!');
@@ -186,8 +202,23 @@ export const useAudioMessageViewModel = () => {
         }
     };
 
-    const handleSchedule = () => {
-        navigation.navigate('Calendar' as never);
+    const handleSchedule = (mode: string = 'audio') => {
+        if (!recipient || !messageTitle) {
+            Alert.alert('Error', 'Please fill in recipient and message title before scheduling.');
+            return;
+        }
+        navigation.navigate('Calendar', {
+            pendingMessage: {
+                title: messageTitle,
+                recipient,
+                type: mode,
+                badgeText: mode === 'audio' ? 'Audio Recording' : 'Video Recording',
+                duration: formatTime(recordedDuration),
+                occasion: selectedOccasion,
+                mediaUri: recordedURI,
+                createdAt: new Date().toISOString()
+            }
+        });
     };
 
     const handleDelete = () => {

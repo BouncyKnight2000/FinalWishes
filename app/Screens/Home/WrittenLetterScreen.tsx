@@ -1,10 +1,12 @@
 import { Feather, FontAwesome6, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
+import { db, auth } from '../../firebaseConfig';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppStackParamList } from '../../AppNavigator';
 
 const { width } = Dimensions.get('window');
 
@@ -25,7 +27,7 @@ const OCCASIONS: OccasionOption[] = [
 ];
 
 export const WrittenLetterScreen = () => {
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
     // Form States
     const [recipient, setRecipient] = useState('');
@@ -41,6 +43,7 @@ export const WrittenLetterScreen = () => {
         }
         setIsSaving(true);
         try {
+            const currentUser = auth.currentUser;
             await addDoc(collection(db, 'messages'), {
                 title: messageTitle,
                 recipient,
@@ -48,8 +51,9 @@ export const WrittenLetterScreen = () => {
                 badgeText: 'Text Document',
                 content: personalMessage,
                 date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-                createdAt: new Date(),
-                occasion: selectedOccasion
+                createdAt: new Date().toISOString(),
+                occasion: selectedOccasion,
+                ownerId: currentUser ? currentUser.uid : null
             });
             setIsSaving(false);
             Alert.alert('Success', 'Your letter has been saved successfully!');
@@ -62,7 +66,21 @@ export const WrittenLetterScreen = () => {
     };
 
     const handleSchedule = () => {
-        navigation.navigate('Calendar' as never);
+        if (!recipient || !messageTitle || !personalMessage) {
+            Alert.alert('Error', 'Please fill in all fields (To, Title, Message) before scheduling.');
+            return;
+        }
+        navigation.navigate('Calendar', {
+            pendingMessage: {
+                title: messageTitle,
+                recipient,
+                type: 'written',
+                badgeText: 'Text Document',
+                content: personalMessage,
+                occasion: selectedOccasion,
+                createdAt: new Date().toISOString()
+            }
+        });
     };
 
     const handleDelete = () => {
@@ -123,10 +141,14 @@ export const WrittenLetterScreen = () => {
                 </TouchableOpacity>
             </View>
 
-            <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 10, paddingBottom: 80 }}
-                showsVerticalScrollIndicator={false}
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{ flex: 1 }}
             >
+                <ScrollView
+                    contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 10, paddingBottom: 80 }}
+                    showsVerticalScrollIndicator={false}
+                >
                 {/* Leave a Lasting Memory Card */}
                 <View style={{ backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2, marginBottom: 12 }}>
                     <View style={{ width: 46, height: 46, borderRadius: 12, backgroundColor: '#FFF5F5', borderWidth: 1, borderColor: '#FEEBEB', justifyContent: 'center', alignItems: 'center', marginRight: 16 }}>
@@ -246,6 +268,7 @@ export const WrittenLetterScreen = () => {
                     />
                 </View>
             </ScrollView>
+            </KeyboardAvoidingView>
 
             {/* Bottom Actions Floating Bar */}
             <View style={{ position: 'absolute', bottom: 20, left: 20, right: 20, height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10 }}>

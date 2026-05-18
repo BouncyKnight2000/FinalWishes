@@ -2,7 +2,8 @@ import { AppColors } from "@/app/color";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Audio, Video, ResizeMode } from 'expo-av';
 import {
     Dimensions,
     Image,
@@ -30,7 +31,75 @@ export default function MessageDetails() {
         }
     };
 
+    const soundRef = useRef<Audio.Sound | null>(null);
+    const videoRef = useRef<Video | null>(null);
     const [isReplaying, setIsReplaying] = useState(false);
+    const [replayTime, setReplayTime] = useState(0);
+    const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
+    // Clean up playback resources on unmount
+    useEffect(() => {
+        return () => {
+            if (soundRef.current) {
+                soundRef.current.unloadAsync().catch(() => {});
+            }
+        };
+    }, []);
+
+    const formatTime = (secs: number) => {
+        const minutes = Math.floor(secs / 60);
+        const seconds = Math.floor(secs % 60);
+        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    };
+
+    const togglePlayback = async () => {
+        if (!message.mediaUri) {
+            Alert.alert('No Media', 'No audio recording found for this message.');
+            return;
+        }
+
+        try {
+            if (isReplaying) {
+                if (soundRef.current) {
+                    await soundRef.current.pauseAsync();
+                }
+                setIsReplaying(false);
+            } else {
+                if (soundRef.current) {
+                    await soundRef.current.playAsync();
+                    setIsReplaying(true);
+                } else {
+                    await Audio.setAudioModeAsync({
+                        allowsRecordingIOS: false,
+                        playsInSilentModeIOS: true,
+                    });
+
+                    const { sound } = await Audio.Sound.createAsync(
+                        { uri: message.mediaUri },
+                        { shouldPlay: true }
+                    );
+                    soundRef.current = sound;
+                    setIsReplaying(true);
+
+                    sound.setOnPlaybackStatusUpdate((status) => {
+                        if (status.isLoaded) {
+                            if (status.didJustFinish) {
+                                setIsReplaying(false);
+                                setReplayTime(0);
+                                sound.unloadAsync();
+                                soundRef.current = null;
+                            } else {
+                                setReplayTime(Math.floor(status.positionMillis / 1000));
+                            }
+                        }
+                    });
+                }
+            }
+        } catch (e) {
+            console.error('Error playing sound:', e);
+            Alert.alert('Error', 'Failed to play recorded voice message.');
+        }
+    };
 
     // Get initials for MJ avatar bubble
     const initials = message.recipient
@@ -107,13 +176,18 @@ export default function MessageDetails() {
                         {message.type === 'written' && (
                             /* IMAGE 1 DETAILS: Written Letter Body */
                             <View style={styles.letterBodyContainer}>
-                                <Text style={styles.letterTextBold}>Dear {message.recipient ? message.recipient.split(' ')[0] : 'Michael'},</Text>
-                                
-                                <Text style={styles.letterText}>
-                                    {message.content || 'As you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.'}
-                                </Text>
-                                
-                                <Text style={styles.letterTextBold}>Love always, Mom</Text>
+                                {message.content ? (
+                                    <Text style={styles.letterText}>
+                                        {message.content}
+                                    </Text>
+                                ) : (
+                                    <>
+                                        <Text style={styles.letterTextBold}>Dear {message.recipient ? message.recipient.split(' ')[0] : 'Michael'},</Text>
+                                        <Text style={styles.letterText}>
+                                            As you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.
+                                        </Text>
+                                    </>
+                                )}
                             </View>
                         )}
 
@@ -123,7 +197,7 @@ export default function MessageDetails() {
                                 <TouchableOpacity 
                                     style={styles.audioPlayButton}
                                     activeOpacity={0.8}
-                                    onPress={() => setIsReplaying(!isReplaying)}
+                                    onPress={togglePlayback}
                                 >
                                     <Feather 
                                         name={isReplaying ? "pause" : "play"} 
@@ -150,7 +224,9 @@ export default function MessageDetails() {
                                             />
                                         ))}
                                     </View>
-                                    <Text style={styles.audioTimer}>00:10</Text>
+                                    <Text style={styles.audioTimer}>
+                                        {isReplaying ? formatTime(replayTime) : (message.duration || '00:00')}
+                                    </Text>
                                 </View>
                             </View>
                         )}
@@ -158,26 +234,47 @@ export default function MessageDetails() {
                         {message.type === 'video' && (
                             /* IMAGE 3 DETAILS: Full-width Video Thumbnail with Concentric Play overlay */
                             <View style={styles.videoPlayerContainer}>
-                                <Image
-                                    source={homeImages.single_person}
-                                    style={styles.videoThumbnail}
-                                    resizeMode="cover"
-                                />
-                                
-                                {/* Concentric Play Button Overlay */}
-                                <TouchableOpacity
-                                    activeOpacity={0.85}
-                                    style={styles.concentricPlayButton}
-                                >
-                                    <View style={styles.concentricPlayInner}>
-                                        <Feather
-                                            name="play"
-                                            size={16}
-                                            color="#1A1A1A"
-                                            style={{ marginLeft: 2 }}
+                                {message.mediaUri ? (
+                                    <>
+                                        <Video
+                                            ref={videoRef}
+                                            source={{ uri: message.mediaUri }}
+                                            style={styles.videoThumbnail}
+                                            useNativeControls={isVideoPlaying}
+                                            resizeMode={ResizeMode.COVER}
+                                            shouldPlay={isVideoPlaying}
+                                            onPlaybackStatusUpdate={(status) => {
+                                                if (status.isLoaded && status.didJustFinish) {
+                                                    setIsVideoPlaying(false);
+                                                }
+                                            }}
                                         />
-                                    </View>
-                                </TouchableOpacity>
+                                        
+                                        {!isVideoPlaying && (
+                                            /* Concentric Play Button Overlay */
+                                            <TouchableOpacity
+                                                activeOpacity={0.85}
+                                                style={styles.concentricPlayButton}
+                                                onPress={() => setIsVideoPlaying(true)}
+                                            >
+                                                <View style={styles.concentricPlayInner}>
+                                                    <Feather
+                                                        name="play"
+                                                        size={16}
+                                                        color="#1A1A1A"
+                                                        style={{ marginLeft: 2 }}
+                                                    />
+                                                </View>
+                                            </TouchableOpacity>
+                                        )}
+                                    </>
+                                ) : (
+                                    <Image
+                                        source={homeImages.single_person}
+                                        style={styles.videoThumbnail}
+                                        resizeMode="cover"
+                                    />
+                                )}
                             </View>
                         )}
                     </View>
@@ -197,10 +294,7 @@ export default function MessageDetails() {
                         <TouchableOpacity 
                             style={styles.deleteButton}
                             activeOpacity={0.85}
-                            onPress={() => Alert.alert('Discard Message', 'Are you sure you want to permanently discard this secure message?', [
-                                { text: 'Cancel', style: 'cancel' },
-                                { text: 'Discard', style: 'destructive', onPress: () => navigation.goBack() }
-                            ])}
+                            onPress={() => Alert.alert('Delete Message', 'The delete feature is currently locked for secure delivery.')}
                         >
                             <Feather name="trash-2" size={20} color="#1A1A1A" />
                         </TouchableOpacity>
