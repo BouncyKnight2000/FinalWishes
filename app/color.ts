@@ -4,4 +4,5 @@ export const AppColors = {
     color_222: "#222222",
     lightPink: "#F3DDD7",
     bgColor: "#F7F3ED",
+    color_F8F4ED:"#F8F4ED",
 };
