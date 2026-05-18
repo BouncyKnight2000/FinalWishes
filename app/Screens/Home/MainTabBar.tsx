@@ -79,12 +79,24 @@ function CustomTabBar({ state, navigation }: any) {
 
           const tab = tabs.find((t) => t.name === route.name);
 
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate({ name: route.name, merge: true });
+            }
+          };
+
           return (
             <TouchableOpacity
               key={route.key}
               activeOpacity={0.8}
               style={styles.tabButton}
-              onPress={() => navigation.navigate(route.name)}
+              onPress={onPress}
             >
               <Image
                 source={tab?.icon}

@@ -1,12 +1,12 @@
 import { fonts } from '@/FontFamily/Fonts';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState, useEffect } from 'react';
 import { Alert, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import { useAuthContext } from '../../AuthContext';
-import { AppColors } from '../../color';
+import { AppColors, AppSpacing } from '../../color';
 import Header from '../../components/Header';
+import PrimaryButton from '../../components/PrimaryButton';
 import { homeImages, Images } from '../../image';
 import * as ImagePicker from 'expo-image-picker';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
@@ -121,21 +121,21 @@ export default function More() {
             title: 'Legal & Financial',
             icon: 'scale-balance',
             iconType: 'MaterialCommunity',
-            action: () => Alert.alert('Legal & Financial', 'Secure digital vaults for wills, accounts, and trusts.')
+            action: () => navigation.navigate('LeagalFinancialInfo' as never)
         },
         {
             id: 'contacts',
             title: 'Trusted Contacts',
             icon: 'users',
             iconType: 'Feather',
-            action: () => Alert.alert('Trusted Contacts', 'Assign primary beneficiaries and key guardians.')
+            action: () => navigation.navigate('TrustedContacts' as never)
         },
         {
             id: 'summary',
             title: 'Summary',
             icon: 'file-text',
             iconType: 'Feather',
-            action: () => Alert.alert('Summary Report', 'Review and download your complete end-of-life blueprint.')
+            action: () => navigation.navigate('Summary' as never)
         },
     ];
 
@@ -206,7 +206,7 @@ export default function More() {
                 {/* Pricing / Upgrade */}
                 <TouchableOpacity
                     style={styles.moreItem}
-                    onPress={() => Alert.alert('Pricing / Upgrade', 'Explore our premium plans and upgrade options.')}
+                    onPress={() => navigation.navigate('Upgrade' as never)}
                 >
                     <View style={styles.moreItemLeft}>
                         <View style={styles.moreIconWrapper}>
@@ -251,22 +251,13 @@ export default function More() {
             </View>
 
             {/* 5. LOGOUT BUTTON */}
-            <TouchableOpacity
+            <PrimaryButton
+                title="Logout"
                 onPress={handleLogout}
+                icon={<Feather name="arrow-right" size={16} color="#1A1A1A" />}
+                iconPosition="right"
                 style={styles.logoutButtonContainer}
-            >
-                <LinearGradient
-                    colors={['#F5C7C8', '#E3A3A4']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={styles.logoutGradient}
-                >
-                    <View style={styles.logoutContentRow}>
-                        <Text style={styles.logoutButtonText}>Logout</Text>
-                        <Feather name="arrow-right" size={16} color="#1A1A1A" style={{ marginLeft: 8 }} />
-                    </View>
-                </LinearGradient>
-            </TouchableOpacity>
+            />
 
         </ScrollView>
     );
@@ -274,7 +265,7 @@ export default function More() {
 
 const styles = StyleSheet.create({
     contentContainer: {
-        paddingHorizontal: 16,
+        paddingHorizontal: AppSpacing.horizontal,
         backgroundColor: AppColors.bgColor,
         paddingVertical: 12
     },

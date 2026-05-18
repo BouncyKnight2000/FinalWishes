@@ -1,9 +1,13 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 
-import HelthCareWishes from "../More/HelthCareWishes";
 import FuneralPreferences from "../More/FuneralPreferences";
+import HelthCareWishes from "../More/HelthCareWishes";
+import LeagalFinancialInfo from "../More/LeagalFinancialInfo";
 import More from "../More/More";
+import Upgrade from "../More/Upgrade";
+import Summary from "../More/Summary";
+import TrustedContacts from "../More/TrustedContacts";
 
 const Stack = createNativeStackNavigator();
 
@@ -27,6 +31,26 @@ export default function MoreStack() {
             <Stack.Screen
                 name="FuneralPreferences"
                 component={FuneralPreferences}
+            />
+
+            <Stack.Screen
+                name="LeagalFinancialInfo"
+                component={LeagalFinancialInfo}
+            />
+
+            <Stack.Screen
+                name="Upgrade"
+                component={Upgrade}
+            />
+
+            <Stack.Screen
+                name="Summary"
+                component={Summary}
+            />
+
+            <Stack.Screen
+                name="TrustedContacts"
+                component={TrustedContacts}
             />
 
         </Stack.Navigator>

@@ -14,6 +14,8 @@ import { RecordScreen } from "./Screens/Home/Record";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import SelectMusic from "./Screens/More/SelectMusic";
 import SelectReading from "./Screens/More/SelectReading";
+import Upgrade from "./Screens/More/Upgrade";
+import CreateTrustedContact from "./Screens/More/CreateTrustedContact";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
 
@@ -35,6 +37,8 @@ export type AppStackParamList = {
     SelectMusic: { currentSongs?: any[] } | undefined;
     SelectReading: { currentReadings?: any[] } | undefined;
     Access: undefined;
+    Upgrade: undefined;
+    CreateTrustedContact: undefined;
 };
 
 const Auth = createNativeStackNavigator<AuthStackParamList>();
@@ -60,6 +64,8 @@ const AppStack = () => (
         <App.Screen name="SelectMusic" component={SelectMusic} />
         <App.Screen name="SelectReading" component={SelectReading} />
         <App.Screen name="Access" component={Access} />
+        <App.Screen name="Upgrade" component={Upgrade} />
+        <App.Screen name="CreateTrustedContact" component={CreateTrustedContact} />
     </App.Navigator>
 )
 

@@ -1,13 +1,13 @@
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState } from 'react';
-import { Alert, Dimensions, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, addDoc } from 'firebase/firestore';
-import { db, auth } from '../../firebaseConfig';
-import { AppStackParamList } from '../../AppNavigator';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { addDoc, collection } from 'firebase/firestore';
+import React, { useState } from 'react';
+import { Alert, Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppStackParamList } from '../../AppNavigator';
+import { auth, db } from '../../firebaseConfig';
 
 const { width } = Dimensions.get('window');
 
@@ -77,7 +77,7 @@ export default function Calendar() {
             Alert.alert('Error', 'No message data received to schedule.');
             return;
         }
-        
+
         Alert.alert(
             'Confirm Schedule',
             `Are you sure you want to schedule this message for May ${selectedDay}, 2025?`,
@@ -198,24 +198,12 @@ export default function Calendar() {
                     <Text style={styles.cancelButtonText}>Cancel</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
+                <PrimaryButton
+                    title="Schedule"
                     onPress={handleScheduleConfirm}
-                    disabled={isSaving}
-                    style={styles.scheduleButtonContainer}
-                >
-                    <LinearGradient
-                        colors={['#F5C7C8', '#E3A3A4']}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.scheduleGradient}
-                    >
-                        {isSaving ? (
-                            <ActivityIndicator size="small" color="#FFFFFF" />
-                        ) : (
-                            <Text style={styles.scheduleButtonText}>Schedule</Text>
-                        )}
-                    </LinearGradient>
-                </TouchableOpacity>
+                    style={[styles.scheduleButtonContainer, { elevation: 0, shadowOpacity: 0 }]}
+                    textStyle={{ fontSize: 15, fontFamily: 'InterSemiBold' }}
+                />
             </View>
         </SafeAreaView>
     );

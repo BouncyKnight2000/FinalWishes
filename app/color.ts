@@ -6,3 +6,10 @@ export const AppColors = {
     bgColor: "#F7F3ED",
     color_F8F4ED:"#F8F4ED",
 };
+
+export const AppSpacing = {
+    horizontal: 16,
+    vertical: 16,
+    cardMargin: 16,
+    paddingTop: 10,
+};
