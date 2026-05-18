@@ -1,12 +1,13 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useFonts } from 'expo-font';
 import { useAuthContext } from "./AuthContext";
-import { OnboardingScreen } from "./Screens/OnboardingScreen";
-import { SplashScreen } from "./Screens/SplashScreen";
 import { AuthScreen } from "./Screens/AuthScreen";
 import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
-import { VerifyOTPScreen } from "./Screens/VerifyOTPScreen";
+import MainTabBar from "./Screens/Home/MainTabBar";
+import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { ResetPasswordScreen } from "./Screens/ResetPasswordScreen";
+import { SplashScreen } from "./Screens/SplashScreen";
+import { VerifyOTPScreen } from "./Screens/VerifyOTPScreen";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
@@ -17,7 +18,13 @@ export type AuthStackParamList = {
     ResetPassword: undefined;
 };
 
+export type AppStackParamList = {
+    MainTabBar: undefined;
+   
+};
+
 const Auth = createNativeStackNavigator<AuthStackParamList>();
+const App = createNativeStackNavigator<AppStackParamList>();
 
 const AuthStack = () => (
     <Auth.Navigator id="auth" screenOptions={{ headerShown: false }}>
@@ -27,6 +34,13 @@ const AuthStack = () => (
         <Auth.Screen name="VerifyOTP" component={VerifyOTPScreen} />
         <Auth.Screen name="ResetPassword" component={ResetPasswordScreen} />
     </Auth.Navigator>
+)
+
+const AppStack = () => (
+    <App.Navigator id="app" screenOptions={{ headerShown: false }}>
+        <App.Screen name="MainTabBar" component={MainTabBar} />
+        <Auth.Screen name="ResetPassword" component={ResetPasswordScreen} />
+    </App.Navigator>
 )
 
 // //HOME NAVIGATION CREATION
@@ -64,6 +78,6 @@ export function AppNavigator() {
             <SplashScreen />
         );
     }
-    return <AuthStack />
+    return <AppStack />
     // return (!!authData?.token) ? <AppStack /> : <AuthStack />;
 }
