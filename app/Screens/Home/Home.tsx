@@ -1,6 +1,6 @@
-import { AppColors } from "../../color";
-import { homeImages } from "../../image";
-import { fonts } from "../../../FontFamily/Fonts";
+import { AppColors } from "@/app/color";
+import { homeImages } from "@/app/image";
+import { fonts } from "@/FontFamily/Fonts";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import {
@@ -8,8 +8,8 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    View,
-    TouchableOpacity
+    TouchableOpacity,
+    View
 } from "react-native";
 
 export default function Home() {

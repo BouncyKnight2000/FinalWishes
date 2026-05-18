@@ -1,4 +1,4 @@
-import { Images } from "../image";
+import { Images } from "@/app/image";
 import { Image } from "expo-image";
 import { View } from "react-native";
 

@@ -1,15 +1,15 @@
-import { AppColors } from "../../color";
-import { homeImages } from "../../image";
+import { AppColors } from "@/app/color";
+import { homeImages } from "@/app/image";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import {
-    Image,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Image,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import About from "./About";
@@ -23,30 +23,30 @@ const Tab = createBottomTabNavigator();
 
 
 export default function MainTabBar() {
-    const navigation = useNavigation();
+  const navigation = useNavigation();
 
-    return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: AppColors.bgColor }}>
-            <StatusBar backgroundColor="white" barStyle="dark-content" />
-            <View style={{ flex: 1 }}>
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: AppColors.bgColor }}>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      <View style={{ flex: 1 }}>
 
-                <Tab.Navigator
-                    initialRouteName="Home"
-                    screenOptions={{ headerShown: false }}
-                    tabBar={(props) => <CustomTabBar {...props} />} // 🔥 custom tab
-                >
-                    <Tab.Screen name="Home" component={Home} />
-                    <Tab.Screen name="About" component={About} />
-                    <Tab.Screen name="Messages" component={Message} />
-                    <Tab.Screen name="More" component={More} />
+        <Tab.Navigator
+          initialRouteName="Home"
+          screenOptions={{ headerShown: false }}
+          tabBar={(props) => <CustomTabBar {...props} />} // 🔥 custom tab
+        >
+          <Tab.Screen name="Home" component={Home} />
+          <Tab.Screen name="About" component={About} />
+          <Tab.Screen name="Messages" component={Message} />
+          <Tab.Screen name="More" component={More} />
 
-                </Tab.Navigator>
-            </View>
+        </Tab.Navigator>
+      </View>
 
-        </SafeAreaView>
+    </SafeAreaView>
 
 
-    );
+  );
 }
 
 
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "#FFFFFF",
     borderRadius: 30,
-    height:84,
+    height: 84,
     paddingVertical: 0,
 
     shadowColor: "#000",
