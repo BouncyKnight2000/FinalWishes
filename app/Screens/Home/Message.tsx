@@ -68,7 +68,9 @@ export default function Message() {
             {/* MESSAGES SECTION */}
             <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitle}>MESSAGES</Text>
-                <Text style={styles.viewAll}>View All</Text>
+                <TouchableOpacity onPress={() => navigation.navigate('AllMessage' as never)}>
+                    <Text style={styles.viewAll}>View All</Text>
+                </TouchableOpacity>
             </View>
 
             <View style={styles.messageCard}>
