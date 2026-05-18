@@ -39,7 +39,7 @@ export default function Message() {
                 <Text style={styles.actionDesc}>Write a heartfelt letter they can read and cherish</Text>
             </TouchableOpacity>
 
-            <View style={styles.actionCard}>
+            <TouchableOpacity style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'audio' })}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
                         <Image source={homeImages.microphone} style={styles.actionIcon} resizeMode="contain" />
@@ -50,9 +50,9 @@ export default function Message() {
                 </View>
                 <Text style={styles.actionTitle}>Audio message</Text>
                 <Text style={styles.actionDesc}>Record a heartfelt message they can listen and cherish.</Text>
-            </View>
+            </TouchableOpacity>
 
-            <View style={styles.actionCard}>
+            <TouchableOpacity style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'video' })}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
                         <Image source={homeImages.video} style={styles.actionIcon} resizeMode="contain" />
@@ -63,7 +63,7 @@ export default function Message() {
                 </View>
                 <Text style={styles.actionTitle}>Video message</Text>
                 <Text style={styles.actionDesc}>Record yourself speaking to them</Text>
-            </View>
+            </TouchableOpacity>
 
             {/* MESSAGES SECTION */}
             <View style={styles.sectionHeader}>

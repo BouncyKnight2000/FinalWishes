@@ -47,7 +47,7 @@ export default function About() {
             style={{ flex: 1 }}
         >
             <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 20, backgroundColor: AppColors.bgColor, paddingTop: 10 }}
+                contentContainerStyle={{ paddingHorizontal: 16, backgroundColor: AppColors.bgColor, paddingTop: 10 }}
                 showsVerticalScrollIndicator={false}
             >
                 <Header />

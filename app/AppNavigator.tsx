@@ -3,12 +3,14 @@ import { useFonts } from 'expo-font';
 import { useAuthContext } from "./AuthContext";
 import { AuthScreen } from "./Screens/AuthScreen";
 import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
+import AVMessage from "./Screens/Home/AVMessage";
+import Calendar from "./Screens/Home/Calendar";
+import { ConfirmationScreen } from "./Screens/Home/Confirmation";
 import MainTabBar from "./Screens/Home/MainTabBar";
+import { RecordScreen } from "./Screens/Home/Record";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
-import Calendar from "./Screens/Home/Calendar";
-import { ConfirmationScreen } from "./Screens/Home/Confirmation";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
@@ -21,6 +23,8 @@ export type AppStackParamList = {
     MainTabBar: undefined;
     WrittenLetter: undefined;
     Calendar: undefined;
+    AVMessage: undefined;
+    Record: undefined;
 };
 
 const Auth = createNativeStackNavigator<AuthStackParamList>();
@@ -39,6 +43,8 @@ const AppStack = () => (
         <App.Screen name="MainTabBar" component={MainTabBar} />
         <App.Screen name="WrittenLetter" component={WrittenLetterScreen} />
         <App.Screen name="Calendar" component={Calendar} />
+        <App.Screen name="AVMessage" component={AVMessage} />
+        <App.Screen name="Record" component={RecordScreen} />
     </App.Navigator>
 )
 
