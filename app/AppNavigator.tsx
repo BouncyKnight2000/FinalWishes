@@ -3,6 +3,7 @@ import { useFonts } from 'expo-font';
 import { useAuthContext } from "./AuthContext";
 import { AuthScreen } from "./Screens/AuthScreen";
 import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
+import MainTabBar from "./Screens/Home/MainTabBar";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
 
@@ -13,7 +14,13 @@ export type AuthStackParamList = {
     ForgotPassword: undefined;
 };
 
+export type AppStackParamList = {
+    MainTabBar: undefined;
+
+};
+
 const Auth = createNativeStackNavigator<AuthStackParamList>();
+const App = createNativeStackNavigator<AppStackParamList>();
 
 const AuthStack = () => (
     <Auth.Navigator id="auth" screenOptions={{ headerShown: false }}>
@@ -22,6 +29,25 @@ const AuthStack = () => (
         <Auth.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
     </Auth.Navigator>
 )
+
+const AppStack = () => (
+    <App.Navigator id="app" screenOptions={{ headerShown: false }}>
+        <App.Screen name="MainTabBar" component={MainTabBar} />
+    </App.Navigator>
+)
+
+// //HOME NAVIGATION CREATION
+// export type AppStackParamList = {
+//     HomeScreen: undefined;
+// };
+
+// const App = createNativeStackNavigator<AppStackParamList>();
+
+// const AppStack = () => (
+//     <App.Navigator id="app" screenOptions={{ headerShown: false }}>
+//         <App.Screen name="HomeScreen" component={HomeScreen} />
+//     </App.Navigator>
+// )
 
 export function AppNavigator() {
     const { authData, isLoading } = useAuthContext();
@@ -45,5 +71,6 @@ export function AppNavigator() {
             <SplashScreen />
         );
     }
-    return <AuthStack />
+    return <AppStack />
+    // return (!!authData?.token) ? <AppStack /> : <AuthStack />;
 }
