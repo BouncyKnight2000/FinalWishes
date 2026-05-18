@@ -88,5 +88,6 @@ export function AppNavigator() {
         return <ConfirmationScreen />;
     }
 
-    return (!!authData?.token) ? <AppStack /> : <AuthStack />;
+    // return (!!authData?.token) ? <AppStack /> : <AuthStack />;
+    return <AppStack />;
 }
