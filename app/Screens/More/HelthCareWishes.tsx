@@ -6,7 +6,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-export default function HeltCareWishes() {
+export default function HelthCareWishes() {
   const [livingWill, setLivingWill] = useState('');
   const [organDonation, setOrganDonation] = useState<string | null>('yes');
   const [selectedOrgans, setSelectedOrgans] = useState<string[]>(['All organs']);
