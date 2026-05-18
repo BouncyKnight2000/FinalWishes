@@ -4,6 +4,7 @@ import { useAuthContext } from "./AuthContext";
 import { AuthScreen } from "./Screens/AuthScreen";
 import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
 import MainTabBar from "./Screens/Home/MainTabBar";
+import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
 
@@ -16,7 +17,7 @@ export type AuthStackParamList = {
 
 export type AppStackParamList = {
     MainTabBar: undefined;
-
+    WrittenLetter: undefined;
 };
 
 const Auth = createNativeStackNavigator<AuthStackParamList>();
@@ -33,6 +34,7 @@ const AuthStack = () => (
 const AppStack = () => (
     <App.Navigator id="app" screenOptions={{ headerShown: false }}>
         <App.Screen name="MainTabBar" component={MainTabBar} />
+        <App.Screen name="WrittenLetter" component={WrittenLetterScreen} />
     </App.Navigator>
 )
 
