@@ -8,9 +8,10 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    View,
-    TouchableOpacity
+    TouchableOpacity,
+    View
 } from "react-native";
+import Header from "@/app/components/Header";
 
 export default function Home() {
     return (
@@ -19,16 +20,7 @@ export default function Home() {
             contentContainerStyle={styles.contentContainer}
         >
             {/* HEADER */}
-            <View style={styles.header}>
-                <View>
-                    <Text style={styles.welcome}>Welcome back</Text>
-                    <Text style={styles.name}>Hi, Eleanor</Text>
-                </View>
-                <Image
-                    source={homeImages.single_person}
-                    style={styles.profileImage}
-                />
-            </View>
+            <Header />
 
             {/* HERO CARD */}
             <LinearGradient
@@ -276,7 +268,7 @@ export default function Home() {
                 </View>
             </View>
 
-            <View style={{ height: 120 }} />
+            {/* <View style={{ height: 120 }} /> */}
         </ScrollView>
     );
 }
@@ -290,29 +282,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         backgroundColor: AppColors.bgColor,
         paddingTop: 10,
-    },
-    header: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        height: 44,
-        marginBottom: 15,
-    },
-    welcome: {
-        fontSize: 13,
-        color: AppColors.lightBlack,
-        fontFamily: fonts.InterRegular,
-    },
-    name: {
-        fontSize: 20,
-        color: AppColors.lightBlack,
-        fontFamily: fonts.InterSemiBold,
-        marginTop: 4,
-    },
-    profileImage: {
-        width: 44,
-        height: 44,
-        borderRadius: 22,
     },
     heroCard: {
         borderRadius: 20,
@@ -401,9 +370,10 @@ const styles = StyleSheet.create({
         fontFamily: fonts.InterRegular,
     },
     arrow: {
-        width: 16,
-        height: 16,
+        width: 12,
+        height: 12,
         tintColor: AppColors.lightBlack,
+        resizeMode: "contain",
     },
     actionCard: {
         backgroundColor: "#fff",
@@ -514,9 +484,10 @@ const styles = StyleSheet.create({
         fontFamily: fonts.InterSemiBold,
     },
     gridArrow: {
-        width: 14,
-        height: 14,
+        width: 12,
+        height: 12,
         tintColor: "#D3B0B0",
+        resizeMode: "contain",
     },
     sectionTitle: {
         marginTop: 24,
@@ -558,8 +529,9 @@ const styles = StyleSheet.create({
         fontFamily: fonts.InterRegular,
     },
     listArrow: {
-        width: 16,
-        height: 16,
+        width: 12,
+        height: 12,
         tintColor: AppColors.babyPink,
+        resizeMode: "contain",
     },
 });
