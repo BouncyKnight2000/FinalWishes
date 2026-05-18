@@ -4,6 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../AppNavigator';
 import { useAuthContext } from '../AuthContext';
+import { auth } from '../firebaseConfig';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 export const useAuthViewModel = () => {
     const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
@@ -50,16 +52,40 @@ export const useAuthViewModel = () => {
         try {
             setIsLoading(true);
             if (isSignUp) {
-                // Perform sign up simulation/API call
-                await setAuthState('mock-token-123', email.trim(), fullName.trim());
+                // Register the user with Firebase Auth
+                const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+                const user = userCredential.user;
+                
+                // Set their visual display name
+                await updateProfile(user, { displayName: fullName.trim() });
+                
+                // Locally sync state
+                const token = await user.getIdToken();
+                await setAuthState(token, user.email || '', fullName.trim());
+                
                 Alert.alert('Success', 'Account created successfully!');
             } else {
-                // Perform sign in simulation/API call
-                await setAuthState('mock-token-123', email.trim(), 'Sarah Jenkins');
+                // Log the user in with Firebase Auth
+                const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
+                const user = userCredential.user;
+                
+                const token = await user.getIdToken();
+                await setAuthState(token, user.email || '', user.displayName || '');
+                
                 Alert.alert('Success', 'Signed in successfully!');
             }
         } catch (error: any) {
-            Alert.alert('Error', error.message || 'An error occurred during authentication.');
+            let userFriendlyMessage = 'An error occurred during authentication.';
+            if (error.code === 'auth/email-already-in-use') {
+                userFriendlyMessage = 'This email address is already in use by another account.';
+            } else if (error.code === 'auth/invalid-credential') {
+                userFriendlyMessage = 'Invalid email or password. Please try again.';
+            } else if (error.code === 'auth/weak-password') {
+                userFriendlyMessage = 'The password is too weak.';
+            } else if (error.code === 'auth/invalid-email') {
+                userFriendlyMessage = 'The email address is badly formatted.';
+            }
+            Alert.alert('Error', userFriendlyMessage);
         } finally {
             setIsLoading(false);
         }

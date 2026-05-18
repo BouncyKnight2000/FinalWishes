@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 // Show the custom splash screen for exactly 3 seconds
                 setTimeout(() => {
                     setIsLoading(false);
-                }, 3000);
+                }, 2000);
             }
         };
 
