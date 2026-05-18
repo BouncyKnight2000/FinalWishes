@@ -41,15 +41,7 @@ export const WrittenLetterScreen = () => {
     };
 
     const handleSchedule = () => {
-        if (!recipient.trim() || !messageTitle.trim() || !personalMessage.trim()) {
-            Alert.alert('Error', 'Please fill in all fields before scheduling.');
-            return;
-        }
-        Alert.alert(
-            'Schedule Letter',
-            `Your letter to ${recipient} will be securely scheduled for delivery on your chosen occasion.`,
-            [{ text: 'Confirm' }]
-        );
+        navigation.navigate('Calendar' as never);
     };
 
     const handleDelete = () => {

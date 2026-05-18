@@ -1,5 +1,5 @@
-import { AppColors } from "@/app/color";
-import { homeImages } from "@/app/image";
+import { AppColors } from "../../color";
+import { homeImages } from "../../image";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import React from "react";

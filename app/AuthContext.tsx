@@ -38,6 +38,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         // Hide native splash screen immediately to show our custom one
         SplashScreen.hideAsync().catch(console.error);
 
+        // Safety fallback: force hide splash screen after 2.5s if Firebase auth listener hangs
+        const safetyTimer = setTimeout(() => {
+            setIsLoading(false);
+        }, 2500);
+
         // Listen for Firebase Auth state changes
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
             try {
@@ -57,12 +62,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             } finally {
                 // Ensure the custom splash screen is displayed for a minimum of 2 seconds
                 setTimeout(() => {
+                    clearTimeout(safetyTimer);
                     setIsLoading(false);
                 }, 1000);
             }
         });
 
-        return () => unsubscribe();
+        return () => {
+            clearTimeout(safetyTimer);
+            unsubscribe();
+        };
     }, []);
 
     return (

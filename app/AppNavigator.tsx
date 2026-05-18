@@ -7,6 +7,7 @@ import MainTabBar from "./Screens/Home/MainTabBar";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
+import Calendar from "./Screens/Home/Calendar";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
@@ -18,6 +19,7 @@ export type AuthStackParamList = {
 export type AppStackParamList = {
     MainTabBar: undefined;
     WrittenLetter: undefined;
+    Calendar: undefined;
 };
 
 const Auth = createNativeStackNavigator<AuthStackParamList>();
@@ -35,6 +37,7 @@ const AppStack = () => (
     <App.Navigator id="app" screenOptions={{ headerShown: false }}>
         <App.Screen name="MainTabBar" component={MainTabBar} />
         <App.Screen name="WrittenLetter" component={WrittenLetterScreen} />
+        <App.Screen name="Calendar" component={Calendar} />
     </App.Navigator>
 )
 
