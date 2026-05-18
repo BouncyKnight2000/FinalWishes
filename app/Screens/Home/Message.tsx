@@ -29,7 +29,7 @@ export default function Message() {
             <TouchableOpacity style={styles.actionCard} onPress={() => navigation.navigate('WrittenLetter' as never)}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
-                        <Image source={homeImages.message} style={styles.actionIcon} resizeMode="contain" />
+                        <Image source={homeImages.written_letter} style={styles.actionIcon} resizeMode="contain" />
                     </View>
                     <View style={styles.tagFree}>
                         <Text style={styles.tagTextFree}>Free</Text>
@@ -42,7 +42,7 @@ export default function Message() {
             <View style={styles.actionCard}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
-                        <Image source={homeImages.notificationBing} style={styles.actionIcon} resizeMode="contain" />
+                        <Image source={homeImages.microphone} style={styles.actionIcon} resizeMode="contain" />
                     </View>
                     <View style={styles.tagPremium}>
                         <Text style={styles.tagTextPremium}>Premium</Text>
@@ -55,7 +55,7 @@ export default function Message() {
             <View style={styles.actionCard}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
-                        <Image source={homeImages.notification} style={styles.actionIcon} resizeMode="contain" />
+                        <Image source={homeImages.video} style={styles.actionIcon} resizeMode="contain" />
                     </View>
                     <View style={styles.tagPremium}>
                         <Text style={styles.tagTextPremium}>Premium</Text>
@@ -84,7 +84,7 @@ export default function Message() {
                 </View>
                 <View style={styles.messageBottom}>
                     <View style={styles.tagDetail}>
-                        <Image source={homeImages.about} style={styles.tagIcon} resizeMode="contain" />
+                        <Image source={homeImages.text_document} style={styles.tagIcon} resizeMode="contain" />
                         <Text style={styles.tagDetailText}>Text Document</Text>
                     </View>
                 </View>
@@ -103,11 +103,11 @@ export default function Message() {
                 </View>
                 <View style={styles.messageBottom}>
                     <View style={styles.tagDetail}>
-                        <Image source={homeImages.notificationBing} style={styles.tagIcon} resizeMode="contain" />
+                        <Image source={homeImages.audio_record} style={styles.tagIcon} resizeMode="contain" />
                         <Text style={styles.tagDetailText}>Audio Recording</Text>
                     </View>
                     <View style={styles.tagDetail}>
-                        <Image source={homeImages.about} style={styles.tagIcon} resizeMode="contain" />
+                        <Image source={homeImages.clock} style={styles.tagIcon} resizeMode="contain" />
                         <Text style={styles.tagDetailText}>3:45</Text>
                     </View>
                 </View>
@@ -126,11 +126,11 @@ export default function Message() {
                 </View>
                 <View style={styles.messageBottom}>
                     <View style={styles.tagDetail}>
-                        <Image source={homeImages.notificationBing} style={styles.tagIcon} resizeMode="contain" />
+                        <Image source={homeImages.video} style={styles.tagIcon} resizeMode="contain" />
                         <Text style={styles.tagDetailText}>Audio Recording</Text>
                     </View>
                     <View style={styles.tagDetail}>
-                        <Image source={homeImages.about} style={styles.tagIcon} resizeMode="contain" />
+                        <Image source={homeImages.clock} style={styles.tagIcon} resizeMode="contain" />
                         <Text style={styles.tagDetailText}>3:45</Text>
                     </View>
                 </View>
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
         color: AppColors.lightBlack,
     },
     tagPremium: {
-        backgroundColor: "#FDF5E6",
+        backgroundColor: AppColors.bgColor,
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 12,
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     tagTextPremium: {
         fontSize: 12,
         fontFamily: fonts.InterSemiBold,
-        color: "#B8860B", // Dark golden rod
+        color: AppColors.lightBlack, // Dark golden rod
     },
     actionTitle: {
         fontSize: 18,
