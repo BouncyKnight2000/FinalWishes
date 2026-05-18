@@ -15,7 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import About from "./About";
 import Home from "./Home";
 import Message from "./Message";
-import More from "./More";
+import MoreStack from "./MoreStack";
 
 
 const Tab = createBottomTabNavigator();
@@ -38,7 +38,7 @@ export default function MainTabBar() {
           <Tab.Screen name="Home" component={Home} />
           <Tab.Screen name="About" component={About} />
           <Tab.Screen name="Messages" component={Message} />
-          <Tab.Screen name="More" component={More} />
+          <Tab.Screen name="More" component={MoreStack} />
 
         </Tab.Navigator>
       </View>
@@ -92,7 +92,17 @@ function CustomTabBar({ state, navigation }: any) {
               key={route.key}
               activeOpacity={0.8}
               style={styles.tabButton}
-              onPress={() => navigation.navigate(route.name)}
+              onPress={() => {
+                const event = navigation.emit({
+                  type: 'tabPress',
+                  target: route.key,
+                  canPreventDefault: true,
+                });
+
+                if (!isFocused && !event.defaultPrevented) {
+                  navigation.navigate({ name: route.name, merge: true });
+                }
+              }}
             >
               <Image
                 source={tab?.icon}
