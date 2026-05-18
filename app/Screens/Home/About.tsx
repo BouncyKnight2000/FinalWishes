@@ -47,7 +47,7 @@ export default function About() {
             style={{ flex: 1 }}
         >
             <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 80, backgroundColor: AppColors.bgColor, paddingTop: 10 }}
+                contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 20, backgroundColor: AppColors.bgColor, paddingTop: 10 }}
                 showsVerticalScrollIndicator={false}
             >
                 <Header />
@@ -281,7 +281,7 @@ export default function About() {
                     colors={['#F3B9BC', '#ED9A9C', '#FCD7D8']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
-                    style={{ borderRadius: 24, padding: 20, shadowColor: '#ED9A9C', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.15, shadowRadius: 15, elevation: 5, marginBottom: 20 }}
+                    style={{ borderRadius: 24, padding: 20, shadowColor: '#ED9A9C', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.15, shadowRadius: 15, elevation: 5 }}
                 >
                     {/* Title with magic star icon */}
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
@@ -357,31 +357,31 @@ export default function About() {
                         <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#666666' }}>Your information is private and only shared.</Text>
                     </View>
                 </LinearGradient>
+
+                {/* 10. BOTTOM ACTIONS BAR (SCROLLABLE & NON-FLOATING) */}
+                <View style={{ height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10, marginTop: 20, marginBottom: 12 }}>
+                    {/* Save Button */}
+                    <TouchableOpacity
+                        onPress={handleSave}
+                        disabled={isSaving}
+                        style={{ width: width * 0.38, height: 50, borderRadius: 25, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#EDE8E0' }}
+                    >
+                        {isSaving ? (
+                            <ActivityIndicator size="small" color="#1A1A1A" />
+                        ) : (
+                            <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Save</Text>
+                        )}
+                    </TouchableOpacity>
+
+                    {/* Draft Button */}
+                    <TouchableOpacity
+                        onPress={handleSave}
+                        style={{ width: width * 0.44, height: 50, borderRadius: 25, backgroundColor: '#F3B9BC', justifyContent: 'center', alignItems: 'center', shadowColor: '#F3B9BC', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
+                    >
+                        <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Draft</Text>
+                    </TouchableOpacity>
+                </View>
             </ScrollView>
-
-            {/* 10. BOTTOM FLOATING ACTIONS BAR */}
-            <View style={{ position: 'absolute', bottom: 16, left: 20, right: 20, height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10 }}>
-                {/* Save Button */}
-                <TouchableOpacity
-                    onPress={handleSave}
-                    disabled={isSaving}
-                    style={{ width: width * 0.38, height: 50, borderRadius: 25, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#EDE8E0' }}
-                >
-                    {isSaving ? (
-                        <ActivityIndicator size="small" color="#1A1A1A" />
-                    ) : (
-                        <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Save</Text>
-                    )}
-                </TouchableOpacity>
-
-                {/* Draft Button */}
-                <TouchableOpacity
-                    onPress={handleSave}
-                    style={{ width: width * 0.44, height: 50, borderRadius: 25, backgroundColor: '#F3B9BC', justifyContent: 'center', alignItems: 'center', shadowColor: '#F3B9BC', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
-                >
-                    <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Draft</Text>
-                </TouchableOpacity>
-            </View>
         </KeyboardAvoidingView>
     );
 }
