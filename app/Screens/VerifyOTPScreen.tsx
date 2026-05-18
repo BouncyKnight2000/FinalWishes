@@ -1,27 +1,35 @@
-import React, { useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions } from 'react-native';
+import React from 'react';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { Images } from '../image';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../AppNavigator';
+import { useFonts, Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { BreeSerif_400Regular } from '@expo-google-fonts/bree-serif';
+import { useVerifyOTPViewModel } from '../Hooks/useVerifyOTPViewModel';
 
 const { height } = Dimensions.get('window');
 type Props = NativeStackScreenProps<AuthStackParamList, 'VerifyOTP'>;
 
 export const VerifyOTPScreen = ({ navigation }: Props) => {
-    const [otp, setOtp] = useState(['', '', '', '']);
-    const inputs = useRef<Array<TextInput | null>>([]);
+    const [fontsLoaded] = useFonts({
+        BreeSerif_400Regular,
+        Inter_400Regular,
+        Inter_600SemiBold,
+    });
 
-    const handleOtpChange = (value: string, index: number) => {
-        const newOtp = [...otp];
-        newOtp[index] = value;
-        setOtp(newOtp);
-        if (value && index < 3) {
-            inputs.current[index + 1]?.focus();
-        }
-    };
+    const {
+        otp,
+        isLoading,
+        inputs,
+        handleOtpChange,
+        handleKeyPress,
+        handleConfirm,
+    } = useVerifyOTPViewModel();
+
+    if (!fontsLoaded) return null; // wait till font loads
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FDF9F4' }} edges={['top', 'bottom']}>
@@ -45,21 +53,31 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
                         {[0, 1, 2, 3].map((index) => (
                             <TextInput
                                 key={index}
-                                ref={(ref) => inputs.current[index] = ref}
+                                ref={(ref) => {
+                                    inputs.current[index] = ref;
+                                }}
                                 style={{ width: 60, height: 60, borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, textAlign: 'center', fontSize: 24, fontFamily: 'Inter_600SemiBold', color: '#1A1A1A' }}
                                 keyboardType="number-pad"
                                 maxLength={1}
                                 value={otp[index]}
                                 onChangeText={(val) => handleOtpChange(val, index)}
+                                onKeyPress={(e) => handleKeyPress(e, index)}
                             />
                         ))}
                     </View>
 
                     <TouchableOpacity 
-                        onPress={() => navigation.navigate('ResetPassword')}
+                        onPress={handleConfirm}
+                        disabled={isLoading}
                         style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginBottom: 30 }}>
-                        <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Confirm</Text>
-                        <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
+                        {isLoading ? (
+                            <ActivityIndicator size="small" color="#1A1A1A" />
+                        ) : (
+                            <>
+                                <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Confirm</Text>
+                                <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
+                            </>
+                        )}
                     </TouchableOpacity>
 
                     {/* Note Box */}

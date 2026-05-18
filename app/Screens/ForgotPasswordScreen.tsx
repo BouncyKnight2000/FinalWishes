@@ -1,16 +1,36 @@
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { Images } from '../image';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../AppNavigator';
+import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { BreeSerif_400Regular } from '@expo-google-fonts/bree-serif';
+import { useForgotPasswordViewModel } from '../Hooks/useForgotPasswordViewModel';
 
 const { height } = Dimensions.get('window');
 type Props = NativeStackScreenProps<AuthStackParamList, 'ForgotPassword'>;
 
 export const ForgotPasswordScreen = ({ navigation }: Props) => {
+    const [fontsLoaded] = useFonts({
+        BreeSerif_400Regular,
+        Inter_400Regular,
+        Inter_500Medium,
+        Inter_600SemiBold,
+    });
+
+    const {
+        email,
+        setEmail,
+        isLoading,
+        handleSendResetLink,
+        handleBackToSignIn,
+    } = useForgotPasswordViewModel();
+
+    if (!fontsLoaded) return null; // wait till font loads
+
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FDF9F4' }} edges={['top', 'bottom']}>
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 196, opacity: 1 }}>
@@ -36,19 +56,28 @@ export const ForgotPasswordScreen = ({ navigation }: Props) => {
                             placeholderTextColor="#E0E0E0"
                             keyboardType="email-address"
                             autoCapitalize="none"
+                            value={email}
+                            onChangeText={setEmail}
                             style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                         />
                     </View>
 
                     <TouchableOpacity 
-                        onPress={() => navigation.navigate('VerifyOTP')}
+                        onPress={handleSendResetLink}
+                        disabled={isLoading}
                         style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginBottom: 20 }}>
-                        <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Continue</Text>
-                        <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
+                        {isLoading ? (
+                            <ActivityIndicator size="small" color="#1A1A1A" />
+                        ) : (
+                            <>
+                                <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Continue</Text>
+                                <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
+                            </>
+                        )}
                     </TouchableOpacity>
 
                     <TouchableOpacity 
-                        onPress={() => navigation.goBack()}
+                        onPress={handleBackToSignIn}
                         style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginBottom: 30 }}>
                         <Text style={{ fontSize: 15, color: '#1A1A1A', fontFamily: 'Inter_500Medium', marginRight: 8 }}>Back to sign in</Text>
                         <Text style={{ fontSize: 16, color: '#F3B9BC' }}>→</Text>

@@ -31,19 +31,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
         const checkAuthStatus = async () => {
             try {
-                await SplashScreen.preventAutoHideAsync();
-                // Give it a bit of time so user can see the splash screen
-                await new Promise(resolve => setTimeout(resolve, 2000));
-
-                // const data = await getAuthDatainPhone();
-                // if (data) {
-                //     setAuthState(data.token, data.email, data.name);
-                // }
+                // Hide native splash screen immediately to reveal the custom splash screen
+                await SplashScreen.hideAsync();
             } catch (error) {
                 console.log('Initial auth check failed:', error);
             } finally {
-                setIsLoading(false);
-                await SplashScreen.hideAsync();
+                // Show the custom splash screen for exactly 3 seconds
+                setTimeout(() => {
+                    setIsLoading(false);
+                }, 3000);
             }
         };
 

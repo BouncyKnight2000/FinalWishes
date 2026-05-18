@@ -32,11 +32,14 @@ export const OnboardingScreen = ({ navigation }: Props) => {
         return null;
     }
 
-    const getItemLayout = (_: any, index: number) => ({
-        length: SNAP_INTERVAL,
-        offset: SNAP_INTERVAL * index,
-        index,
-    });
+    const getItemLayout = (_: any, index: number) => {
+        const paddingLeft = (width - ITEM_WIDTH - 60) / 2;
+        return {
+            length: SNAP_INTERVAL,
+            offset: SNAP_INTERVAL * index - paddingLeft,
+            index,
+        };
+    };
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FCF7F3' }} edges={['top', 'bottom']}>
@@ -83,19 +86,19 @@ export const OnboardingScreen = ({ navigation }: Props) => {
                 <Text style={{ marginTop: 10, fontSize: 14, color: '#666666', fontFamily: 'Inter_400Regular' }}>Explore at your convenience.</Text>
             </View>
 
-            <TouchableOpacity 
+            <TouchableOpacity
                 onPress={() => navigation.replace('Auth')}
                 style={{
-                backgroundColor: '#F5C6C9', // Soft pink to match the button
-                marginHorizontal: 40,
-                marginTop: 40,
-                marginBottom: 20,
-                paddingVertical: 18,
-                borderRadius: 30,
-                alignItems: 'center',
-                flexDirection: 'row',
-                justifyContent: 'center',
-            }}>
+                    backgroundColor: '#F5C6C9', // Soft pink to match the button
+                    marginHorizontal: 40,
+                    marginTop: 40,
+                    marginBottom: 20,
+                    paddingVertical: 18,
+                    borderRadius: 30,
+                    alignItems: 'center',
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                }}>
                 <Text style={{ fontSize: 18, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Continue</Text>
                 <Text style={{ fontSize: 20, color: '#1A1A1A' }}>→</Text>
             </TouchableOpacity>
