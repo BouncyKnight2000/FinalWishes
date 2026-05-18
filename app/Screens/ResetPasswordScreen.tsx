@@ -1,40 +1,18 @@
-import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
-import { Images } from '../image';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Image } from 'expo-image';
+import React, { useState } from 'react';
+import { Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthStackParamList } from '../AppNavigator';
-import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { BreeSerif_400Regular } from '@expo-google-fonts/bree-serif';
-import { useResetPasswordViewModel } from '../Hooks/useResetPasswordViewModel';
+import { Images } from '../image';
 
 const { height } = Dimensions.get('window');
 type Props = NativeStackScreenProps<AuthStackParamList, 'ResetPassword'>;
 
 export const ResetPasswordScreen = ({ navigation }: Props) => {
-    const [fontsLoaded] = useFonts({
-        BreeSerif_400Regular,
-        Inter_400Regular,
-        Inter_500Medium,
-        Inter_600SemiBold,
-    });
-
-    const {
-        password,
-        setPassword,
-        confirmPassword,
-        setConfirmPassword,
-        showPassword1,
-        setShowPassword1,
-        showPassword2,
-        setShowPassword2,
-        isLoading,
-        handleResetPassword,
-    } = useResetPasswordViewModel();
-
-    if (!fontsLoaded) return null; // wait till font loads
+    const [showPassword1, setShowPassword1] = useState(false);
+    const [showPassword2, setShowPassword2] = useState(false);
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FDF9F4' }} edges={['top', 'bottom']}>
@@ -61,8 +39,6 @@ export const ResetPasswordScreen = ({ navigation }: Props) => {
                                 placeholder="••••••••"
                                 placeholderTextColor="#E0E0E0"
                                 secureTextEntry={!showPassword1}
-                                value={password}
-                                onChangeText={setPassword}
                                 style={{ flex: 1, paddingVertical: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                             />
                             <TouchableOpacity onPress={() => setShowPassword1(!showPassword1)} style={{ padding: 8 }}>
@@ -78,8 +54,6 @@ export const ResetPasswordScreen = ({ navigation }: Props) => {
                                 placeholder="••••••••"
                                 placeholderTextColor="#E0E0E0"
                                 secureTextEntry={!showPassword2}
-                                value={confirmPassword}
-                                onChangeText={setConfirmPassword}
                                 style={{ flex: 1, paddingVertical: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                             />
                             <TouchableOpacity onPress={() => setShowPassword2(!showPassword2)} style={{ padding: 8 }}>
@@ -89,17 +63,10 @@ export const ResetPasswordScreen = ({ navigation }: Props) => {
                     </View>
 
                     <TouchableOpacity 
-                        onPress={handleResetPassword}
-                        disabled={isLoading}
+                        onPress={() => navigation.navigate('Auth')}
                         style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginBottom: 30 }}>
-                        {isLoading ? (
-                            <ActivityIndicator size="small" color="#1A1A1A" />
-                        ) : (
-                            <>
-                                <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Confirm</Text>
-                                <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
-                            </>
-                        )}
+                        <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>Confirm</Text>
+                        <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
                     </TouchableOpacity>
 
                     {/* Note Box */}

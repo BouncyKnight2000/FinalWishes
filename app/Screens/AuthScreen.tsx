@@ -1,44 +1,19 @@
 import { Feather } from '@expo/vector-icons';
-import { Image } from 'expo-image';
-import React from 'react';
-import { Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Images } from '../image';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Image } from 'expo-image';
+import React, { useState } from 'react';
+import { Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthStackParamList } from '../AppNavigator';
-import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { BreeSerif_400Regular } from '@expo-google-fonts/bree-serif';
-import { useAuthViewModel } from '../Hooks/useAuthViewModel';
+import { Images } from '../image';
 
 const { height } = Dimensions.get('window');
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Auth'>;
 
 export const AuthScreen = ({ navigation }: Props) => {
-    const [fontsLoaded] = useFonts({
-        BreeSerif_400Regular,
-        Inter_400Regular,
-        Inter_500Medium,
-        Inter_600SemiBold,
-    });
-
-    const {
-        isSignUp,
-        setIsSignUp,
-        fullName,
-        setFullName,
-        email,
-        setEmail,
-        password,
-        setPassword,
-        showPassword,
-        setShowPassword,
-        isLoading,
-        handleForgotPasswordNavigation,
-        handleAuth,
-    } = useAuthViewModel();
-
-    if (!fontsLoaded) return null; // wait till font loads
+    const [isSignUp, setIsSignUp] = useState(true);
+    const [showPassword, setShowPassword] = useState(false);
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FDF9F4' }} edges={['top', 'bottom']}>
@@ -80,8 +55,6 @@ export const AuthScreen = ({ navigation }: Props) => {
                             <TextInput
                                 placeholder="Sarah Jenkins"
                                 placeholderTextColor="#A0A0A0"
-                                value={fullName}
-                                onChangeText={setFullName}
                                 style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                             />
                         </View>
@@ -94,8 +67,6 @@ export const AuthScreen = ({ navigation }: Props) => {
                             placeholderTextColor="#E0E0E0"
                             keyboardType="email-address"
                             autoCapitalize="none"
-                            value={email}
-                            onChangeText={setEmail}
                             style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                         />
                     </View>
@@ -107,8 +78,6 @@ export const AuthScreen = ({ navigation }: Props) => {
                                 placeholder="••••••••"
                                 placeholderTextColor="#E0E0E0"
                                 secureTextEntry={!showPassword}
-                                value={password}
-                                onChangeText={setPassword}
                                 style={{ flex: 1, paddingVertical: 16, fontSize: 15, fontFamily: 'Inter_400Regular', color: '#1A1A1A' }}
                             />
                             <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={{ padding: 8 }}>
@@ -119,7 +88,7 @@ export const AuthScreen = ({ navigation }: Props) => {
 
                     {!isSignUp && (
                         <TouchableOpacity 
-                            onPress={handleForgotPasswordNavigation}
+                            onPress={() => navigation.navigate('ForgotPassword')}
                             style={{ alignSelf: 'flex-end', marginBottom: 20 }}
                         >
                             <Text style={{ fontSize: 13, color: '#1A1A1A', fontFamily: 'Inter_500Medium' }}>Forgot Password?</Text>
@@ -129,19 +98,9 @@ export const AuthScreen = ({ navigation }: Props) => {
                     {isSignUp && <View style={{ height: 10 }} />}
 
                     {/* Action Button */}
-                    <TouchableOpacity 
-                        onPress={handleAuth}
-                        disabled={isLoading}
-                        style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginTop: 10, marginBottom: 30 }}
-                    >
-                        {isLoading ? (
-                            <ActivityIndicator size="small" color="#1A1A1A" />
-                        ) : (
-                            <>
-                                <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>{isSignUp ? 'Create Account' : 'Sign In'}</Text>
-                                <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
-                            </>
-                        )}
+                    <TouchableOpacity style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginTop: 10, marginBottom: 30 }}>
+                        <Text style={{ fontSize: 17, color: '#1A1A1A', fontFamily: 'Inter_600SemiBold', marginRight: 10 }}>{isSignUp ? 'Create Account' : 'Sign In'}</Text>
+                        <Text style={{ fontSize: 18, color: '#1A1A1A' }}>→</Text>
                     </TouchableOpacity>
 
                     {/* Note Box */}

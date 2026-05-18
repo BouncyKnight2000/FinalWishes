@@ -1,25 +1,25 @@
-import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Image } from 'expo-image';
-import { Feather } from '@expo/vector-icons';
-import { Images } from '../image';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AuthStackParamList } from '../AppNavigator';
-import { useFonts, Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { BreeSerif_400Regular } from '@expo-google-fonts/bree-serif';
+import { Inter_400Regular, Inter_600SemiBold, useFonts } from '@expo-google-fonts/inter';
+import { Feather } from '@expo/vector-icons';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Image } from 'expo-image';
+import React from 'react';
+import { ActivityIndicator, Dimensions, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AuthStackParamList } from '../AppNavigator';
 import { useVerifyOTPViewModel } from '../Hooks/useVerifyOTPViewModel';
-
+import { Images } from '../image';
+ 
 const { height } = Dimensions.get('window');
 type Props = NativeStackScreenProps<AuthStackParamList, 'VerifyOTP'>;
-
+ 
 export const VerifyOTPScreen = ({ navigation }: Props) => {
     const [fontsLoaded] = useFonts({
         BreeSerif_400Regular,
         Inter_400Regular,
         Inter_600SemiBold,
     });
-
+ 
     const {
         otp,
         isLoading,
@@ -28,15 +28,15 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
         handleKeyPress,
         handleConfirm,
     } = useVerifyOTPViewModel();
-
+ 
     if (!fontsLoaded) return null; // wait till font loads
-
+ 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: '#FDF9F4' }} edges={['top', 'bottom']}>
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 196, opacity: 1 }}>
                 <Image source={Images.authbg} style={{ width: '100%', height: '100%' }} contentFit="cover" />
             </View>
-
+ 
             <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingTop: 60 }} showsVerticalScrollIndicator={false}>
                 <View style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 24, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.05, shadowRadius: 20, elevation: 5, marginBottom: 30, marginTop: 80 }}>
                     
@@ -48,7 +48,7 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
                     <View style={{ alignItems: 'center', marginBottom: 30 }}>
                         <Text style={{ fontSize: 14, color: '#666', fontFamily: 'Inter_400Regular' }}>Verify OTP to sign up</Text>
                     </View>
-
+ 
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 30 }}>
                         {[0, 1, 2, 3].map((index) => (
                             <TextInput
@@ -65,8 +65,8 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
                             />
                         ))}
                     </View>
-
-                    <TouchableOpacity 
+ 
+                    <TouchableOpacity
                         onPress={handleConfirm}
                         disabled={isLoading}
                         style={{ backgroundColor: '#F3B9BC', borderRadius: 30, paddingVertical: 18, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', marginBottom: 30 }}>
@@ -79,7 +79,7 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
                             </>
                         )}
                     </TouchableOpacity>
-
+ 
                     {/* Note Box */}
                     <View style={{ marginTop: 'auto', backgroundColor: '#F9F5EF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center' }}>
                         <View style={{ backgroundColor: '#FFFFFF', borderRadius: 12, width: 40, height: 40, justifyContent: 'center', alignItems: 'center', marginRight: 14 }}>
@@ -91,7 +91,7 @@ export const VerifyOTPScreen = ({ navigation }: Props) => {
                         </View>
                     </View>
                 </View>
-
+ 
                 {/* Footer Links */}
                 <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginBottom: 40, marginTop: 'auto' }}>
                     <TouchableOpacity><Text style={{ fontSize: 13, color: '#333', fontFamily: 'Inter_400Regular' }}>Privacy Policy</Text></TouchableOpacity>
