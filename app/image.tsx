@@ -2,6 +2,7 @@ export const Images = {
     splashBG: require("@/assets/images/AppImage/Splash.png"),
     heroBanner: require("@/assets/images/AppImage/HeroBanner1.png"),
     authbg: require("@/assets/images/AppImage/AuthBG.png"),
+    ProfileBG: require("@/assets/images/AppImage/ProfileBG.png"),
 }
 
 export const homeImages = {
@@ -18,4 +19,10 @@ export const homeImages = {
     health: require("@/assets/images/AppImage/health.png"),
     Funeral: require("@/assets/images/AppImage/Funeral.png"),
     bank: require("@/assets/images/AppImage/bank.png"),
+    clock: require("@/assets/images/AppImage/clock.png"),
+    audio_record: require("@/assets/images/AppImage/audio_record.png"),
+    text_document: require("@/assets/images/AppImage/text_document.png"),
+    video: require("@/assets/images/AppImage/video.png"),
+    microphone: require("@/assets/images/AppImage/microphone.png"),
+    written_letter: require("@/assets/images/AppImage/written_letter.png"),
 }
