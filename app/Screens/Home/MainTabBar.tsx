@@ -89,12 +89,6 @@ function CustomTabBar({ state, navigation }: any) {
             if (!isFocused && !event.defaultPrevented) {
               navigation.navigate({ name: route.name, merge: true });
             }
-            // else if (isFocused) {
-            //   if (route.name === "More") {
-            //     // If it is the MoreStack, reset/navigate back to the main 'More' dashboard screen
-            //     navigation.navigate("More", { screen: "More" });
-            //   }
-            // }
           };
 
           return (
