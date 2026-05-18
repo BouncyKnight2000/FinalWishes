@@ -1,12 +1,12 @@
 import { fonts } from '@/FontFamily/Fonts';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState, useEffect } from 'react';
 import { Alert, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import { useAuthContext } from '../../AuthContext';
 import { AppColors, AppSpacing } from '../../color';
 import Header from '../../components/Header';
+import PrimaryButton from '../../components/PrimaryButton';
 import { homeImages, Images } from '../../image';
 import * as ImagePicker from 'expo-image-picker';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
@@ -251,22 +251,13 @@ export default function More() {
             </View>
 
             {/* 5. LOGOUT BUTTON */}
-            <TouchableOpacity
+            <PrimaryButton
+                title="Logout"
                 onPress={handleLogout}
+                icon={<Feather name="arrow-right" size={16} color="#1A1A1A" />}
+                iconPosition="right"
                 style={styles.logoutButtonContainer}
-            >
-                <LinearGradient
-                    colors={['#F5C7C8', '#E3A3A4']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={styles.logoutGradient}
-                >
-                    <View style={styles.logoutContentRow}>
-                        <Text style={styles.logoutButtonText}>Logout</Text>
-                        <Feather name="arrow-right" size={16} color="#1A1A1A" style={{ marginLeft: 8 }} />
-                    </View>
-                </LinearGradient>
-            </TouchableOpacity>
+            />
 
         </ScrollView>
     );

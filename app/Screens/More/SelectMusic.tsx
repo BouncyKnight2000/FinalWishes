@@ -4,7 +4,7 @@ import HeroBanner from "@/app/components/HeroBanner";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
+import PrimaryButton from "@/app/components/PrimaryButton";
 import React, { useState, useEffect } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
@@ -155,16 +155,12 @@ export default function SelectMusic() {
                 <TouchableOpacity style={styles.discardBtn} onPress={() => { setNewTitle(''); setNewArtist(''); setShowAddForm(false); }}>
                   <Text style={styles.discardBtnText}>Discard</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={handleAddNewSong} style={styles.addBtnContainer}>
-                  <LinearGradient
-                    colors={['#F5C7C8', '#E3A3A4']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={styles.addBtnGradient}
-                  >
-                    <Text style={styles.addBtnText}>Add</Text>
-                  </LinearGradient>
-                </TouchableOpacity>
+                <PrimaryButton
+                  title="Add"
+                  onPress={handleAddNewSong}
+                  style={[styles.addBtnContainer, { elevation: 0, shadowOpacity: 0 }]}
+                  textStyle={{ fontSize: 13, fontFamily: fonts.InterMedium }}
+                />
               </View>
             </View>
           )}
@@ -194,16 +190,12 @@ export default function SelectMusic() {
 
           {/* Bottom Action Row */}
           <View style={styles.bottomActions}>
-            <TouchableOpacity style={styles.continueBtn} onPress={handleContinue}>
-              <LinearGradient
-                colors={['#F5C7C8', '#E3A3A4']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.continueBtnGradient}
-              >
-                <Text style={styles.continueBtnText}>Continue</Text>
-              </LinearGradient>
-            </TouchableOpacity>
+            <PrimaryButton
+              title="Continue"
+              onPress={handleContinue}
+              style={[styles.continueBtn, { elevation: 0, shadowOpacity: 0 }]}
+              textStyle={{ fontSize: 14, fontFamily: fonts.InterMedium }}
+            />
             
             <TouchableOpacity style={styles.undoCircleBtn} onPress={() => navigation.goBack()}>
               <Ionicons name="return-up-back" size={24} color={AppColors.lightBlack} />

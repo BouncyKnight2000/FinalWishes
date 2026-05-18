@@ -5,6 +5,7 @@ import React from 'react';
 import { ActivityIndicator, Dimensions, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { AppColors } from '../../color';
 import Header from '../../components/Header';
+import PrimaryButton from '../../components/PrimaryButton';
 import { useAuthContext } from '../../AuthContext';
 import { useAboutViewModel } from '../../Hooks/useAboutViewModel';
 import { homeImages, Images } from '../../image';
@@ -376,12 +377,12 @@ export default function About() {
                     </TouchableOpacity>
 
                     {/* Draft Button */}
-                    <TouchableOpacity
+                    <PrimaryButton
+                        title="Draft"
                         onPress={handleSave}
-                        style={{ width: width * 0.44, height: 50, borderRadius: 25, backgroundColor: '#F3B9BC', justifyContent: 'center', alignItems: 'center', shadowColor: '#F3B9BC', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
-                    >
-                        <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Draft</Text>
-                    </TouchableOpacity>
+                        style={{ width: width * 0.44, height: 50, borderRadius: 25, elevation: 0, shadowOpacity: 0 }}
+                        textStyle={{ fontSize: 15, fontFamily: 'InterSemiBold' }}
+                    />
                 </View>
             </ScrollView>
         </KeyboardAvoidingView>

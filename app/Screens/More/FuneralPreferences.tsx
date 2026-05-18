@@ -2,10 +2,10 @@ import { AppColors } from "@/app/color";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
 import BottomSaveActions from "@/app/components/BottomSaveActions";
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
@@ -240,16 +240,12 @@ export default function FuneralPreferences() {
                     <Text style={styles.discardButtonText}>Discard</Text>
                   </TouchableOpacity>
 
-                  <TouchableOpacity onPress={() => Alert.alert('Added', 'Preferences saved to draft')} style={styles.addButtonContainer}>
-                    <LinearGradient
-                      colors={['#F5C7C8', '#E3A3A4']}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
-                      style={styles.addButtonGradient}
-                    >
-                      <Text style={styles.addButtonText}>Add</Text>
-                    </LinearGradient>
-                  </TouchableOpacity>
+                  <PrimaryButton
+                    title="Add"
+                    onPress={() => Alert.alert('Added', 'Preferences saved to draft')}
+                    style={[styles.addButtonContainer, { elevation: 0, shadowOpacity: 0 }]}
+                    textStyle={{ fontSize: 13, fontFamily: fonts.InterMedium }}
+                  />
                 </View>
               </View>
             )}

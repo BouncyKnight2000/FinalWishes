@@ -1,5 +1,6 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import Header from "@/app/components/Header";
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
@@ -91,20 +92,13 @@ export default function Upgrade() {
 
         <Text style={styles.cancelText}>Cancel anytime. Secure payment processing.</Text>
 
-        <View style={styles.buttonOuterCapsule}>
-          <TouchableOpacity style={styles.upgradeButton} onPress={handleUpgrade} activeOpacity={0.8}>
-            <LinearGradient
-              colors={['#F5C7C8', '#E3A3A4']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.upgradeGradient}
-            >
-              <View style={styles.upgradeButtonContent}>
-                <Text style={styles.upgradeButtonText}>Upgrade to Premium{"   "}<Feather name="arrow-right" size={14} color="#1A1A1A" /></Text>
-              </View>
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
+        <PrimaryButton 
+          title="Upgrade to Premium"
+          onPress={handleUpgrade}
+          icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
+          iconPosition="right"
+          style={styles.buttonOuterCapsule}
+        />
 
         <Text style={styles.trialFooterText}>7-day free trial included</Text>
       </ScrollView>
@@ -140,16 +134,13 @@ export default function Upgrade() {
               </View>
             </LinearGradient>
 
-            <TouchableOpacity style={styles.modalUpgradeBtn} onPress={handleConfirmPurchase} activeOpacity={0.8}>
-              <LinearGradient
-                colors={['#F5C7C8', '#E3A3A4']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.modalUpgradeGradient}
-              >
-                <Text style={styles.modalUpgradeBtnText}>Upgrade to Premium{"   "}<Feather name="arrow-right" size={14} color="#1A1A1A" /></Text>
-              </LinearGradient>
-            </TouchableOpacity>
+            <PrimaryButton 
+              title="Upgrade to Premium"
+              onPress={handleConfirmPurchase}
+              icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
+              iconPosition="right"
+              style={styles.modalUpgradeBtn}
+            />
 
             <TouchableOpacity style={styles.modalViewMoreBtn} onPress={() => setModalVisible(false)} activeOpacity={0.8}>
               <View style={styles.modalUpgradeGradient}>

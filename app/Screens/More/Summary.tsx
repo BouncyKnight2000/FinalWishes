@@ -1,9 +1,9 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import Header from "@/app/components/Header";
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -132,16 +132,11 @@ export default function Summary() {
             <Text style={styles.dataValue}>5 songs selected</Text>
           </View>
 
-          <TouchableOpacity style={styles.cardActionsRowBtn} onPress={() => navigation.navigate('FuneralPreferences' as never)} activeOpacity={0.8}>
-            <LinearGradient
-              colors={['#F5C7C8', '#E3A3A4']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.gradientBtn}
-            >
-              <Text style={styles.gradientBtnText}>Complete Your Data</Text>
-            </LinearGradient>
-          </TouchableOpacity>
+          <PrimaryButton 
+            title="Complete Your Data"
+            onPress={() => navigation.navigate('FuneralPreferences' as never)}
+            style={{ marginTop: 10 }}
+          />
         </View>
 
         {/* LEGAL & FINANCIAL */}

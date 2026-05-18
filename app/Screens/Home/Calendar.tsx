@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
+import PrimaryButton from "@/app/components/PrimaryButton";
 import React, { useState } from 'react';
 import { Alert, Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -171,19 +171,12 @@ export default function Calendar() {
                     <Text style={styles.cancelButtonText}>Cancel</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
+                <PrimaryButton
+                    title="Schedule"
                     onPress={handleScheduleConfirm}
-                    style={styles.scheduleButtonContainer}
-                >
-                    <LinearGradient
-                        colors={['#F5C7C8', '#E3A3A4']}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.scheduleGradient}
-                    >
-                        <Text style={styles.scheduleButtonText}>Schedule</Text>
-                    </LinearGradient>
-                </TouchableOpacity>
+                    style={[styles.scheduleButtonContainer, { elevation: 0, shadowOpacity: 0 }]}
+                    textStyle={{ fontSize: 15, fontFamily: 'InterSemiBold' }}
+                />
             </View>
         </SafeAreaView>
     );

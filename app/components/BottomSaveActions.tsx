@@ -1,9 +1,9 @@
 import { AppColors } from "@/app/color";
 import { fonts } from "@/FontFamily/Fonts";
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, LayoutAnimation, Platform, UIManager } from 'react-native';
+import PrimaryButton from './PrimaryButton';
 
 // Enable layout animations for Android
 if (Platform.OS === 'android') {
@@ -33,18 +33,11 @@ export default function BottomSaveActions({
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.saveButton} onPress={onSave} activeOpacity={0.8}>
-        <LinearGradient
-          colors={['#F5C7C8', '#E3A3A4']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.saveGradient}
-        >
-          <Text style={styles.saveText} numberOfLines={1}>
-            {saveLabel}
-          </Text>
-        </LinearGradient>
-      </TouchableOpacity>
+      <PrimaryButton 
+        title={saveLabel}
+        onPress={onSave}
+        style={{ flex: 1 }}
+      />
 
       {isDirty && onRevert && (
         <TouchableOpacity 

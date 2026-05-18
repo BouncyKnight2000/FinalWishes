@@ -3,7 +3,7 @@ import Header from "@/app/components/Header";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
+import PrimaryButton from "@/app/components/PrimaryButton";
 import React from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -22,20 +22,13 @@ export default function TrustedContacts() {
         </View>
 
         {/* 2. CREATE BUTTON */}
-        <View style={styles.buttonOuterCapsule}>
-          <TouchableOpacity style={styles.createButton} onPress={() => Alert.alert('Create Trusted Contact', 'Form to add a new designated contact.')} activeOpacity={0.8}>
-            <LinearGradient
-              colors={['#F5C7C8', '#E3A3A4']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.createGradient}
-            >
-              <View style={styles.createButtonContent}>
-                <Text style={styles.createButtonText}>Create Trusted Contact{"   "}<Feather name="arrow-right" size={14} color="#1A1A1A" /></Text>
-              </View>
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
+        <PrimaryButton
+          title="Create Trusted Contact"
+          onPress={() => navigation.navigate('CreateTrustedContact' as never)}
+          icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
+          iconPosition="right"
+          style={styles.buttonOuterCapsule}
+        />
 
         {/* 3. LIST HEADER */}
         <Text style={styles.listHeaderTitle}>TRUSTED CONTACTS</Text>
