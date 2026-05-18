@@ -46,6 +46,7 @@ export default function More() {
         );
     };
 
+
     const MENU_ITEMS: MenuItem[] = [
         {
             id: 'about',
@@ -66,14 +67,14 @@ export default function More() {
             title: 'Healthcare',
             icon: 'activity',
             iconType: 'Feather',
-            action: () => Alert.alert('Healthcare', 'Integrate healthcare directives and medical power of attorney.')
+            action: () => navigation.navigate('HelthCareWishes' as never)
         },
         {
             id: 'funeral',
             title: 'Funeral',
             icon: 'flower-tulip-outline',
             iconType: 'MaterialCommunity',
-            action: () => Alert.alert('Funeral Wishes', 'Organize music, ceremonies, and final arrangements.')
+            action: () => navigation.navigate('FuneralPreferences' as never)
         },
         {
             id: 'legal',
