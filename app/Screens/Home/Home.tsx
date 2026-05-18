@@ -12,6 +12,7 @@ import {
     View
 } from "react-native";
 import Header from "@/app/components/Header";
+import HeroBanner from "@/app/components/HeroBanner";
 
 export default function Home() {
     return (
@@ -23,27 +24,11 @@ export default function Home() {
             <Header />
 
             {/* HERO CARD */}
-            <LinearGradient
-                colors={["#E4B5B6", "#EBC9C4", "#F3DDD7"]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.heroCard}
+            <HeroBanner
+                titleLight="Leave a Legacy of"
+                titleBold="Love, Not Confusion"
+                subtitle="Organize your wishes so your loved ones never have to guess."
             >
-                {/* TITLE */}
-                <View>
-                    <Text style={styles.heroTitleLight}>
-                        Leave a Legacy of
-                    </Text>
-                    <Text style={styles.heroTitleBold}>
-                        Love, Not Confusion
-                    </Text>
-                </View>
-
-                {/* SUBTITLE */}
-                <Text style={styles.heroSubtitle}>
-                    Organize your wishes so your loved ones never have to guess.
-                </Text>
-
                 {/* PROGRESS CARD */}
                 <View style={styles.progressCard}>
                     {/* PROGRESS */}
@@ -72,7 +57,7 @@ export default function Home() {
                         style={styles.arrow}
                     />
                 </View>
-            </LinearGradient>
+            </HeroBanner>
 
             {/* ACTION CARDS */}
             <View style={styles.actionCard}>

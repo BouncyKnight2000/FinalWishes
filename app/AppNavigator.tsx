@@ -3,12 +3,12 @@ import { useFonts } from 'expo-font';
 import { useAuthContext } from "./AuthContext";
 import { AuthScreen } from "./Screens/AuthScreen";
 import { ForgotPasswordScreen } from "./Screens/ForgotPasswordScreen";
+import Calendar from "./Screens/Home/Calendar";
+import { ConfirmationScreen } from "./Screens/Home/Confirmation";
 import MainTabBar from "./Screens/Home/MainTabBar";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
-import Calendar from "./Screens/Home/Calendar";
-import { ConfirmationScreen } from "./Screens/Home/Confirmation";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
@@ -82,5 +82,6 @@ export function AppNavigator() {
         return <ConfirmationScreen />;
     }
 
-    return (!!authData?.token) ? <AppStack /> : <AuthStack />;
+    // return (!!authData?.token) ? <AppStack /> : <AuthStack />;
+    return <AppStack />;
 }

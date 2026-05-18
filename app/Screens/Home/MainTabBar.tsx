@@ -102,7 +102,7 @@ function CustomTabBar({ state, navigation }: any) {
                   {
                     tintColor: isFocused
                       ? AppColors.babyPink
-                      : "#D9CFCB",
+                      : AppColors.lightPink,
                   },
                 ]}
               />
