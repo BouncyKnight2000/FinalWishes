@@ -1,12 +1,6 @@
-import { Text, View } from "react-native";
+import React from 'react';
+import Profile from './Profile';
 
 export default function More() {
-
-    return (
-        <View>
-           
-        <Text>More</Text>
-        </View>
-    )
-
+    return <Profile />;
 }

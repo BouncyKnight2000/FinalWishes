@@ -8,6 +8,7 @@ import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
 import Calendar from "./Screens/Home/Calendar";
+import { ConfirmationScreen } from "./Screens/Home/Confirmation";
 
 // AUTH NAVIGATION CREATION
 export type AuthStackParamList = {
@@ -55,7 +56,7 @@ const AppStack = () => (
 // )
 
 export function AppNavigator() {
-    const { authData, isLoading } = useAuthContext();
+    const { authData, isLoading, showConfirmation } = useAuthContext();
     const [fontsLoaded] = useFonts({
         'BreeSerifRegular': require('../FontFamily/BreeSerifRegular.ttf'),
         'InterBlack': require('../FontFamily/InterBlack.ttf'),
@@ -76,6 +77,10 @@ export function AppNavigator() {
             <SplashScreen />
         );
     }
-    return <AppStack />
-    // return (!!authData?.token) ? <AppStack /> : <AuthStack />;
+
+    if (showConfirmation) {
+        return <ConfirmationScreen />;
+    }
+
+    return (!!authData?.token) ? <AppStack /> : <AuthStack />;
 }

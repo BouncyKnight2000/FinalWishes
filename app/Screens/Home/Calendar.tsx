@@ -142,7 +142,7 @@ export default function Calendar() {
                                     styles.dayCell,
                                     {
                                         width: cellWidth,
-                                        height: cellWidth + 6,
+                                        height: (cellWidth * 4) / 3,
                                     },
                                     isSelected && styles.dayCellSelected,
                                 ]}

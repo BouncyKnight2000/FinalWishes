@@ -9,7 +9,7 @@ import { auth } from '../firebaseConfig';
 
 export const useAuthViewModel = () => {
     const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
-    const { setAuthState } = useAuthContext();
+    const { setAuthState, setShowConfirmation } = useAuthContext();
 
     const [isSignUp, setIsSignUp] = useState(true);
     const [fullName, setFullName] = useState('');
@@ -59,11 +59,12 @@ export const useAuthViewModel = () => {
                 // 2. Set their visual display name in Firebase Auth
                 await updateProfile(user, { displayName: fullName.trim() });
 
-                // 3. Locally sync state instantly
+                // 3. Activate the confirmation screen overlay in AppNavigator
+                setShowConfirmation(true);
+
+                // 4. Locally sync state instantly
                 const token = await user.getIdToken();
                 await setAuthState(token, user.email || '', fullName.trim());
-
-                Alert.alert('Success', 'Account created successfully!');
             } else {
                 // Log the user in with Firebase Auth
                 const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);

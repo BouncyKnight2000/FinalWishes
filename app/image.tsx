@@ -3,6 +3,7 @@ export const Images = {
     heroBanner: require("@/assets/images/AppImage/HeroBanner1.png"),
     authbg: require("@/assets/images/AppImage/AuthBG.png"),
     ProfileBG: require("@/assets/images/AppImage/ProfileBG.png"),
+    confirmationBG: require("@/assets/images/AppImage/Confirmation.png"),
 }
 
 export const homeImages = {

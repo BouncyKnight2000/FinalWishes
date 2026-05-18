@@ -1,8 +1,8 @@
-import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
 import { AppColors } from "@/app/color";
 import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
+import React from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 export default function Header() {
     return (

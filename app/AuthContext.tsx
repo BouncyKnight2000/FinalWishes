@@ -9,6 +9,8 @@ interface AuthContextType {
     isLoading: boolean;
     authData: AuthData | null;
     logout: () => Promise<void>;
+    showConfirmation: boolean;
+    setShowConfirmation: (val: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -16,6 +18,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [authData, setAuthData] = useState<AuthData | null>(null);
+    const [showConfirmation, setShowConfirmation] = useState(false);
 
     const setAuthState = async (newToken: string, newEmail: string, newName: string) => {
         if (!newToken) {
@@ -79,7 +82,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             setAuthState,
             isLoading,
             authData,
-            logout
+            logout,
+            showConfirmation,
+            setShowConfirmation
         }}>
             {children}
         </AuthContext.Provider>

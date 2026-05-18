@@ -2,10 +2,13 @@ import { AppColors } from "@/app/color";
 import Header from '@/app/components/Header';
 import { homeImages, Images } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
+import { useNavigation } from "@react-navigation/native";
 import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function Message() {
+    const navigation = useNavigation();
+
     return (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.contentContainer}>
             <Header />
@@ -23,7 +26,7 @@ export default function Message() {
             </View>
 
             {/* ACTION CARDS */}
-            <View style={styles.actionCard}>
+            <TouchableOpacity style={styles.actionCard} onPress={() => navigation.navigate('WrittenLetter' as never)}>
                 <View style={styles.actionHeader}>
                     <View style={styles.iconBox}>
                         <Image source={homeImages.message} style={styles.actionIcon} resizeMode="contain" />
@@ -34,7 +37,7 @@ export default function Message() {
                 </View>
                 <Text style={styles.actionTitle}>Written letter</Text>
                 <Text style={styles.actionDesc}>Write a heartfelt letter they can read and cherish</Text>
-            </View>
+            </TouchableOpacity>
 
             <View style={styles.actionCard}>
                 <View style={styles.actionHeader}>
