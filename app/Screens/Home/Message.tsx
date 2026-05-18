@@ -1,4 +1,4 @@
-import { AppColors } from "@/app/color";
+import { AppColors, AppSpacing } from "@/app/color";
 import Header from '@/app/components/Header';
 import { homeImages, Images } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
@@ -149,7 +149,7 @@ export default function Message() {
 
 const styles = StyleSheet.create({
     contentContainer: {
-        paddingHorizontal: 16,
+        paddingHorizontal: AppSpacing.horizontal,
         backgroundColor: AppColors.bgColor,
         paddingTop: 10,
     },

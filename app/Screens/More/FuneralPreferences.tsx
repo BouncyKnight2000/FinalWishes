@@ -1,6 +1,7 @@
 import { AppColors } from "@/app/color";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
+import BottomSaveActions from "@/app/components/BottomSaveActions";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -20,6 +21,24 @@ interface SpeakerItem {
   artist: string;
 }
 
+const DEFAULT_FUNERAL_STATE = {
+  disposition: 'cremation' as 'cremation' | 'burial' | 'natural' | 'other',
+  cemeteryName: '',
+  ashesDestination: '',
+  serviceType: 'traditional',
+  songs: [
+    { id: 'm1', title: 'My Way', artist: 'Frank Sinatra' },
+    { id: 'm3', title: 'You Raise Me Up', artist: 'Josh Groban' }
+  ],
+  speakers: [
+    { id: 'r1', title: 'Do Not Stand at My Grave...', artist: 'Mary Elizabeth Frye' },
+    { id: 'r2', title: 'Remember Me', artist: 'Mary Elizabeth Frye' }
+  ],
+  headstoneDetails: '',
+  inscriptionDetails: '',
+  specialRequestsDetails: '',
+};
+
 export default function FuneralPreferences() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
@@ -36,18 +55,15 @@ export default function FuneralPreferences() {
   });
 
   // 1. Burial or Cremation States
-  const [disposition, setDisposition] = useState<'cremation' | 'burial' | 'natural' | 'other'>('cremation');
-  const [cemeteryName, setCemeteryName] = useState('');
-  const [ashesDestination, setAshesDestination] = useState('');
+  const [disposition, setDisposition] = useState(DEFAULT_FUNERAL_STATE.disposition);
+  const [cemeteryName, setCemeteryName] = useState(DEFAULT_FUNERAL_STATE.cemeteryName);
+  const [ashesDestination, setAshesDestination] = useState(DEFAULT_FUNERAL_STATE.ashesDestination);
 
   // 2. Service Type States
-  const [serviceType, setServiceType] = useState<string>('traditional');
+  const [serviceType, setServiceType] = useState<string>(DEFAULT_FUNERAL_STATE.serviceType);
 
   // 3. Music Selections States
-  const [songs, setSongs] = useState<MusicItem[]>([
-    { id: 'm1', title: 'My Way', artist: 'Frank Sinatra' },
-    { id: 'm3', title: 'You Raise Me Up', artist: 'Josh Groban' }
-  ]);
+  const [songs, setSongs] = useState<MusicItem[]>(DEFAULT_FUNERAL_STATE.songs);
 
   // Listen to incoming selected songs array from SelectMusic screen
   useEffect(() => {
@@ -57,10 +73,7 @@ export default function FuneralPreferences() {
   }, [route.params?.selectedSongs]);
 
   // 4. Readings and Speakers States (Selected Readings)
-  const [speakers, setSpeakers] = useState<SpeakerItem[]>([
-    { id: 'r1', title: 'Do Not Stand at My Grave...', artist: 'Mary Elizabeth Frye' },
-    { id: 'r2', title: 'Remember Me', artist: 'Mary Elizabeth Frye' }
-  ]);
+  const [speakers, setSpeakers] = useState<SpeakerItem[]>(DEFAULT_FUNERAL_STATE.speakers);
 
   // Listen to incoming selected readings array from SelectReading screen
   useEffect(() => {
@@ -70,13 +83,25 @@ export default function FuneralPreferences() {
   }, [route.params?.selectedReadings]);
 
   // 5. Headstone or Memorial Marker States
-  const [headstoneDetails, setHeadstoneDetails] = useState('');
+  const [headstoneDetails, setHeadstoneDetails] = useState(DEFAULT_FUNERAL_STATE.headstoneDetails);
 
   // 6. Headstone Inscription States
-  const [inscriptionDetails, setInscriptionDetails] = useState('');
+  const [inscriptionDetails, setInscriptionDetails] = useState(DEFAULT_FUNERAL_STATE.inscriptionDetails);
 
   // 7. Special Requests States
-  const [specialRequestsDetails, setSpecialRequestsDetails] = useState('');
+  const [specialRequestsDetails, setSpecialRequestsDetails] = useState(DEFAULT_FUNERAL_STATE.specialRequestsDetails);
+
+  // Determine if form state has been modified
+  const isDirty = 
+    disposition !== DEFAULT_FUNERAL_STATE.disposition ||
+    cemeteryName !== DEFAULT_FUNERAL_STATE.cemeteryName ||
+    ashesDestination !== DEFAULT_FUNERAL_STATE.ashesDestination ||
+    serviceType !== DEFAULT_FUNERAL_STATE.serviceType ||
+    JSON.stringify(songs) !== JSON.stringify(DEFAULT_FUNERAL_STATE.songs) ||
+    JSON.stringify(speakers) !== JSON.stringify(DEFAULT_FUNERAL_STATE.speakers) ||
+    headstoneDetails !== DEFAULT_FUNERAL_STATE.headstoneDetails ||
+    inscriptionDetails !== DEFAULT_FUNERAL_STATE.inscriptionDetails ||
+    specialRequestsDetails !== DEFAULT_FUNERAL_STATE.specialRequestsDetails;
 
   const toggleSection = (section: keyof typeof expanded) => {
     setExpanded(prev => ({ ...prev, [section]: !prev[section] }));
@@ -98,6 +123,31 @@ export default function FuneralPreferences() {
     setDisposition('cremation');
     setCemeteryName('');
     setAshesDestination('');
+  };
+
+  const handleRevert = () => {
+    Alert.alert(
+      'Revert Changes',
+      'Are you sure you want to discard all your edits and restore the original state?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { 
+          text: 'Restore', 
+          style: 'destructive',
+          onPress: () => {
+            setDisposition(DEFAULT_FUNERAL_STATE.disposition);
+            setCemeteryName(DEFAULT_FUNERAL_STATE.cemeteryName);
+            setAshesDestination(DEFAULT_FUNERAL_STATE.ashesDestination);
+            setServiceType(DEFAULT_FUNERAL_STATE.serviceType);
+            setSongs(DEFAULT_FUNERAL_STATE.songs);
+            setSpeakers(DEFAULT_FUNERAL_STATE.speakers);
+            setHeadstoneDetails(DEFAULT_FUNERAL_STATE.headstoneDetails);
+            setInscriptionDetails(DEFAULT_FUNERAL_STATE.inscriptionDetails);
+            setSpecialRequestsDetails(DEFAULT_FUNERAL_STATE.specialRequestsDetails);
+          }
+        }
+      ]
+    );
   };
 
   const RadioButton = ({ label, selected, onPress }: any) => (
@@ -393,23 +443,13 @@ export default function FuneralPreferences() {
             )}
           </View>
 
-          {/* Bottom Actions */}
-          <View style={styles.bottomActions}>
-            <TouchableOpacity style={styles.saveButton} onPress={handleSaveAll}>
-              <LinearGradient
-                colors={['#F5C7C8', '#E3A3A4']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.saveButtonGradient}
-              >
-                <Text style={styles.saveButtonText}>Save Funeral Preferences</Text>
-              </LinearGradient>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.undoButton} onPress={() => navigation.goBack()}>
-              <Ionicons name="return-up-back" size={24} color={AppColors.lightBlack} />
-            </TouchableOpacity>
-          </View>
+          {/* Reusable Bottom Capsule Save Actions Component! */}
+          <BottomSaveActions
+            saveLabel="Save Funeral Preferences"
+            onSave={handleSaveAll}
+            onRevert={handleRevert}
+            isDirty={isDirty}
+          />
 
         </ScrollView>
       </KeyboardAvoidingView>
@@ -637,82 +677,5 @@ const styles = StyleSheet.create({
     color: AppColors.lightBlack,
     height: 80,
     textAlignVertical: "top",
-  },
-  bottomActions: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 10,
-  },
-  saveButton: {
-    flex: 1,
-    height: 54,
-    borderRadius: 27,
-    marginRight: 12,
-    overflow: "hidden",
-  },
-  saveButtonGradient: {
-    width: "100%",
-    height: "100%",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  saveButtonText: {
-    fontFamily: fonts.InterMedium,
-    fontSize: 14,
-    color: AppColors.lightBlack,
-  },
-  undoButton: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#F0EBE6",
-  },
-  inlineAddContainer: {
-    backgroundColor: "#FFFBF9",
-    borderWidth: 1,
-    borderColor: "#F9ECE6",
-    borderRadius: 16,
-    padding: 15,
-    marginBottom: 10,
-  },
-  inlineInput: {
-    borderWidth: 1,
-    borderColor: "#EBE3D9",
-    borderRadius: 12,
-    padding: 10,
-    backgroundColor: "#FFFFFF",
-    fontFamily: fonts.InterLight,
-    fontSize: 13,
-    color: AppColors.lightBlack,
-    marginBottom: 10,
-  },
-  inlineActionRow: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    gap: 10,
-  },
-  inlineCancelBtn: {
-    paddingVertical: 8,
-    paddingHorizontal: 15,
-  },
-  inlineCancelText: {
-    fontFamily: fonts.InterMedium,
-    fontSize: 12,
-    color: "#888888",
-  },
-  inlineAddBtn: {
-    backgroundColor: AppColors.lightPink,
-    paddingVertical: 8,
-    paddingHorizontal: 15,
-    borderRadius: 8,
-  },
-  inlineAddText: {
-    fontFamily: fonts.InterMedium,
-    fontSize: 12,
-    color: AppColors.lightBlack,
   },
 });

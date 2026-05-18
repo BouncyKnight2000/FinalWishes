@@ -1,21 +1,25 @@
 import { AppColors } from "@/app/color";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
+import BottomSaveActions from "@/app/components/BottomSaveActions";
 import { fonts } from "@/FontFamily/Fonts";
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+const DEFAULT_WISHES_STATE = {
+  livingWill: '',
+  organDonation: 'yes',
+  selectedOrgans: ['All organs'],
+  dnr: 'yes',
+  poaName: '',
+  poaPhone: '',
+  poaEmail: '',
+  additionalPrefs: '',
+};
 
 export default function HelthCareWishes() {
-  const [livingWill, setLivingWill] = useState('');
-  const [organDonation, setOrganDonation] = useState<string | null>('yes');
-  const [selectedOrgans, setSelectedOrgans] = useState<string[]>(['All organs']);
-  const [dnr, setDnr] = useState<string | null>('yes');
-  const [poaName, setPoaName] = useState('');
-  const [poaPhone, setPoaPhone] = useState('');
-  const [poaEmail, setPoaEmail] = useState('');
-  const [additionalPrefs, setAdditionalPrefs] = useState('');
-
+  // Accordion Expand/Collapse states
   const [expanded, setExpanded] = useState({
     livingWill: true,
     organDonation: true,
@@ -23,6 +27,27 @@ export default function HelthCareWishes() {
     poa: true,
     additionalPrefs: true,
   });
+
+  // State values for all input fields
+  const [livingWill, setLivingWill] = useState(DEFAULT_WISHES_STATE.livingWill);
+  const [organDonation, setOrganDonation] = useState<string | null>(DEFAULT_WISHES_STATE.organDonation);
+  const [selectedOrgans, setSelectedOrgans] = useState<string[]>(DEFAULT_WISHES_STATE.selectedOrgans);
+  const [dnr, setDnr] = useState<string | null>(DEFAULT_WISHES_STATE.dnr);
+  const [poaName, setPoaName] = useState(DEFAULT_WISHES_STATE.poaName);
+  const [poaPhone, setPoaPhone] = useState(DEFAULT_WISHES_STATE.poaPhone);
+  const [poaEmail, setPoaEmail] = useState(DEFAULT_WISHES_STATE.poaEmail);
+  const [additionalPrefs, setAdditionalPrefs] = useState(DEFAULT_WISHES_STATE.additionalPrefs);
+
+  // Determine if form state has been modified
+  const isDirty = 
+    livingWill !== DEFAULT_WISHES_STATE.livingWill ||
+    organDonation !== DEFAULT_WISHES_STATE.organDonation ||
+    JSON.stringify(selectedOrgans) !== JSON.stringify(DEFAULT_WISHES_STATE.selectedOrgans) ||
+    dnr !== DEFAULT_WISHES_STATE.dnr ||
+    poaName !== DEFAULT_WISHES_STATE.poaName ||
+    poaPhone !== DEFAULT_WISHES_STATE.poaPhone ||
+    poaEmail !== DEFAULT_WISHES_STATE.poaEmail ||
+    additionalPrefs !== DEFAULT_WISHES_STATE.additionalPrefs;
 
   const toggleSection = (section: keyof typeof expanded) => {
     setExpanded(prev => ({ ...prev, [section]: !prev[section] }));
@@ -34,6 +59,34 @@ export default function HelthCareWishes() {
     } else {
       setSelectedOrgans([...selectedOrgans, organ]);
     }
+  };
+
+  const handleSave = () => {
+    Alert.alert('Success', 'Healthcare Preferences saved successfully.');
+  };
+
+  const handleRevert = () => {
+    Alert.alert(
+      'Revert Changes',
+      'Are you sure you want to discard all your edits and restore the original state?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { 
+          text: 'Restore', 
+          style: 'destructive',
+          onPress: () => {
+            setLivingWill(DEFAULT_WISHES_STATE.livingWill);
+            setOrganDonation(DEFAULT_WISHES_STATE.organDonation);
+            setSelectedOrgans(DEFAULT_WISHES_STATE.selectedOrgans);
+            setDnr(DEFAULT_WISHES_STATE.dnr);
+            setPoaName(DEFAULT_WISHES_STATE.poaName);
+            setPoaPhone(DEFAULT_WISHES_STATE.poaPhone);
+            setPoaEmail(DEFAULT_WISHES_STATE.poaEmail);
+            setAdditionalPrefs(DEFAULT_WISHES_STATE.additionalPrefs);
+          }
+        }
+      ]
+    );
   };
 
   const OrganPill = ({ label }: { label: string }) => {
@@ -87,7 +140,7 @@ export default function HelthCareWishes() {
             </TouchableOpacity>
             {expanded.livingWill && (
               <View>
-                <Text style={styles.sectionSubtitle}>Living Will</Text>
+                <Text style={styles.sectionSubtitleText}>Living Will</Text>
                 <View style={styles.inputWrapper}>
                   <TextInput
                     style={styles.textArea}
@@ -99,7 +152,7 @@ export default function HelthCareWishes() {
                     maxLength={200}
                   />
                 </View>
-                <Text style={styles.wordCount}>{livingWill.length}/200 words</Text>
+                <Text style={styles.wordCount}>{livingWill.length}/200 characters</Text>
               </View>
             )}
           </View>
@@ -150,27 +203,27 @@ export default function HelthCareWishes() {
           {/* DO NOT RESUSCITATE */}
           <View style={styles.sectionCard}>
             <TouchableOpacity style={styles.sectionHeaderRow} onPress={() => toggleSection('dnr')} activeOpacity={0.7}>
-              <Text style={styles.sectionTitle}>DO NOT RESUSCITATE</Text>
+              <Text style={styles.sectionTitle}>DO NOT RESUSCITATE (DNR)</Text>
               <View style={styles.iconContainer}>
                 <MaterialCommunityIcons name={expanded.dnr ? "minus" : "plus"} size={16} color={AppColors.babyPink} />
               </View>
             </TouchableOpacity>
             {expanded.dnr && (
               <View>
-                <Text style={styles.questionText}>Specify your wishes regarding resuscitation</Text>
+                <Text style={styles.questionText}>Do you have a Do Not Resuscitate (DNR) order?</Text>
 
                 <RadioButton
-                  label="Yes, I have a DNR order."
+                  label="Yes, I have a DNR order"
                   selected={dnr === 'yes'}
                   onPress={() => setDnr('yes')}
                 />
                 <RadioButton
-                  label="No, I wish to be resuscitated."
+                  label="No, I do not have a DNR order"
                   selected={dnr === 'no'}
                   onPress={() => setDnr('no')}
                 />
                 <RadioButton
-                  label="hasn't decided yet."
+                  label="I'm not sure yet"
                   selected={dnr === 'unsure'}
                   onPress={() => setDnr('unsure')}
                 />
@@ -181,18 +234,39 @@ export default function HelthCareWishes() {
           {/* POWER OF ATTORNEY */}
           <View style={styles.sectionCard}>
             <TouchableOpacity style={styles.sectionHeaderRow} onPress={() => toggleSection('poa')} activeOpacity={0.7}>
-              <Text style={styles.sectionTitle}>POWER OF ATTORNEY</Text>
+              <Text style={styles.sectionTitle}>POWER OF ATTORNEY FOR HEALTHCARE</Text>
               <View style={styles.iconContainer}>
                 <MaterialCommunityIcons name={expanded.poa ? "minus" : "plus"} size={16} color={AppColors.babyPink} />
               </View>
             </TouchableOpacity>
             {expanded.poa && (
               <View>
-                <Text style={styles.questionText}>Name the person who should make medical decisions on your behalf.</Text>
+                <Text style={styles.questionText}>Contact information for your primary healthcare agent</Text>
 
-                <TextInput style={styles.singleInput} placeholder="Name" placeholderTextColor="#A0A0A0" value={poaName} onChangeText={setPoaName} />
-                <TextInput style={styles.singleInput} placeholder="Phone number" placeholderTextColor="#A0A0A0" value={poaPhone} onChangeText={setPoaPhone} keyboardType="phone-pad" />
-                <TextInput style={styles.singleInput} placeholder="email" placeholderTextColor="#A0A0A0" value={poaEmail} onChangeText={setPoaEmail} keyboardType="email-address" autoCapitalize="none" />
+                <TextInput
+                  style={styles.singleInput}
+                  placeholder="Name"
+                  placeholderTextColor="#A0A0A0"
+                  value={poaName}
+                  onChangeText={setPoaName}
+                />
+                <TextInput
+                  style={styles.singleInput}
+                  placeholder="Phone number"
+                  placeholderTextColor="#A0A0A0"
+                  keyboardType="phone-pad"
+                  value={poaPhone}
+                  onChangeText={setPoaPhone}
+                />
+                <TextInput
+                  style={styles.singleInput}
+                  placeholder="Email address"
+                  placeholderTextColor="#A0A0A0"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  value={poaEmail}
+                  onChangeText={setPoaEmail}
+                />
               </View>
             )}
           </View>
@@ -223,15 +297,13 @@ export default function HelthCareWishes() {
             )}
           </View>
 
-          {/* Bottom Actions */}
-          <View style={styles.bottomActions}>
-            <TouchableOpacity style={styles.saveButton}>
-              <Text style={styles.saveButtonText}>Save Healthcare Preferences</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.undoButton}>
-              <Ionicons name="return-up-back" size={24} color={AppColors.lightBlack} />
-            </TouchableOpacity>
-          </View>
+          {/* Reusable Bottom Capsule Save Actions Component! */}
+          <BottomSaveActions
+            saveLabel="Save Healthcare Preferences"
+            onSave={handleSave}
+            onRevert={handleRevert}
+            isDirty={isDirty}
+          />
 
         </ScrollView>
       </KeyboardAvoidingView>
@@ -262,6 +334,11 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 20,
     marginBottom: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.02,
+    shadowRadius: 12,
+    elevation: 2,
   },
   sectionHeaderRow: {
     flexDirection: "row",
@@ -274,27 +351,22 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: AppColors.lightBlack,
     letterSpacing: 0.5,
+    flex: 1,
+    marginRight: 10,
   },
   iconContainer: {
     width: 32,
     height: 32,
-    borderRadius: 8,
-    backgroundColor: AppColors.color_F8F4ED,
+    borderRadius: 10,
+    backgroundColor: "#FFF5F2",
     justifyContent: "center",
     alignItems: "center",
   },
-  sectionSubtitle: {
+  sectionSubtitleText: {
     fontFamily: fonts.InterMedium,
     fontSize: 13,
     color: AppColors.lightBlack,
-    marginBottom: 12,
-  },
-  questionText: {
-    fontFamily: fonts.InterRegular,
-    fontSize: 13,
-    color: AppColors.lightBlack,
-    marginBottom: 15,
-    lineHeight: 18,
+    marginBottom: 10,
   },
   inputWrapper: {
     borderWidth: 1,
@@ -307,15 +379,22 @@ const styles = StyleSheet.create({
     fontFamily: fonts.InterLight,
     fontSize: 13,
     color: AppColors.lightBlack,
-    height: 80,
+    height: 100,
     textAlignVertical: "top",
   },
   wordCount: {
     fontFamily: fonts.InterRegular,
     fontSize: 11,
     color: "#A0A0A0",
-    marginTop: 8,
-    textAlign: "left",
+    textAlign: "right",
+    marginTop: 6,
+  },
+  questionText: {
+    fontFamily: fonts.InterRegular,
+    fontSize: 13,
+    color: AppColors.lightBlack,
+    marginBottom: 15,
+    lineHeight: 18,
   },
   radioContainer: {
     flexDirection: "row",
@@ -396,34 +475,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: AppColors.lightBlack,
     marginBottom: 12,
-  },
-  bottomActions: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 10,
-  },
-  saveButton: {
-    flex: 1,
-    backgroundColor: AppColors.lightPink,
-    height: 54,
-    borderRadius: 27,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  saveButtonText: {
-    fontFamily: fonts.InterMedium,
-    fontSize: 14,
-    color: AppColors.lightBlack,
-  },
-  undoButton: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#F0EBE6",
   },
 });
