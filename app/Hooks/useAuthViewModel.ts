@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { useState } from 'react';
+import { Alert } from 'react-native';
 import { AuthStackParamList } from '../AppNavigator';
 import { useAuthContext } from '../AuthContext';
 import { auth } from '../firebaseConfig';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 export const useAuthViewModel = () => {
     const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
@@ -52,26 +52,26 @@ export const useAuthViewModel = () => {
         try {
             setIsLoading(true);
             if (isSignUp) {
-                // Register the user with Firebase Auth
+                // 1. Register the user with Firebase Auth
                 const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
                 const user = userCredential.user;
-                
-                // Set their visual display name
+
+                // 2. Set their visual display name in Firebase Auth
                 await updateProfile(user, { displayName: fullName.trim() });
-                
-                // Locally sync state
+
+                // 3. Locally sync state instantly
                 const token = await user.getIdToken();
                 await setAuthState(token, user.email || '', fullName.trim());
-                
+
                 Alert.alert('Success', 'Account created successfully!');
             } else {
                 // Log the user in with Firebase Auth
                 const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
                 const user = userCredential.user;
-                
+
                 const token = await user.getIdToken();
                 await setAuthState(token, user.email || '', user.displayName || '');
-                
+
                 Alert.alert('Success', 'Signed in successfully!');
             }
         } catch (error: any) {

@@ -25,11 +25,15 @@ export const useForgotPasswordViewModel = () => {
 
         try {
             setIsLoading(true);
-            // Send actual password reset email with Firebase Auth
+
+            console.log('Sending native Firebase password reset email to:', email.trim());
+
+            // Natively request Google's secure servers to email a password reset link
             await sendPasswordResetEmail(auth, email.trim());
+
             Alert.alert(
                 'Success',
-                'A secure password reset link has been sent to your email address! Please click it to reset your password.',
+                `A password reset link has been successfully sent to ${email.trim()}.\n\nPlease check your inbox to update your password.`,
                 [
                     {
                         text: 'OK',
@@ -38,11 +42,12 @@ export const useForgotPasswordViewModel = () => {
                 ]
             );
         } catch (error: any) {
-            let userFriendlyMessage = 'An error occurred while sending reset link.';
-            if (error.code === 'auth/invalid-email') {
-                userFriendlyMessage = 'The email address is badly formatted.';
-            } else if (error.code === 'auth/user-not-found') {
-                userFriendlyMessage = 'There is no user registered with this email address.';
+            console.log('Firebase Reset Email Error:', error);
+            let userFriendlyMessage = 'An error occurred while sending the password reset email.';
+            if (error.code === 'auth/user-not-found') {
+                userFriendlyMessage = 'No registered account was found with this email address.';
+            } else if (error.code === 'auth/invalid-email') {
+                userFriendlyMessage = 'The email address is invalid.';
             }
             Alert.alert('Error', userFriendlyMessage);
         } finally {

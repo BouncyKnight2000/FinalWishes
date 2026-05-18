@@ -1,11 +1,14 @@
 import * as SplashScreen from 'expo-splash-screen';
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { createContext, useContext, useEffect, useState } from "react";
 import { AuthData } from "./Model";
+import { auth } from "./firebaseConfig";
 
 interface AuthContextType {
     setAuthState: (token: string, email: string, name: string) => Promise<void>;
     isLoading: boolean;
     authData: AuthData | null;
+    logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -13,46 +16,66 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [authData, setAuthData] = useState<AuthData | null>(null);
+
     const setAuthState = async (newToken: string, newEmail: string, newName: string) => {
         if (!newToken) {
-            // await removeAuthTokeninPhone();
             setAuthData(null);
         } else {
-            // await setAuthDatainPhone(newToken, newEmail, newName);
             setAuthData({ token: newToken, email: newEmail, name: newName });
         }
     };
 
-    useEffect(() => {
-        // Register the logout handler in ApiClient to handle global failures
-        // setLogoutHandler(() => {
-        //     setAuthState('', '', '');
-        // });
+    const logout = async () => {
+        try {
+            await signOut(auth);
+            setAuthData(null);
+        } catch (error) {
+            console.error("Sign out failed: ", error);
+        }
+    };
 
-        const checkAuthStatus = async () => {
+    useEffect(() => {
+        // Hide native splash screen immediately to show our custom one
+        SplashScreen.hideAsync().catch(console.error);
+
+        // Listen for Firebase Auth state changes
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
             try {
-                // Hide native splash screen immediately to reveal the custom splash screen
-                await SplashScreen.hideAsync();
+                if (user) {
+                    const token = await user.getIdToken();
+                    setAuthData({
+                        token,
+                        email: user.email || '',
+                        name: user.displayName || '',
+                    });
+                } else {
+                    setAuthData(null);
+                }
             } catch (error) {
-                console.log('Initial auth check failed:', error);
+                console.error("Error retrieving user token: ", error);
+                setAuthData(null);
             } finally {
-                // Show the custom splash screen for exactly 3 seconds
+                // Ensure the custom splash screen is displayed for a minimum of 2 seconds
                 setTimeout(() => {
                     setIsLoading(false);
-                }, 2000);
+                }, 1000);
             }
-        };
+        });
 
-        checkAuthStatus();
+        return () => unsubscribe();
     }, []);
 
     return (
-        <AuthContext.Provider value={{ setAuthState, isLoading, authData }}>
+        <AuthContext.Provider value={{
+            setAuthState,
+            isLoading,
+            authData,
+            logout
+        }}>
             {children}
         </AuthContext.Provider>
     );
-
-}
+};
 
 export const useAuthContext = () => {
     const context = useContext(AuthContext);

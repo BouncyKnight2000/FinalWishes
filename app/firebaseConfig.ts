@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { initializeApp } from 'firebase/app';
-import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import { getApps, initializeApp } from 'firebase/app';
+import { getReactNativePersistence, initializeAuth, getAuth, Auth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // Your Firebase configuration
-// (Replace these with your actual Firebase project credentials from the Firebase Console)
 const firebaseConfig = {
     apiKey: "AIzaSyB1vdfWuRYS-OPHeXryrOCdvn7YFGyHshY",
     authDomain: "finalwishes-cfa66.firebaseapp.com",
@@ -14,12 +14,21 @@ const firebaseConfig = {
     measurementId: "G-M9GELCTC6B"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+// Initialize Firebase App safely (reuse if already loaded during hot-reload)
+const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-// Initialize Firebase Auth with AsyncStorage persistence to preserve user sessions
-const auth = initializeAuth(app, {
-    persistence: getReactNativePersistence(AsyncStorage)
-});
+// Initialize Firebase Auth safely with explicit typing
+let auth: Auth;
+try {
+    auth = initializeAuth(app, {
+        persistence: getReactNativePersistence(AsyncStorage)
+    });
+} catch (error) {
+    // If auth was already initialized, retrieve the existing active instance
+    auth = getAuth(app);
+}
 
-export { auth };
+// Initialize Firestore
+const db = getFirestore(app);
+
+export { auth, db, firebaseConfig };
