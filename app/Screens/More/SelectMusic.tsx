@@ -1,12 +1,11 @@
-import { AppColors } from "@/app/color";
-import Header from "@/app/components/Header";
+import { AppColors, AppSpacing } from "@/app/color";
 import HeroBanner from "@/app/components/HeroBanner";
+import PrimaryButton from "@/app/components/PrimaryButton";
+import { useSelectMusicViewModel } from "@/app/Hooks/useSelectMusicViewModel";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, Ionicons } from '@expo/vector-icons';
-import PrimaryButton from "@/app/components/PrimaryButton";
 import React from 'react';
-import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useSelectMusicViewModel, Song } from "@/app/Hooks/useSelectMusicViewModel";
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function SelectMusic() {
   const {
@@ -26,7 +25,7 @@ export default function SelectMusic() {
   } = useSelectMusicViewModel();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.safeArea}>
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -143,14 +142,14 @@ export default function SelectMusic() {
               style={[styles.continueBtn, { elevation: 0, shadowOpacity: 0 }]}
               textStyle={{ fontSize: 14, fontFamily: fonts.InterMedium }}
             />
-            
+
             <TouchableOpacity style={styles.undoCircleBtn} onPress={() => navigation.goBack()}>
               <Ionicons name="return-up-back" size={24} color={AppColors.lightBlack} />
             </TouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -161,14 +160,14 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: AppColors.bgColor,
-    paddingTop: Platform.OS === 'android' ? 30 : 0,
+    // paddingTop: Platform.OS === 'android' ? 30 : 0,
   },
   navBar: {
     height: 56,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: AppSpacing.horizontal,
     backgroundColor: "transparent",
   },
   navCircleBtn: {
@@ -189,8 +188,8 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.bgColor,
   },
   scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
+    paddingHorizontal: AppSpacing.horizontal,
+    paddingTop: AppSpacing.paddingTop,
     paddingBottom: 40,
   },
   selectedWrapper: {
@@ -242,7 +241,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   listHeaderTitle: {
-    fontFamily: fonts.InterSemiBold,
+    fontFamily: fonts.InterLight,
     fontSize: 12,
     color: "#666666",
     letterSpacing: 0.5,

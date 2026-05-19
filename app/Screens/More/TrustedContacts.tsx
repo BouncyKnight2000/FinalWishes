@@ -1,5 +1,6 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import Header from "@/app/components/Header";
+import HeroBanner from "@/app/components/HeroBanner";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
@@ -23,10 +24,11 @@ export default function TrustedContacts() {
         <Header />
 
         {/* 1. HERO BANNER */}
-        <View style={styles.heroCard}>
-          <Text style={styles.heroTitle}>Trusted Contacts & <Text style={styles.heroTitleBold}>Legacy Access</Text></Text>
-          <Text style={styles.heroSubtitle}>Designate people who can access your final wishes when needed, and specify how legacy access works.</Text>
-        </View>
+        <HeroBanner
+            titleLight="Trusted Contacts &"
+            titleBold="Legacy Access"
+            subtitle="Designate people who can access your final wishes when needed, and specify how legacy access works."
+        />
 
         {/* 2. CREATE BUTTON */}
         <View style={styles.buttonOuterCapsule}>
@@ -143,31 +145,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: AppSpacing.horizontal,
     paddingTop: AppSpacing.paddingTop,
   },
-  heroCard: {
-    backgroundColor: "#F9DFDF",
-    borderRadius: 32,
-    padding: 30,
-    alignItems: "center",
-    marginBottom: AppSpacing.cardMargin,
-  },
-  heroTitle: {
-    fontFamily: fonts.InterRegular,
-    fontSize: 26,
-    color: "#1A1A1A",
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  heroTitleBold: {
-    fontFamily: fonts.InterSemiBold,
-  },
-  heroSubtitle: {
-    fontFamily: fonts.InterRegular,
-    fontSize: 13,
-    color: "#444444",
-    textAlign: "center",
-    lineHeight: 18,
-    paddingHorizontal: 10,
-  },
+
   buttonOuterCapsule: {
     backgroundColor: '#FFFFFF',
     borderRadius: 45,

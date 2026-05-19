@@ -10,6 +10,7 @@ import SelectReading from "../More/SelectReading";
 import Upgrade from "../More/Upgrade";
 import Summary from "../More/Summary";
 import TrustedContacts from "../More/TrustedContacts";
+import TermsAndConditions from "../More/TermsAndConditions";
 
 const Stack = createNativeStackNavigator();
 
@@ -63,6 +64,11 @@ export default function MoreStack() {
             <Stack.Screen
                 name="SelectReading"
                 component={SelectReading}
+            />
+
+            <Stack.Screen
+                name="TermsAndConditions"
+                component={TermsAndConditions}
             />
 
         </Stack.Navigator>

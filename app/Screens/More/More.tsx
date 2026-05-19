@@ -1,12 +1,12 @@
 import { fonts } from '@/FontFamily/Fonts';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Alert, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AppColors, AppSpacing } from '../../color';
 import Header from '../../components/Header';
 import PrimaryButton from '../../components/PrimaryButton';
-import { homeImages, Images } from '../../image';
 import { useMoreViewModel } from '../../Hooks/useMoreViewModel';
+import { homeImages, Images } from '../../image';
 
 const { width } = Dimensions.get('window');
 
@@ -79,6 +79,7 @@ export default function More() {
             iconType: 'Feather',
             action: () => navigation.navigate('Summary' as never)
         },
+
     ];
 
     return (
@@ -95,9 +96,9 @@ export default function More() {
 
                 <View style={styles.profileCircleWrapper}>
                     <View style={styles.avatarOutline}>
-                        <Image 
-                            source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person} 
-                            style={styles.heroProfile} 
+                        <Image
+                            source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person}
+                            style={styles.heroProfile}
                         />
                     </View>
                     {/* Pencil Edit Trigger Button */}
@@ -164,7 +165,7 @@ export default function More() {
                 {/* Privacy Policy */}
                 <TouchableOpacity
                     style={styles.moreItem}
-                    onPress={() => Alert.alert('Privacy Policy', 'Your data security and privacy is our highest priority.')}
+                    onPress={() => navigation.navigate('TermsAndConditions' as never)}
                 >
                     <View style={styles.moreItemLeft}>
                         <View style={styles.moreIconWrapper}>
@@ -180,7 +181,7 @@ export default function More() {
                 {/* Terms & Conditions */}
                 <TouchableOpacity
                     style={styles.moreItem}
-                    onPress={() => Alert.alert('Terms & Conditions', 'Please read our terms of service.')}
+                    onPress={() => navigation.navigate('TermsAndConditions' as never)}
                 >
                     <View style={styles.moreItemLeft}>
                         <View style={styles.moreIconWrapper}>

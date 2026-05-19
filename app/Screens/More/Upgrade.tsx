@@ -78,11 +78,11 @@ export default function Upgrade() {
         </View>
 
         <View style={styles.linksRow}>
-          <TouchableOpacity onPress={() => Alert.alert('Terms & Conditions', 'Link to Terms & Conditions.')}>
+          <TouchableOpacity onPress={() => navigation.navigate('TermsAndConditions' as never)}>
             <Text style={styles.linkText}>Terms & Conditions</Text>
           </TouchableOpacity>
           <Text style={styles.dotSeparator}>•</Text>
-          <TouchableOpacity onPress={() => Alert.alert('Privacy Policy', 'Link to Privacy Policy.')}>
+          <TouchableOpacity onPress={() => navigation.navigate('TermsAndConditions' as never)}>
             <Text style={styles.linkText}>Privacy Policy</Text>
           </TouchableOpacity>
         </View>
