@@ -5,12 +5,93 @@ import PrimaryButton from "@/app/components/PrimaryButton";
 import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
-import React from 'react';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
+import React, { useCallback, useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { auth, db } from '@/app/firebaseConfig';
+
+const NA = 'N/A';
+
+const hasText = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+const textOrNA = (value: unknown) => hasText(value) ? String(value).trim() : NA;
+const titleCase = (value: unknown) => hasText(value)
+  ? String(value).trim().replace(/\b\w/g, char => char.toUpperCase())
+  : NA;
+
+const listOrNA = <T,>(items: T[] | undefined, getLabel: (item: T) => string) => {
+  if (!Array.isArray(items) || items.length === 0) return NA;
+  const labels = items.map(getLabel).filter(hasText);
+  return labels.length > 0 ? labels.join(', ') : NA;
+};
+
+const countOrNA = (items: unknown[] | undefined, singular: string, plural: string) => {
+  if (!Array.isArray(items) || items.length === 0) return NA;
+  return `${items.length} ${items.length === 1 ? singular : plural}`;
+};
 
 export default function Summary() {
   const navigation = useNavigation();
+  const [userData, setUserData] = useState<any>({});
+  const [messages, setMessages] = useState<any[]>([]);
+
+  const fetchSummary = useCallback(async () => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      setUserData({});
+      setMessages([]);
+      return;
+    }
+
+    try {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      setUserData(userSnap.exists() ? userSnap.data() : {});
+
+      const messagesQuery = query(
+        collection(db, 'messages'),
+        where('ownerId', '==', currentUser.uid)
+      );
+      const messagesSnap = await getDocs(messagesQuery);
+      setMessages(messagesSnap.docs.map(messageDoc => ({
+        id: messageDoc.id,
+        ...messageDoc.data(),
+      })));
+    } catch (error) {
+      console.error('Error loading summary data:', error);
+      Alert.alert('Error', 'Failed to load summary data. Please try again.');
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchSummary();
+    }, [fetchSummary])
+  );
+
+  const healthcare = userData.healthcare || {};
+  const funeral = userData.funeral || {};
+  const legalFinancial = userData.legalFinancial || {};
+  const trustedContacts = Array.isArray(userData.trustedContacts) ? userData.trustedContacts : [];
+
+  const uniqueRecipients = Array.from(new Set(
+    messages
+      .map(message => message.recipient)
+      .filter(hasText)
+      .map(recipient => String(recipient).trim())
+  ));
+  const funeralRequiredFields = [
+    funeral.disposition,
+    funeral.serviceType,
+    funeral.headstoneDetails,
+    funeral.inscriptionDetails,
+    funeral.specialRequestsDetails,
+  ];
+  const isFuneralComplete = funeralRequiredFields.every(hasText)
+    && Array.isArray(funeral.songs)
+    && funeral.songs.length > 0
+    && Array.isArray(funeral.speakers)
+    && funeral.speakers.length > 0;
 
   return (
     <View style={styles.safeArea}>
@@ -64,11 +145,19 @@ export default function Summary() {
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Name</Text>
-            <Text style={styles.dataValue}>Sarah Jenkins</Text>
+            <Text style={styles.dataValue}>{textOrNA(userData.name)}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Location</Text>
+            <Text style={styles.dataValue}>{textOrNA(userData.location)}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>DOB</Text>
+            <Text style={styles.dataValue}>{textOrNA(userData.dob)}</Text>
           </View>
           <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
             <Text style={styles.dataLabel}>Bio</Text>
-            <Text style={[styles.dataValue, styles.bioText]}>A life full of love, laughter, and cherishing every moment.</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(userData.lifeStory)}</Text>
           </View>
         </View>
 
@@ -82,11 +171,11 @@ export default function Summary() {
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Status</Text>
-            <Text style={styles.dataValue}>3 messages created</Text>
+            <Text style={styles.dataValue}>{countOrNA(messages, 'message created', 'messages created')}</Text>
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Recipients</Text>
-            <Text style={styles.dataValue}>Emma, Mark, General</Text>
+            <Text style={styles.dataValue}>{uniqueRecipients.length > 0 ? uniqueRecipients.join(', ') : NA}</Text>
           </View>
         </View>
 
@@ -100,27 +189,41 @@ export default function Summary() {
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Living Will</Text>
-            <Text style={styles.dataValue}>Completed</Text>
+            <Text style={styles.dataValue}>{textOrNA(healthcare.livingWill)}</Text>
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Organ Donation</Text>
-            <Text style={styles.dataValue}>Yes</Text>
+            <Text style={styles.dataValue}>{titleCase(healthcare.organDonation)}</Text>
           </View>
           <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Selected Organs</Text>
+            <Text style={styles.dataValue}>{Array.isArray(healthcare.selectedOrgans) && healthcare.selectedOrgans.length > 0 ? healthcare.selectedOrgans.join(', ') : NA}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>DNR</Text>
+            <Text style={styles.dataValue}>{titleCase(healthcare.dnr)}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Healthcare Agent</Text>
+            <Text style={styles.dataValue}>{textOrNA(healthcare.poaName)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
             <Text style={styles.dataLabel}>Medical Preferences</Text>
-            <Text style={styles.dataValue}>Partial</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(healthcare.additionalPrefs)}</Text>
           </View>
         </View>
 
-        {/* FUNERAL (INCOMPLETE) */}
+        {/* FUNERAL */}
         <View style={styles.detailCard}>
           <View style={styles.cardHeaderRow}>
             <View style={styles.cardTitleWithBadge}>
               <Text style={styles.cardTitle}>FUNERAL</Text>
-              <View style={styles.incompleteBadge}>
-                <Feather name="clock" size={11} color="#C07274" />
-                <Text style={styles.incompleteText}>{" "}Incomplete</Text>
-              </View>
+              {!isFuneralComplete && (
+                <View style={styles.incompleteBadge}>
+                  <Feather name="clock" size={11} color="#C07274" />
+                  <Text style={styles.incompleteText}>{" "}Incomplete</Text>
+                </View>
+              )}
             </View>
             <TouchableOpacity style={styles.editBtn} onPress={() => navigation.navigate('FuneralPreferences' as never)}>
               <Text style={styles.editBtnText}>Edit</Text>
@@ -128,18 +231,40 @@ export default function Summary() {
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Burial / Cremation</Text>
-            <Text style={styles.dataValue}>Cremation</Text>
+            <Text style={styles.dataValue}>{titleCase(funeral.disposition)}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Service Type</Text>
+            <Text style={styles.dataValue}>{titleCase(funeral.serviceType)}</Text>
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Music</Text>
-            <Text style={styles.dataValue}>5 songs selected</Text>
+            <Text style={styles.dataValue}>{countOrNA(funeral.songs, 'song selected', 'songs selected')}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Readings / Speakers</Text>
+            <Text style={styles.dataValue}>{countOrNA(funeral.speakers, 'item selected', 'items selected')}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Headstone</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(funeral.headstoneDetails)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Inscription</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(funeral.inscriptionDetails)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Special Requests</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(funeral.specialRequestsDetails)}</Text>
           </View>
 
-          <PrimaryButton 
-            title="Complete Your Data"
-            onPress={() => navigation.navigate('FuneralPreferences' as never)}
-            style={{ marginTop: 10 }}
-          />
+          {!isFuneralComplete && (
+            <PrimaryButton 
+              title="Complete Your Data"
+              onPress={() => navigation.navigate('FuneralPreferences' as never)}
+              style={{ marginTop: 10 }}
+            />
+          )}
         </View>
 
         {/* LEGAL & FINANCIAL */}
@@ -151,16 +276,28 @@ export default function Summary() {
             </TouchableOpacity>
           </View>
           <View style={styles.dataRow}>
-            <Text style={styles.dataLabel}>Will</Text>
-            <Text style={styles.dataValue}>Added</Text>
+            <Text style={styles.dataLabel}>Will Location</Text>
+            <Text style={styles.dataValue}>{textOrNA(legalFinancial.willLocation)}</Text>
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Executor</Text>
-            <Text style={styles.dataValue}>Assigned</Text>
+            <Text style={styles.dataValue}>{textOrNA(legalFinancial.executorName)}</Text>
           </View>
           <View style={styles.dataRow}>
-            <Text style={styles.dataLabel}>Documents</Text>
-            <Text style={styles.dataValue}>2 uploaded</Text>
+            <Text style={styles.dataLabel}>Attorney</Text>
+            <Text style={styles.dataValue}>{textOrNA(legalFinancial.attorneyName)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Insurance</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(legalFinancial.insurancePolicies)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Bank Accounts</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(legalFinancial.bankAccounts)}</Text>
+          </View>
+          <View style={[styles.dataRow, { alignItems: 'flex-start' }]}>
+            <Text style={styles.dataLabel}>Investments & Assets</Text>
+            <Text style={[styles.dataValue, styles.bioText]}>{textOrNA(legalFinancial.investmentsAssets)}</Text>
           </View>
         </View>
 
@@ -168,13 +305,17 @@ export default function Summary() {
         <View style={styles.detailCard}>
           <View style={styles.cardHeaderRow}>
             <Text style={styles.cardTitle}>TRUSTED CONTACTS</Text>
-            <TouchableOpacity style={styles.editBtn} onPress={() => Alert.alert('Trusted Contacts', 'Assign primary beneficiaries and key guardians.')}>
+            <TouchableOpacity style={styles.editBtn} onPress={() => navigation.navigate('TrustedContacts' as never)}>
               <Text style={styles.editBtnText}>Edit</Text>
             </TouchableOpacity>
           </View>
           <View style={styles.dataRow}>
             <Text style={styles.dataLabel}>Status</Text>
-            <Text style={styles.dataValue}>2 contacts added</Text>
+            <Text style={styles.dataValue}>{countOrNA(trustedContacts, 'contact added', 'contacts added')}</Text>
+          </View>
+          <View style={styles.dataRow}>
+            <Text style={styles.dataLabel}>Contacts</Text>
+            <Text style={styles.dataValue}>{listOrNA(trustedContacts, (contact: any) => contact.name)}</Text>
           </View>
         </View>
 
@@ -321,11 +462,16 @@ const styles = StyleSheet.create({
     fontFamily: fonts.InterRegular,
     fontSize: 13,
     color: "#666666",
+    flex: 1,
+    marginRight: 12,
   },
   dataValue: {
     fontFamily: fonts.InterMedium,
     fontSize: 13,
     color: "#1A1A1A",
+    flexShrink: 1,
+    maxWidth: "62%",
+    textAlign: "right",
   },
   bioText: {
     maxWidth: "70%",
