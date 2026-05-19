@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { doc, getDoc, setDoc, arrayUnion } from 'firebase/firestore';
 import { auth, db } from '../firebaseConfig';
+import { funeralSelectStore } from './funeralSelectStore';
 
 export interface Song {
   id: string;
@@ -52,7 +53,6 @@ export const useSelectMusicViewModel = () => {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newArtist, setNewArtist] = useState('');
-
   const handleSelectSong = (song: Song) => {
     if (selectedSongs.some(s => s.id === song.id)) {
       Alert.alert('Info', 'This song is already selected.');
@@ -79,11 +79,8 @@ export const useSelectMusicViewModel = () => {
       title: newTitle.trim(),
       artist: newArtist.trim() || 'Unknown Artist'
     };
-    
-    // Select the song
-    handleSelectSong(createdSong);
 
-    // Save to user's musicPool in Firestore
+    // Save to user's musicPool in Firestore (NOT calling handleSelectSong)
     const user = auth.currentUser;
     if (user) {
       try {
@@ -101,14 +98,9 @@ export const useSelectMusicViewModel = () => {
   };
 
   const handleContinue = () => {
-    // Navigate back to FuneralPreferences and merge the selected songs list
-    navigation.navigate({
-      name: 'FuneralPreferences',
-      params: {
-        selectedSongs: selectedSongs
-      },
-      merge: true,
-    });
+    // Store selections then go back to the already-mounted FuneralPreferences
+    funeralSelectStore.setPendingSongs(selectedSongs);
+    navigation.goBack();
   };
 
   return {

@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { doc, getDoc, setDoc, arrayUnion } from 'firebase/firestore';
 import { auth, db } from '../firebaseConfig';
+import { funeralSelectStore } from './funeralSelectStore';
 
 export interface Reading {
   id: string;
@@ -79,11 +80,8 @@ export const useSelectReadingViewModel = () => {
       title: newTitle.trim(),
       artist: newArtist.trim() || 'Unknown Author'
     };
-    
-    // Select the reading
-    handleSelectReading(createdReading);
 
-    // Save to user's readingPool in Firestore
+    // Save to user's readingPool in Firestore (NOT auto-selecting)
     const user = auth.currentUser;
     if (user) {
       try {
@@ -101,14 +99,9 @@ export const useSelectReadingViewModel = () => {
   };
 
   const handleContinue = () => {
-    // Navigate back to FuneralPreferences and merge the selected readings list
-    navigation.navigate({
-      name: 'FuneralPreferences',
-      params: {
-        selectedReadings: selectedReadings
-      },
-      merge: true,
-    });
+    // Store selections then go back to the already-mounted FuneralPreferences
+    funeralSelectStore.setPendingReadings(selectedReadings);
+    navigation.goBack();
   };
 
   return {

@@ -12,8 +12,6 @@ import MainTabBar from "./Screens/Home/MainTabBar";
 import MessageDetails from "./Screens/Home/MessageDetails";
 import { RecordScreen } from "./Screens/Home/Record";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
-import SelectMusic from "./Screens/More/SelectMusic";
-import SelectReading from "./Screens/More/SelectReading";
 import Upgrade from "./Screens/More/Upgrade";
 import CreateTrustedContact from "./Screens/More/CreateTrustedContact";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
@@ -34,8 +32,6 @@ export type AppStackParamList = {
     Record: undefined;
     AllMessage: undefined;
     MessageDetails: { message: any };
-    SelectMusic: { currentSongs?: any[] } | undefined;
-    SelectReading: { currentReadings?: any[] } | undefined;
     Access: undefined;
     Upgrade: undefined;
     CreateTrustedContact: undefined;
@@ -61,8 +57,6 @@ const AppStack = () => (
         <App.Screen name="Record" component={RecordScreen} />
         <App.Screen name="AllMessage" component={AllMessage} />
         <App.Screen name="MessageDetails" component={MessageDetails} />
-        <App.Screen name="SelectMusic" component={SelectMusic} />
-        <App.Screen name="SelectReading" component={SelectReading} />
         <App.Screen name="Access" component={Access} />
         <App.Screen name="Upgrade" component={Upgrade} />
         <App.Screen name="CreateTrustedContact" component={CreateTrustedContact} />

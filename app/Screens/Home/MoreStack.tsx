@@ -5,6 +5,8 @@ import FuneralPreferences from "../More/FuneralPreferences";
 import HelthCareWishes from "../More/HelthCareWishes";
 import LeagalFinancialInfo from "../More/LeagalFinancialInfo";
 import More from "../More/More";
+import SelectMusic from "../More/SelectMusic";
+import SelectReading from "../More/SelectReading";
 import Upgrade from "../More/Upgrade";
 import Summary from "../More/Summary";
 import TrustedContacts from "../More/TrustedContacts";
@@ -51,6 +53,16 @@ export default function MoreStack() {
             <Stack.Screen
                 name="TrustedContacts"
                 component={TrustedContacts}
+            />
+
+            <Stack.Screen
+                name="SelectMusic"
+                component={SelectMusic}
+            />
+
+            <Stack.Screen
+                name="SelectReading"
+                component={SelectReading}
             />
 
         </Stack.Navigator>
