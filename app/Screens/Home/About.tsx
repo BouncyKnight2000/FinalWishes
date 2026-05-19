@@ -9,6 +9,7 @@ import Header from '../../components/Header';
 import PrimaryButton from '../../components/PrimaryButton';
 import { useAboutViewModel } from '../../Hooks/useAboutViewModel';
 import { homeImages, Images } from '../../image';
+import CircularProgress from '../../components/CircularProgress';
 
 const { width } = Dimensions.get('window');
 
@@ -351,9 +352,7 @@ export default function About() {
                 <View style={{ backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.02, shadowRadius: 10, elevation: 1, marginBottom: 20 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {/* Circular visual progress indicator */}
-                        <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFF5F5', borderWidth: 2, borderColor: '#F3B9BC', justifyContent: 'center', alignItems: 'center', marginRight: 16 }}>
-                            <Text style={{ fontSize: 11, fontFamily: 'InterSemiBold', color: '#ED9A9C' }}>35%</Text>
-                        </View>
+                        <CircularProgress percentage={35} size={44} strokeWidth={4} />
                         <View>
                             <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Profile completion</Text>
                             <Text style={{ fontSize: 12, fontFamily: 'InterRegular', color: '#888888', marginTop: 2 }}>Add your trusted contacts.</Text>

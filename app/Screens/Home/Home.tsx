@@ -13,6 +13,7 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import CircularProgress from "@/app/components/CircularProgress";
 
 export default function Home() {
     const {
@@ -47,13 +48,7 @@ export default function Home() {
                     activeOpacity={0.7}
                 >
                     {/* PROGRESS */}
-                    <View style={styles.progressWrapper}>
-                        <View style={styles.progressOuter}>
-                            <View style={styles.progressInner}>
-                                <Text style={styles.progressText}>35%</Text>
-                            </View>
-                        </View>
-                    </View>
+                    <CircularProgress percentage={35} />
 
                     {/* TEXT */}
                     <View style={styles.progressContent}>
@@ -376,32 +371,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.04,
         shadowRadius: 10,
         elevation: 2,
-    },
-    progressWrapper: {
-        marginRight: 16,
-    },
-    progressOuter: {
-        width: 64,
-        height: 64,
-        borderRadius: 32,
-        borderWidth: 4,
-        borderColor: "#F2E8E5",
-        justifyContent: "center",
-        alignItems: "center",
-        position: "relative",
-    },
-    progressInner: {
-        width: 48,
-        height: 48,
-        borderRadius: 24,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#FFFFFF",
-    },
-    progressText: {
-        fontSize: 16,
-        color: AppColors.lightBlack,
-        fontFamily: fonts.InterBold,
     },
     progressContent: {
         flex: 1,

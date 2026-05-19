@@ -1,11 +1,13 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import Header from "@/app/components/Header";
+import HeroBanner from "@/app/components/HeroBanner";
 import PrimaryButton from "@/app/components/PrimaryButton";
+import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function Summary() {
   const navigation = useNavigation();
@@ -17,10 +19,11 @@ export default function Summary() {
         <Header />
 
         {/* 1. HERO BANNER */}
-        <View style={styles.heroCard}>
-          <Text style={styles.heroTitle}>Summary of Your <Text style={styles.heroTitleBold}>Final Wishes</Text></Text>
-          <Text style={styles.heroSubtitle}>A complete overview of all your documented wishes.</Text>
-        </View>
+        <HeroBanner
+            titleLight="Summary of Your"
+            titleBold="Final Wishes"
+            subtitle="A complete overview of all your documented wishes."
+        />
 
         {/* 2. ACTIONS LIST CONTAINER */}
         <View style={styles.actionsContainer}>
@@ -28,7 +31,7 @@ export default function Summary() {
           <TouchableOpacity style={styles.actionRow} onPress={() => Alert.alert('Download Summary', 'Generating your complete PDF blueprint...')} activeOpacity={0.7}>
             <View style={styles.actionLeft}>
               <View style={styles.actionIconCard}>
-                <Feather name="file-text" size={18} color="#ED9A9C" />
+                <Image source={homeImages.DocumentDownload} style={{ width: 18, height: 18, tintColor: '#ED9A9C' }} resizeMode="contain" />
               </View>
               <Text style={styles.actionTitleText}>Download Summary (PDF)</Text>
             </View>
@@ -213,30 +216,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: AppSpacing.horizontal,
     paddingTop: AppSpacing.paddingTop,
-  },
-  heroCard: {
-    backgroundColor: "#F9DFDF",
-    borderRadius: 32,
-    padding: 30,
-    alignItems: "flex-start",
-    marginBottom: AppSpacing.cardMargin,
-  },
-  heroTitle: {
-    fontFamily: fonts.InterRegular,
-    fontSize: 26,
-    color: "#1A1A1A",
-    textAlign: "left",
-    marginBottom: 10,
-  },
-  heroTitleBold: {
-    fontFamily: fonts.InterSemiBold,
-  },
-  heroSubtitle: {
-    fontFamily: fonts.InterRegular,
-    fontSize: 13,
-    color: "#444444",
-    textAlign: "left",
-    lineHeight: 18,
   },
   actionsContainer: {
     backgroundColor: "#FFFFFF",

@@ -26,4 +26,5 @@ export const homeImages = {
     video: require("@/assets/images/AppImage/video.png"),
     microphone: require("@/assets/images/AppImage/microphone.png"),
     written_letter: require("@/assets/images/AppImage/written_letter.png"),
+    DocumentDownload: require("@/assets/images/AppImage/DocumentDownload.png"),
 }

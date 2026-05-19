@@ -89,13 +89,16 @@ export default function Upgrade() {
 
         <Text style={styles.cancelText}>Cancel anytime. Secure payment processing.</Text>
 
-        <PrimaryButton
-          title="Upgrade to Premium"
-          onPress={handleUpgrade}
-          icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
-          iconPosition="right"
-          style={styles.buttonOuterCapsule}
-        />
+        <View style={[styles.buttonOuterCapsule]}>
+          <PrimaryButton
+            title="Upgrade to Premium"
+            onPress={handleUpgrade}
+            icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
+            iconPosition="right"
+            style={{ flex: 1 }}
+          />
+        </View>
+
 
         <Text style={styles.trialFooterText}>7-day free trial included</Text>
       </ScrollView>
@@ -120,9 +123,9 @@ export default function Upgrade() {
             <Text style={styles.modalSubtitle}>Upgrade to Premium to access all features and plan with complete peace of mind.</Text>
 
             <LinearGradient
-              colors={['#FCD7D7', '#F7B4B5']}
+              colors={['#F2BBBD', '#F3DDD7']}
               start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
+              end={{ x: 0, y: 1 }}
               style={styles.modalPriceCard}
             >
               <Text style={styles.modalPriceText}>$0<Text style={styles.modalPricePeriod}> /mo</Text></Text>
@@ -312,7 +315,7 @@ const styles = StyleSheet.create({
   buttonOuterCapsule: {
     backgroundColor: '#FFFFFF',
     borderRadius: 45,
-    padding: 8,
+    padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
@@ -323,6 +326,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderColor: '#FDF7F5',
+    height: 86,
   },
   upgradeButton: {
     flex: 1,
