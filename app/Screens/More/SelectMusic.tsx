@@ -6,12 +6,13 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import PrimaryButton from "@/app/components/PrimaryButton";
 import React from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useSelectMusicViewModel, Song, MOCK_MUSIC_LIST } from "@/app/Hooks/useSelectMusicViewModel";
+import { useSelectMusicViewModel, Song } from "@/app/Hooks/useSelectMusicViewModel";
 
 export default function SelectMusic() {
   const {
     navigation,
     selectedSongs,
+    musicList,
     showAddForm,
     setShowAddForm,
     newTitle,
@@ -105,17 +106,25 @@ export default function SelectMusic() {
 
           {/* Songs List */}
           <View style={styles.songsList}>
-            {MOCK_MUSIC_LIST.map(song => (
-              <View key={song.id} style={styles.itemCard}>
-                <TouchableOpacity style={styles.plusIconCircle} onPress={() => handleSelectSong(song)}>
-                  <Feather name="plus" size={14} color="#1A1A1A" />
-                </TouchableOpacity>
-                <View style={styles.itemTextWrapper}>
-                  <Text style={styles.itemTitle}>{song.title}</Text>
-                  <Text style={styles.itemSubtitle}>{song.artist}</Text>
-                </View>
+            {musicList.length === 0 ? (
+              <View style={{ alignItems: 'center', paddingVertical: 30 }}>
+                <Text style={{ fontFamily: fonts.InterRegular, fontSize: 13, color: '#888888', textAlign: 'center' }}>
+                  No songs in your library.{"\n"}Click "Add +" to manually add your first song!
+                </Text>
               </View>
-            ))}
+            ) : (
+              musicList.map(song => (
+                <View key={song.id} style={styles.itemCard}>
+                  <TouchableOpacity style={styles.plusIconCircle} onPress={() => handleSelectSong(song)}>
+                    <Feather name="plus" size={14} color="#1A1A1A" />
+                  </TouchableOpacity>
+                  <View style={styles.itemTextWrapper}>
+                    <Text style={styles.itemTitle}>{song.title}</Text>
+                    <Text style={styles.itemSubtitle}>{song.artist}</Text>
+                  </View>
+                </View>
+              ))
+            )}
           </View>
 
           {/* Info Footer Note */}

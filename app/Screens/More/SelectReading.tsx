@@ -6,12 +6,13 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import PrimaryButton from "@/app/components/PrimaryButton";
 import React from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useSelectReadingViewModel, Reading, MOCK_READINGS_LIST } from "@/app/Hooks/useSelectReadingViewModel";
+import { useSelectReadingViewModel, Reading } from "@/app/Hooks/useSelectReadingViewModel";
 
 export default function SelectReading() {
   const {
     navigation,
     selectedReadings,
+    readingList,
     showAddForm,
     setShowAddForm,
     newTitle,
@@ -105,17 +106,25 @@ export default function SelectReading() {
 
           {/* Readings List */}
           <View style={styles.readingsList}>
-            {MOCK_READINGS_LIST.map(reading => (
-              <View key={reading.id} style={styles.itemCard}>
-                <TouchableOpacity style={styles.plusIconCircle} onPress={() => handleSelectReading(reading)}>
-                  <Feather name="plus" size={14} color="#1A1A1A" />
-                </TouchableOpacity>
-                <View style={styles.itemTextWrapper}>
-                  <Text style={styles.itemTitle}>{reading.title}</Text>
-                  <Text style={styles.itemSubtitle}>{reading.artist}</Text>
-                </View>
+            {readingList.length === 0 ? (
+              <View style={{ alignItems: 'center', paddingVertical: 30 }}>
+                <Text style={{ fontFamily: fonts.InterRegular, fontSize: 13, color: '#888888', textAlign: 'center' }}>
+                  No readings or speakers in your library.{"\n"}Click "Add +" to manually add your first reading!
+                </Text>
               </View>
-            ))}
+            ) : (
+              readingList.map(reading => (
+                <View key={reading.id} style={styles.itemCard}>
+                  <TouchableOpacity style={styles.plusIconCircle} onPress={() => handleSelectReading(reading)}>
+                    <Feather name="plus" size={14} color="#1A1A1A" />
+                  </TouchableOpacity>
+                  <View style={styles.itemTextWrapper}>
+                    <Text style={styles.itemTitle}>{reading.title}</Text>
+                    <Text style={styles.itemSubtitle}>{reading.artist}</Text>
+                  </View>
+                </View>
+              ))
+            )}
           </View>
 
           {/* Info Footer Note */}

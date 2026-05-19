@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { doc, getDoc, setDoc, arrayUnion } from 'firebase/firestore';
+import { auth, db } from '../firebaseConfig';
 
 export interface Song {
   id: string;
@@ -8,22 +10,36 @@ export interface Song {
   artist: string;
 }
 
-export const MOCK_MUSIC_LIST: Song[] = [
-  { id: 'm1', title: 'My Way', artist: 'Frank Sinatra' },
-  { id: 'm2', title: 'Time to Say Goodbye', artist: 'Andrea Bocelli' },
-  { id: 'm3', title: 'You Raise Me Up', artist: 'Josh Groban' },
-  { id: 'm4', title: 'Amazing Grace', artist: 'Artist Name' }
-];
-
 export const useSelectMusicViewModel = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
 
   // State for currently selected songs (inside hero banner card)
-  const [selectedSongs, setSelectedSongs] = useState<Song[]>([
-    { id: 'm1', title: 'My Way', artist: 'Frank Sinatra' },
-    { id: 'm3', title: 'You Raise Me Up', artist: 'Josh Groban' }
-  ]);
+  const [selectedSongs, setSelectedSongs] = useState<Song[]>([]);
+
+  // State for custom music list pool loaded from DB
+  const [musicList, setMusicList] = useState<Song[]>([]);
+
+  // Load musicPool from Firestore
+  useEffect(() => {
+    const loadMusicPool = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        const docSnap = await getDoc(userRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (Array.isArray(data.musicPool)) {
+            setMusicList(data.musicPool);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading music pool:', error);
+      }
+    };
+    loadMusicPool();
+  }, []);
 
   // If there are pre-selected songs passed from parent, use them
   useEffect(() => {
@@ -53,7 +69,7 @@ export const useSelectMusicViewModel = () => {
     setSelectedSongs(selectedSongs.filter(s => s.id !== id));
   };
 
-  const handleAddNewSong = () => {
+  const handleAddNewSong = async () => {
     if (!newTitle.trim()) {
       Alert.alert('Error', 'Please enter a song name.');
       return;
@@ -63,7 +79,22 @@ export const useSelectMusicViewModel = () => {
       title: newTitle.trim(),
       artist: newArtist.trim() || 'Unknown Artist'
     };
+    
+    // Select the song
     handleSelectSong(createdSong);
+
+    // Save to user's musicPool in Firestore
+    const user = auth.currentUser;
+    if (user) {
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        await setDoc(userRef, { musicPool: arrayUnion(createdSong) }, { merge: true });
+        setMusicList(prev => [...prev, createdSong]);
+      } catch (error) {
+        console.error('Error saving song to pool:', error);
+      }
+    }
+
     setNewTitle('');
     setNewArtist('');
     setShowAddForm(false);
@@ -83,6 +114,7 @@ export const useSelectMusicViewModel = () => {
   return {
     navigation,
     selectedSongs,
+    musicList,
     showAddForm,
     setShowAddForm,
     newTitle,

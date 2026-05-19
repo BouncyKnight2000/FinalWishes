@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { auth, db } from '../firebaseConfig';
 
 export interface MusicItem {
   id: string;
@@ -19,14 +21,8 @@ export const DEFAULT_FUNERAL_STATE = {
   cemeteryName: '',
   ashesDestination: '',
   serviceType: 'traditional',
-  songs: [
-    { id: 'm1', title: 'My Way', artist: 'Frank Sinatra' },
-    { id: 'm3', title: 'You Raise Me Up', artist: 'Josh Groban' }
-  ],
-  speakers: [
-    { id: 'r1', title: 'Do Not Stand at My Grave...', artist: 'Mary Elizabeth Frye' },
-    { id: 'r2', title: 'Remember Me', artist: 'Mary Elizabeth Frye' }
-  ],
+  songs: [] as MusicItem[],
+  speakers: [] as SpeakerItem[],
   headstoneDetails: '',
   inscriptionDetails: '',
   specialRequestsDetails: '',
@@ -46,6 +42,8 @@ export const useFuneralPreferencesViewModel = () => {
     inscription: true,
     specialRequests: true,
   });
+
+  const [savedState, setSavedState] = useState(DEFAULT_FUNERAL_STATE);
 
   // 1. Burial or Cremation States
   const [disposition, setDisposition] = useState(DEFAULT_FUNERAL_STATE.disposition);
@@ -84,17 +82,61 @@ export const useFuneralPreferencesViewModel = () => {
   // 7. Special Requests States
   const [specialRequestsDetails, setSpecialRequestsDetails] = useState(DEFAULT_FUNERAL_STATE.specialRequestsDetails);
 
+  // Load from Firestore
+  useEffect(() => {
+    const loadFuneralPreferences = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        const docSnap = await getDoc(userRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (data.funeral) {
+            const f = data.funeral;
+            const loadedState = {
+              disposition: f.disposition || 'cremation',
+              cemeteryName: f.cemeteryName || '',
+              ashesDestination: f.ashesDestination || '',
+              serviceType: f.serviceType || 'traditional',
+              songs: f.songs || [],
+              speakers: f.speakers || [],
+              headstoneDetails: f.headstoneDetails || '',
+              inscriptionDetails: f.inscriptionDetails || '',
+              specialRequestsDetails: f.specialRequestsDetails || '',
+            };
+            setDisposition(loadedState.disposition);
+            setCemeteryName(loadedState.cemeteryName);
+            setAshesDestination(loadedState.ashesDestination);
+            setServiceType(loadedState.serviceType);
+            setSongs(loadedState.songs);
+            setSpeakers(loadedState.speakers);
+            setHeadstoneDetails(loadedState.headstoneDetails);
+            setInscriptionDetails(loadedState.inscriptionDetails);
+            setSpecialRequestsDetails(loadedState.specialRequestsDetails);
+            setSavedState(loadedState);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading funeral preferences:', error);
+      }
+    };
+
+    loadFuneralPreferences();
+  }, []);
+
   // Determine if form state has been modified
   const isDirty = 
-    disposition !== DEFAULT_FUNERAL_STATE.disposition ||
-    cemeteryName !== DEFAULT_FUNERAL_STATE.cemeteryName ||
-    ashesDestination !== DEFAULT_FUNERAL_STATE.ashesDestination ||
-    serviceType !== DEFAULT_FUNERAL_STATE.serviceType ||
-    JSON.stringify(songs) !== JSON.stringify(DEFAULT_FUNERAL_STATE.songs) ||
-    JSON.stringify(speakers) !== JSON.stringify(DEFAULT_FUNERAL_STATE.speakers) ||
-    headstoneDetails !== DEFAULT_FUNERAL_STATE.headstoneDetails ||
-    inscriptionDetails !== DEFAULT_FUNERAL_STATE.inscriptionDetails ||
-    specialRequestsDetails !== DEFAULT_FUNERAL_STATE.specialRequestsDetails;
+    disposition !== savedState.disposition ||
+    cemeteryName !== savedState.cemeteryName ||
+    ashesDestination !== savedState.ashesDestination ||
+    serviceType !== savedState.serviceType ||
+    JSON.stringify(songs) !== JSON.stringify(savedState.songs) ||
+    JSON.stringify(speakers) !== JSON.stringify(savedState.speakers) ||
+    headstoneDetails !== savedState.headstoneDetails ||
+    inscriptionDetails !== savedState.inscriptionDetails ||
+    specialRequestsDetails !== savedState.specialRequestsDetails;
 
   const toggleSection = (section: keyof typeof expanded) => {
     setExpanded(prev => ({ ...prev, [section]: !prev[section] }));
@@ -108,8 +150,51 @@ export const useFuneralPreferencesViewModel = () => {
     setSpeakers(speakers.filter(sp => sp.id !== id));
   };
 
-  const handleSaveAll = () => {
-    Alert.alert('Success', 'Your funeral preferences have been saved successfully.');
+  const handleSaveAll = async () => {
+    // Validation
+    const missingFields: string[] = [];
+    if (!disposition) missingFields.push('Disposition preference');
+    if (disposition === 'cremation' && !cemeteryName.trim()) missingFields.push('Cemetery Name');
+    if (disposition === 'burial' && !ashesDestination.trim()) missingFields.push('Ashes Destination');
+    if (!serviceType) missingFields.push('Service Type');
+    if (!headstoneDetails.trim()) missingFields.push('Headstone/Marker Details');
+    if (!inscriptionDetails.trim()) missingFields.push('Headstone Inscription');
+    if (!specialRequestsDetails.trim()) missingFields.push('Special Requests');
+    if (songs.length === 0) missingFields.push('Songs (Please select at least one song)');
+    if (speakers.length === 0) missingFields.push('Readings/Speakers (Please select at least one reading or speaker)');
+
+    if (missingFields.length > 0) {
+      Alert.alert('Missing Information', `Please fill out the following fields:\n- ${missingFields.join('\n- ')}`);
+      return;
+    }
+
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      Alert.alert('Error', 'No authenticated user found.');
+      return;
+    }
+
+    try {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const funeralData = {
+        disposition,
+        cemeteryName: cemeteryName.trim(),
+        ashesDestination: ashesDestination.trim(),
+        serviceType,
+        songs,
+        speakers,
+        headstoneDetails: headstoneDetails.trim(),
+        inscriptionDetails: inscriptionDetails.trim(),
+        specialRequestsDetails: specialRequestsDetails.trim(),
+      };
+
+      await setDoc(userRef, { funeral: funeralData }, { merge: true });
+      setSavedState(funeralData);
+      Alert.alert('Success', 'Your funeral preferences have been saved successfully.');
+    } catch (error) {
+      console.error('Error saving funeral preferences:', error);
+      Alert.alert('Error', 'Failed to save funeral preferences. Please try again.');
+    }
   };
 
   const handleDiscardDisposition = () => {
@@ -128,15 +213,15 @@ export const useFuneralPreferencesViewModel = () => {
           text: 'Restore', 
           style: 'destructive',
           onPress: () => {
-            setDisposition(DEFAULT_FUNERAL_STATE.disposition);
-            setCemeteryName(DEFAULT_FUNERAL_STATE.cemeteryName);
-            setAshesDestination(DEFAULT_FUNERAL_STATE.ashesDestination);
-            setServiceType(DEFAULT_FUNERAL_STATE.serviceType);
-            setSongs(DEFAULT_FUNERAL_STATE.songs);
-            setSpeakers(DEFAULT_FUNERAL_STATE.speakers);
-            setHeadstoneDetails(DEFAULT_FUNERAL_STATE.headstoneDetails);
-            setInscriptionDetails(DEFAULT_FUNERAL_STATE.inscriptionDetails);
-            setSpecialRequestsDetails(DEFAULT_FUNERAL_STATE.specialRequestsDetails);
+            setDisposition(savedState.disposition);
+            setCemeteryName(savedState.cemeteryName);
+            setAshesDestination(savedState.ashesDestination);
+            setServiceType(savedState.serviceType);
+            setSongs(savedState.songs);
+            setSpeakers(savedState.speakers);
+            setHeadstoneDetails(savedState.headstoneDetails);
+            setInscriptionDetails(savedState.inscriptionDetails);
+            setSpecialRequestsDetails(savedState.specialRequestsDetails);
           }
         }
       ]

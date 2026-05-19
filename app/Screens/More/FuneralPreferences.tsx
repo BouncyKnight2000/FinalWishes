@@ -1,13 +1,13 @@
 import { AppColors } from "@/app/color";
+import BottomSaveActions from "@/app/components/BottomSaveActions";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
-import BottomSaveActions from "@/app/components/BottomSaveActions";
 import PrimaryButton from "@/app/components/PrimaryButton";
+import { useFuneralPreferencesViewModel } from "@/app/Hooks/useFuneralPreferencesViewModel";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useFuneralPreferencesViewModel, MusicItem, SpeakerItem } from "@/app/Hooks/useFuneralPreferencesViewModel";
 
 export default function FuneralPreferences() {
   const {
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: AppColors.bgColor,
-    paddingTop: Platform.OS === 'android' ? 30 : 0,
+    paddingTop: Platform.OS === 'android' ? 10 : 0,
   },
   container: {
     flex: 1,
@@ -356,7 +356,6 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 10,
     paddingBottom: 40,
   },
   sectionCard: {

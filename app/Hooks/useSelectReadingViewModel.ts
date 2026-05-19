@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { doc, getDoc, setDoc, arrayUnion } from 'firebase/firestore';
+import { auth, db } from '../firebaseConfig';
 
 export interface Reading {
   id: string;
@@ -8,22 +10,36 @@ export interface Reading {
   artist: string;
 }
 
-export const MOCK_READINGS_LIST: Reading[] = [
-  { id: 'r1', title: 'Do Not Stand at My Grave and Weep', artist: 'Mary Elizabeth Frye' },
-  { id: 'r2', title: 'Remember Me', artist: 'Christina Rossetti' },
-  { id: 'r3', title: 'Time to Say Goodbye', artist: 'Andrea Bocelli' },
-  { id: 'r4', title: 'Amazing Grace', artist: 'Artist Name' }
-];
-
 export const useSelectReadingViewModel = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
 
   // State for currently selected readings (inside hero banner card)
-  const [selectedReadings, setSelectedReadings] = useState<Reading[]>([
-    { id: 'r1', title: 'Do Not Stand at My Grave...', artist: 'Mary Elizabeth Frye' },
-    { id: 'r2', title: 'Remember Me', artist: 'Mary Elizabeth Frye' }
-  ]);
+  const [selectedReadings, setSelectedReadings] = useState<Reading[]>([]);
+
+  // State for custom reading list pool loaded from DB
+  const [readingList, setReadingList] = useState<Reading[]>([]);
+
+  // Load readingPool from Firestore
+  useEffect(() => {
+    const loadReadingPool = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        const docSnap = await getDoc(userRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (Array.isArray(data.readingPool)) {
+            setReadingList(data.readingPool);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading reading pool:', error);
+      }
+    };
+    loadReadingPool();
+  }, []);
 
   // If there are pre-selected readings passed from parent, use them
   useEffect(() => {
@@ -53,7 +69,7 @@ export const useSelectReadingViewModel = () => {
     setSelectedReadings(selectedReadings.filter(r => r.id !== id));
   };
 
-  const handleAddNewReading = () => {
+  const handleAddNewReading = async () => {
     if (!newTitle.trim()) {
       Alert.alert('Error', 'Please enter a name.');
       return;
@@ -63,7 +79,22 @@ export const useSelectReadingViewModel = () => {
       title: newTitle.trim(),
       artist: newArtist.trim() || 'Unknown Author'
     };
+    
+    // Select the reading
     handleSelectReading(createdReading);
+
+    // Save to user's readingPool in Firestore
+    const user = auth.currentUser;
+    if (user) {
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        await setDoc(userRef, { readingPool: arrayUnion(createdReading) }, { merge: true });
+        setReadingList(prev => [...prev, createdReading]);
+      } catch (error) {
+        console.error('Error saving reading to pool:', error);
+      }
+    }
+
     setNewTitle('');
     setNewArtist('');
     setShowAddForm(false);
@@ -83,6 +114,7 @@ export const useSelectReadingViewModel = () => {
   return {
     navigation,
     selectedReadings,
+    readingList,
     showAddForm,
     setShowAddForm,
     newTitle,
