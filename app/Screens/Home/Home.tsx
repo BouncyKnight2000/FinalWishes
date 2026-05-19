@@ -20,6 +20,9 @@ export default function Home() {
     const {
         handleNavigateToAbout,
         handleNavigateToMessages,
+        profileCompletedFields,
+        profileTotalFields,
+        profileCompletionPercentage,
     } = useHomeViewModel();
     const navigation = useNavigation<any>();
     return (
@@ -39,11 +42,11 @@ export default function Home() {
                 {/* PROGRESS CARD */}
                 <TouchableOpacity
                     style={styles.progressCard}
-                    onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
+                    onPress={handleNavigateToAbout}
                     activeOpacity={0.7}
                 >
                     {/* PROGRESS */}
-                    <CircularProgress percentage={35} />
+                    <CircularProgress percentage={profileCompletionPercentage} />
 
                     {/* TEXT */}
                     <View style={styles.progressContent}>
@@ -51,7 +54,7 @@ export default function Home() {
                             Profile completion
                         </Text>
                         <Text style={styles.progressSubTitle}>
-                            Add your trusted contacts.
+                            {profileCompletedFields}/{profileTotalFields} profile fields complete.
                         </Text>
                     </View>
 

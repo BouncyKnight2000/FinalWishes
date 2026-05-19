@@ -10,11 +10,17 @@ import PrimaryButton from '../../components/PrimaryButton';
 import { useAboutViewModel } from '../../Hooks/useAboutViewModel';
 import { homeImages, Images } from '../../image';
 import CircularProgress from '../../components/CircularProgress';
+import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
+const PROFILE_TOTAL_FIELDS = 11;
+
+const hasText = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+const hasItems = (value: unknown) => Array.isArray(value) && value.length > 0;
 
 export default function About() {
     const { authData } = useAuthContext();
+    const navigation = useNavigation<any>();
     const {
         fullName,
         setFullName,
@@ -68,6 +74,36 @@ export default function About() {
         handlePersonSubmit,
         handleDateSelect
     } = useAboutViewModel();
+
+    const profileCompletedFields = React.useMemo(() => {
+        return [
+            hasText(fullName || authData?.name),
+            hasText(location),
+            hasText(dob),
+            hasText(lifeStory),
+            hasItems(mementos),
+            hasItems(people),
+            hasText(proudMoments),
+            hasText(whatYouLoved),
+            hasText(favoriteMemories),
+            hasText(legacyStatement),
+            hasText(adviceFuture),
+        ].filter(Boolean).length;
+    }, [
+        fullName,
+        authData?.name,
+        location,
+        dob,
+        lifeStory,
+        mementos,
+        people,
+        proudMoments,
+        whatYouLoved,
+        favoriteMemories,
+        legacyStatement,
+        adviceFuture,
+    ]);
+    const profileCompletionPercentage = Math.round((profileCompletedFields / PROFILE_TOTAL_FIELDS) * 100);
 
     const renderDatePickerModal = () => {
         const currentYear = pickerDate.getFullYear();
@@ -349,17 +385,21 @@ export default function About() {
                     </Text>
                 </View>
                 {/* 3. PROFILE COMPLETION PROGRESS */}
-                <View style={{ backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.02, shadowRadius: 10, elevation: 1, marginBottom: 20 }}>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
+                    style={{ backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.02, shadowRadius: 10, elevation: 1, marginBottom: 20 }}
+                >
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {/* Circular visual progress indicator */}
-                        <CircularProgress percentage={35} size={44} strokeWidth={4} />
+                        <CircularProgress percentage={profileCompletionPercentage} size={44} strokeWidth={4} />
                         <View>
                             <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Profile completion</Text>
-                            <Text style={{ fontSize: 12, fontFamily: 'InterRegular', color: '#888888', marginTop: 2 }}>Add your trusted contacts.</Text>
+                            <Text style={{ fontSize: 12, fontFamily: 'InterRegular', color: '#888888', marginTop: 2 }}>{profileCompletedFields}/{PROFILE_TOTAL_FIELDS} profile fields complete.</Text>
                         </View>
                     </View>
                     <Feather name="chevron-right" size={16} color="#CCCCCC" />
-                </View>
+                </TouchableOpacity>
                 {/* 4. PERSONAL DETAILS */}
                 <View style={{ marginBottom: 20 }}>
                     <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2 }}>
