@@ -27,14 +27,16 @@ export default function CircularProgress({ percentage, size = 72, strokeWidth = 
                     cx={center}
                     cy={center}
                     r={radius - strokeWidth - 2} // 2px gap
-                    fill="#F8F4ED"
+                    fill={AppColors.bgColor}
+                    stroke={AppColors.lightPink}
+                    strokeWidth={1}
                 />
                 {/* Outer Background Circle */}
                 <Circle
                     cx={center}
                     cy={center}
                     r={radius}
-                    stroke="#F7F1EB"
+                    stroke={AppColors.bgColor}
                     strokeWidth={strokeWidth}
                     fill="none"
                 />
@@ -43,7 +45,7 @@ export default function CircularProgress({ percentage, size = 72, strokeWidth = 
                     cx={center}
                     cy={center}
                     r={radius}
-                    stroke="#E9D3CD"
+                    stroke={AppColors.lightPink}
                     strokeWidth={strokeWidth}
                     fill="none"
                     strokeDasharray={circumference}
@@ -80,10 +82,10 @@ const styles = StyleSheet.create({
     },
     progressText: {
         color: AppColors.color_342F43,
-        fontFamily: fonts.InterSemiBold,
+        fontFamily: fonts.InterMedium,
     },
     progressPercent: {
         color: AppColors.color_342F43,
-        fontFamily: fonts.InterSemiBold,
+        fontFamily: fonts.InterMedium,
     },
 });

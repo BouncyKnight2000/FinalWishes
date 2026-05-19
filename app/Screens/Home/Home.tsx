@@ -2,6 +2,7 @@ import { AppColors } from "@/app/color";
 import CircularProgress from "@/app/components/CircularProgress";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { useHomeViewModel } from "@/app/Hooks/useHomeViewModel";
 import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
@@ -119,13 +120,12 @@ export default function Home() {
                         </Text>
                     </View>
                 </View>
-                <TouchableOpacity
-                    style={[styles.updateButton, { backgroundColor: '#E4B5B6' }]}
+                <PrimaryButton
+                    title="Upgrade"
                     onPress={() => navigation.navigate("More", { screen: "Upgrade" })}
-                    activeOpacity={0.7}
-                >
-                    <Text style={[styles.updateText, { color: '#000' }]}>Upgrade</Text>
-                </TouchableOpacity>
+                    style={{ height: 32, borderRadius: 16, minWidth: 80, shadowOpacity: 0, elevation: 0 }}
+                    textStyle={{ fontSize: 12 }}
+                />
 
             </TouchableOpacity >
 
