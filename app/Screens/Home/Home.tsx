@@ -17,6 +17,9 @@ import {
     View
 } from "react-native";
 
+const CARD_GAP = 16;
+const SECTION_TOP_GAP = 8;
+
 export default function Home() {
     const {
         handleNavigateToAbout,
@@ -130,7 +133,7 @@ export default function Home() {
             </TouchableOpacity >
 
             {/* GRID */}
-            < View style={styles.gridContainer} >
+            <View style={styles.gridContainer}>
                 <TouchableOpacity
                     style={styles.gridCard}
                     onPress={handleNavigateToAbout}
@@ -171,12 +174,12 @@ export default function Home() {
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
                 </TouchableOpacity>
-            </View >
+            </View>
 
             {/* EXTRAS SECTION */}
-            < Text style={styles.sectionTitle} >
+            <Text style={styles.sectionTitle}>
                 EXTRAS
-            </Text >
+            </Text>
 
             <TouchableOpacity
                 activeOpacity={0.8}
@@ -214,7 +217,7 @@ export default function Home() {
             </Text>
 
             <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
+                style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "HelthCareWishes" })}
                 activeOpacity={0.7}
             >
@@ -237,7 +240,7 @@ export default function Home() {
             </TouchableOpacity>
 
             <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
+                style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "FuneralPreferences" })}
                 activeOpacity={0.7}
             >
@@ -260,7 +263,7 @@ export default function Home() {
             </TouchableOpacity>
 
             <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
+                style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "LeagalFinancialInfo" })}
                 activeOpacity={0.7}
             >
@@ -288,7 +291,7 @@ export default function Home() {
             </Text>
 
             <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
+                style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "Summary" })}
                 activeOpacity={0.7}
             >
@@ -310,7 +313,7 @@ export default function Home() {
                 </View>
             </TouchableOpacity>
 
-        </ScrollView >
+        </ScrollView>
     );
 }
 
@@ -323,6 +326,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         backgroundColor: AppColors.bgColor,
         paddingTop: 10,
+        paddingBottom: 24,
     },
     heroCard: {
         borderRadius: 20,
@@ -394,7 +398,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#fff",
         borderRadius: 24,
         padding: 16,
-        marginTop: 16,
+        marginBottom: CARD_GAP,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
@@ -452,7 +456,7 @@ const styles = StyleSheet.create({
     gridContainer: {
         flexDirection: "row",
         justifyContent: "space-between",
-        marginTop: 16,
+        marginBottom: CARD_GAP,
     },
     gridCard: {
         width: "48%",
@@ -505,7 +509,7 @@ const styles = StyleSheet.create({
         resizeMode: "contain",
     },
     sectionTitle: {
-        marginTop: 24,
+        marginTop: SECTION_TOP_GAP,
         marginBottom: 12,
         fontSize: 14,
         letterSpacing: 1,
@@ -515,6 +519,7 @@ const styles = StyleSheet.create({
     listContainer: {
         backgroundColor: "#fff",
         borderRadius: 24,
+        marginBottom: CARD_GAP,
         overflow: "hidden",
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 4 },
