@@ -1,7 +1,9 @@
 import { AppColors } from "@/app/color";
+import Card from "@/app/components/Card";
 import CircularProgress from "@/app/components/CircularProgress";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
+import IconBox from "@/app/components/IconBox";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { useHomeViewModel } from "@/app/Hooks/useHomeViewModel";
 import { homeImages } from "@/app/image";
@@ -72,18 +74,17 @@ export default function Home() {
             </HeroBanner>
 
             {/* ACTION CARDS */}
-            <TouchableOpacity
-                activeOpacity={0.8}
+            <Card
                 style={styles.actionCard}
                 onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
             >
                 <View style={styles.actionLeft}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.notification}
                             style={styles.actionIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={styles.actionTextContainer}>
                         <Text style={styles.actionTitle}>
                             Incomplete Information
@@ -100,20 +101,19 @@ export default function Home() {
                 >
                     <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
-            </TouchableOpacity>
+            </Card>
 
-            <TouchableOpacity
-                activeOpacity={0.8}
+            <Card
                 style={styles.actionCard}
                 onPress={() => navigation.navigate("More", { screen: "Upgrade" })}
             >
                 <View style={styles.actionLeft}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.notificationBing}
                             style={styles.actionIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={styles.actionTextContainer}>
                         <Text style={styles.actionTitle}>
                             Upgrade to premium
@@ -130,22 +130,21 @@ export default function Home() {
                     textStyle={{ fontSize: 12 }}
                 />
 
-            </TouchableOpacity >
+            </Card >
 
             {/* GRID */}
             <View style={styles.gridContainer}>
-                <TouchableOpacity
+                <Card
                     style={styles.gridCard}
                     onPress={handleNavigateToAbout}
-                    activeOpacity={0.7}
                 >
                     <View style={styles.gridTop}>
-                        <View style={styles.iconBox}>
+                        <IconBox>
                             <Image
                                 source={homeImages.single_person}
                                 style={styles.gridIcon}
                             />
-                        </View>
+                        </IconBox>
                         <View style={styles.freeTag}>
                             <Text style={styles.freeTagText}>Free</Text>
                         </View>
@@ -154,26 +153,25 @@ export default function Home() {
                         <Text style={styles.gridTitle}>About Me</Text>
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
-                </TouchableOpacity>
+                </Card>
 
-                <TouchableOpacity
+                <Card
                     style={styles.gridCard}
                     onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
-                    activeOpacity={0.7}
                 >
                     <View style={styles.gridTop}>
-                        <View style={styles.iconBox}>
+                        <IconBox>
                             <Image
                                 source={homeImages.two_person}
                                 style={styles.gridIcon}
                             />
-                        </View>
+                        </IconBox>
                     </View>
                     <View style={styles.gridBottom}>
                         <Text style={styles.gridTitle}>Trusted Contacts</Text>
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
-                </TouchableOpacity>
+                </Card>
             </View>
 
             {/* EXTRAS SECTION */}
@@ -181,18 +179,17 @@ export default function Home() {
                 EXTRAS
             </Text>
 
-            <TouchableOpacity
-                activeOpacity={0.8}
+            <Card
                 style={styles.actionCard}
                 onPress={handleNavigateToMessages}
             >
                 <View style={styles.actionLeft}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.lock}
                             style={styles.actionIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={styles.actionTextContainer}>
                         <Text style={styles.actionTitle}>
                             Personal Messages
@@ -209,25 +206,24 @@ export default function Home() {
                 >
                     <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
-            </TouchableOpacity>
+            </Card>
 
             {/* YOUR WISHES SECTION */}
             <Text style={styles.sectionTitle}>
                 YOUR WISHES
             </Text>
 
-            <TouchableOpacity
+            <Card
                 style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "HelthCareWishes" })}
-                activeOpacity={0.7}
             >
                 <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.health}
                             style={styles.listIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={{ flex: 1, paddingRight: 10 }}>
                         <Text style={styles.listTitle}>Healthcare</Text>
                         <Text style={styles.listSubtitle}>Directives and wishes.</Text>
@@ -237,20 +233,19 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </TouchableOpacity>
+            </Card>
 
-            <TouchableOpacity
+            <Card
                 style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "FuneralPreferences" })}
-                activeOpacity={0.7}
             >
                 <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.Funeral}
                             style={styles.listIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={{ flex: 1, paddingRight: 10 }}>
                         <Text style={styles.listTitle}>Funeral</Text>
                         <Text style={styles.listSubtitle}>Arrangements and preferences</Text>
@@ -260,20 +255,19 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </TouchableOpacity>
+            </Card>
 
-            <TouchableOpacity
+            <Card
                 style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "LeagalFinancialInfo" })}
-                activeOpacity={0.7}
             >
                 <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.bank}
                             style={styles.listIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={{ flex: 1, paddingRight: 10 }}>
                         <Text style={styles.listTitle}>Legal & Financial</Text>
                         <Text style={styles.listSubtitle}>Documents and accounts</Text>
@@ -283,25 +277,24 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </TouchableOpacity>
+            </Card>
 
             {/* REVIEW SECTION */}
             <Text style={styles.sectionTitle}>
                 REVIEW
             </Text>
 
-            <TouchableOpacity
+            <Card
                 style={styles.listContainer}
                 onPress={() => navigation.navigate("More", { screen: "Summary" })}
-                activeOpacity={0.7}
             >
                 <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                    <IconBox style={{ marginRight: 14 }}>
                         <Image
                             source={homeImages.about}
                             style={styles.listIcon}
                         />
-                    </View>
+                    </IconBox>
                     <View style={{ flex: 1, paddingRight: 10 }}>
                         <Text style={styles.listTitle}>Summary</Text>
                         <Text style={styles.listSubtitle}>Review your complete plan</Text>
@@ -311,7 +304,7 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </TouchableOpacity>
+            </Card>
 
         </ScrollView>
     );
@@ -325,8 +318,6 @@ const styles = StyleSheet.create({
     contentContainer: {
         paddingHorizontal: 16,
         backgroundColor: AppColors.bgColor,
-        paddingTop: 10,
-        paddingBottom: 24,
     },
     heroCard: {
         borderRadius: 20,
@@ -378,12 +369,12 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     progressTitle: {
-        fontSize: 16,
+        fontSize: 15,
         color: AppColors.lightBlack,
         fontFamily: fonts.InterSemiBold,
     },
     progressSubTitle: {
-        fontSize: 14,
+        fontSize: 13,
         color: "#7F7F7F",
         marginTop: 4,
         fontFamily: fonts.InterRegular,
@@ -395,49 +386,34 @@ const styles = StyleSheet.create({
         resizeMode: "contain",
     },
     actionCard: {
-        backgroundColor: "#fff",
-        borderRadius: 24,
         padding: 16,
         marginBottom: CARD_GAP,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.03,
-        shadowRadius: 8,
-        elevation: 2,
     },
     actionLeft: {
         flexDirection: "row",
         alignItems: "center",
         flex: 1,
     },
-    iconBox: {
-        width: 54,
-        height: 54,
-        borderRadius: 18,
-        backgroundColor: "#FFF5F5",
-        justifyContent: "center",
-        alignItems: "center",
-        marginRight: 14,
-    },
     actionIcon: {
-        width: 24,
-        height: 24,
+        width: 22,
+        height: 22,
         tintColor: AppColors.babyPink,
+        resizeMode: "contain",
     },
     actionTextContainer: {
         flex: 1,
         paddingRight: 10,
     },
     actionTitle: {
-        fontSize: 16,
+        fontSize: 15,
         fontFamily: fonts.InterSemiBold,
         color: AppColors.lightBlack,
     },
     actionSubtitle: {
-        fontSize: 14,
+        fontSize: 13,
         marginTop: 4,
         color: "#777",
         fontFamily: fonts.InterRegular,
@@ -460,16 +436,9 @@ const styles = StyleSheet.create({
     },
     gridCard: {
         width: "48%",
-        backgroundColor: "#fff",
-        borderRadius: 24,
         padding: 16,
         height: 160,
         justifyContent: "space-between",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.03,
-        shadowRadius: 8,
-        elevation: 2,
     },
     gridTop: {
         flexDirection: "row",
@@ -488,9 +457,10 @@ const styles = StyleSheet.create({
         color: AppColors.lightBlack,
     },
     gridIcon: {
-        width: 26,
-        height: 26,
+        width: 22,
+        height: 22,
         tintColor: AppColors.babyPink,
+        resizeMode: "contain",
     },
     gridBottom: {
         flexDirection: "row",
@@ -498,7 +468,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     gridTitle: {
-        fontSize: 16,
+        fontSize: 15,
         color: AppColors.lightBlack,
         fontFamily: fonts.InterSemiBold,
     },
@@ -511,21 +481,14 @@ const styles = StyleSheet.create({
     sectionTitle: {
         marginTop: SECTION_TOP_GAP,
         marginBottom: 12,
-        fontSize: 14,
-        letterSpacing: 1,
+        fontSize: 12,
+        letterSpacing: 1.2,
         color: "#888",
-        fontFamily: fonts.InterSemiBold,
+        fontFamily: fonts.InterRegular,
     },
     listContainer: {
-        backgroundColor: "#fff",
-        borderRadius: 24,
         marginBottom: CARD_GAP,
         overflow: "hidden",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.03,
-        shadowRadius: 8,
-        elevation: 2,
     },
     listItem: {
         flexDirection: "row",
@@ -533,17 +496,18 @@ const styles = StyleSheet.create({
         padding: 16,
     },
     listIcon: {
-        width: 26,
-        height: 26,
+        width: 22,
+        height: 22,
         tintColor: AppColors.babyPink,
+        resizeMode: "contain",
     },
     listTitle: {
-        fontSize: 16,
+        fontSize: 15,
         color: AppColors.lightBlack,
         fontFamily: fonts.InterSemiBold,
     },
     listSubtitle: {
-        fontSize: 14,
+        fontSize: 13,
         marginTop: 4,
         color: "#777",
         fontFamily: fonts.InterRegular,

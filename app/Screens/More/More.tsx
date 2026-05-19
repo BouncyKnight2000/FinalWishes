@@ -101,7 +101,7 @@ export default function More() {
                             style={styles.heroProfile}
                         />
                     </View>
-                    {/* Pencil Edit Trigger Button */}
+                    {/* Camera Edit Trigger Button */}
                     <TouchableOpacity
                         onPress={handlePickImage}
                         disabled={isUploading}
@@ -110,7 +110,7 @@ export default function More() {
                         {isUploading ? (
                             <ActivityIndicator size="small" color="#1A1A1A" />
                         ) : (
-                            <Feather name="edit-2" size={12} color="#1A1A1A" />
+                            <Feather name="camera" size={13} color="#1A1A1A" />
                         )}
                     </TouchableOpacity>
                 </View>
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     contentContainer: {
         paddingHorizontal: AppSpacing.horizontal,
         backgroundColor: AppColors.bgColor,
-        paddingVertical: 12
+
     },
     heroSection: {
         backgroundColor: "#FFFFFF",
@@ -231,40 +231,40 @@ const styles = StyleSheet.create({
     },
     profileCircleWrapper: {
         position: 'relative',
-        marginTop: -50,
-        width: 100,
-        height: 100,
+        marginTop: -60,
+        width: 120,
+        height: 120,
         justifyContent: "center",
         alignItems: "center",
+        shadowColor: "#E3A3A4",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.35,
+        shadowRadius: 8,
+        elevation: 4,
     },
     avatarOutline: {
-        width: 100,
-        height: 100,
-        borderRadius: 50,
+        width: 120,
+        height: 120,
+        borderRadius: 60,
         backgroundColor: "#FFFFFF",
         justifyContent: "center",
         alignItems: "center",
         borderWidth: 4,
         borderColor: "#FFFFFF",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        elevation: 4,
         overflow: 'hidden',
     },
     heroProfile: {
-        width: 92,
-        height: 92,
-        borderRadius: 46,
+        width: 112,
+        height: 112,
+        borderRadius: 56,
     },
     editPencilButton: {
         position: 'absolute',
         bottom: 2,
         right: 2,
-        width: 26,
-        height: 26,
-        borderRadius: 13,
+        width: 28,
+        height: 28,
+        borderRadius: 14,
         backgroundColor: '#FFF1F1',
         borderWidth: 1,
         borderColor: '#EDE8E0',

@@ -1,9 +1,11 @@
 import { AppColors, AppSpacing } from "@/app/color";
+import Card from "@/app/components/Card";
 import Header from '@/app/components/Header';
+import IconBox from "@/app/components/IconBox";
 import { homeImages, Images } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
 import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useMessageViewModel } from '../../Hooks/useMessageViewModel';
 
 export default function Message() {
@@ -22,7 +24,9 @@ export default function Message() {
             <View style={styles.heroSection}>
                 <Image source={Images.ProfileBG} style={styles.heroImage} resizeMode="cover" />
                 <View style={styles.profileCircleWrapper}>
-                    <Image source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person} style={styles.heroProfile} />
+                    <View style={styles.avatarOutline}>
+                        <Image source={authData?.profilePic ? { uri: authData.profilePic } : homeImages.single_person} style={styles.heroProfile} />
+                    </View>
                 </View>
                 <Text style={styles.heroName}>{authData?.name || 'Eleanor'}</Text>
                 <Text style={styles.heroSubtitle}>
@@ -31,44 +35,44 @@ export default function Message() {
             </View>
 
             {/* ACTION CARDS */}
-            <TouchableOpacity style={styles.actionCard} onPress={() => navigation.navigate('WrittenLetter' as never)}>
+            <Card style={styles.actionCard} onPress={() => navigation.navigate('WrittenLetter' as never)}>
                 <View style={styles.actionHeader}>
-                    <View style={styles.iconBox}>
+                    <IconBox>
                         <Image source={homeImages.written_letter} style={styles.actionIcon} resizeMode="contain" />
-                    </View>
+                    </IconBox>
                     <View style={styles.tagFree}>
                         <Text style={styles.tagTextFree}>Free</Text>
                     </View>
                 </View>
                 <Text style={styles.actionTitle}>Written letter</Text>
                 <Text style={styles.actionDesc}>Write a heartfelt letter they can read and cherish</Text>
-            </TouchableOpacity>
+            </Card>
 
-            <TouchableOpacity style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'audio' })}>
+            <Card style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'audio' })}>
                 <View style={styles.actionHeader}>
-                    <View style={styles.iconBox}>
+                    <IconBox>
                         <Image source={homeImages.microphone} style={styles.actionIcon} resizeMode="contain" />
-                    </View>
+                    </IconBox>
                     <View style={styles.tagPremium}>
                         <Text style={styles.tagTextPremium}>Premium</Text>
                     </View>
                 </View>
                 <Text style={styles.actionTitle}>Audio message</Text>
                 <Text style={styles.actionDesc}>Record a heartfelt message they can listen and cherish.</Text>
-            </TouchableOpacity>
+            </Card>
 
-            <TouchableOpacity style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'video' })}>
+            <Card style={styles.actionCard} onPress={() => (navigation as any).navigate('AVMessage', { mode: 'video' })}>
                 <View style={styles.actionHeader}>
-                    <View style={styles.iconBox}>
+                    <IconBox>
                         <Image source={homeImages.video} style={styles.actionIcon} resizeMode="contain" />
-                    </View>
+                    </IconBox>
                     <View style={styles.tagPremium}>
                         <Text style={styles.tagTextPremium}>Premium</Text>
                     </View>
                 </View>
                 <Text style={styles.actionTitle}>Video message</Text>
                 <Text style={styles.actionDesc}>Record yourself speaking to them</Text>
-            </TouchableOpacity>
+            </Card>
 
             {/* MESSAGES SECTION */}
             <View style={styles.sectionHeader}>
@@ -84,8 +88,8 @@ export default function Message() {
                 </View>
             ) : recentMessages.length > 0 ? (
                 recentMessages.map((msg) => (
-                    <TouchableOpacity 
-                        key={msg.id} 
+                    <Card
+                        key={msg.id}
                         style={styles.messageCard}
                         onPress={() => (navigation as any).navigate('MessageDetails', { message: msg })}
                     >
@@ -101,13 +105,14 @@ export default function Message() {
                         </View>
                         <View style={styles.messageBottom}>
                             <View style={styles.tagDetail}>
-                                <Image 
+                                <Image
                                     source={
-                                        msg.type === 'written' ? homeImages.text_document : 
-                                        msg.type === 'audio' ? homeImages.audio_record : homeImages.video
-                                    } 
-                                    style={styles.tagIcon} 
-                                    resizeMode="contain" 
+                                        msg.type === 'written' ? homeImages.text_document :
+                                            msg.type === 'audio' ? homeImages.audio_record : homeImages.video
+                                    }
+                                    style={styles.tagIcon}
+                                    resizeMode="contain"
+
                                 />
                                 <Text style={styles.tagDetailText}>{msg.badgeText}</Text>
                             </View>
@@ -118,7 +123,7 @@ export default function Message() {
                                 </View>
                             )}
                         </View>
-                    </TouchableOpacity>
+                    </Card>
                 ))
             ) : (
                 <View style={{ paddingVertical: 40, alignItems: 'center' }}>
@@ -135,7 +140,6 @@ const styles = StyleSheet.create({
     contentContainer: {
         paddingHorizontal: AppSpacing.horizontal,
         backgroundColor: AppColors.bgColor,
-        paddingTop: 10,
     },
     heroSection: {
         backgroundColor: "#fff",
@@ -155,25 +159,32 @@ const styles = StyleSheet.create({
         height: 140,
     },
     profileCircleWrapper: {
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: "#fff",
+        marginTop: -60,
+        width: 120,
+        height: 120,
         justifyContent: "center",
         alignItems: "center",
-        marginTop: -40,
-        borderWidth: 4,
-        borderColor: "#fff",
-        shadowColor: "#000",
+        shadowColor: "#E3A3A4",
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 6,
+        shadowOpacity: 0.35,
+        shadowRadius: 8,
         elevation: 4,
     },
+    avatarOutline: {
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        backgroundColor: "#FFFFFF",
+        justifyContent: "center",
+        alignItems: "center",
+        borderWidth: 4,
+        borderColor: "#FFFFFF",
+        overflow: 'hidden',
+    },
     heroProfile: {
-        width: 72,
-        height: 72,
-        borderRadius: 36,
+        width: 112,
+        height: 112,
+        borderRadius: 56,
     },
     heroName: {
         fontSize: 20,
@@ -191,15 +202,8 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     actionCard: {
-        backgroundColor: "#fff",
-        borderRadius: 24,
         padding: 18,
         marginBottom: 16,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.03,
-        shadowRadius: 8,
-        elevation: 2,
     },
     actionHeader: {
         flexDirection: "row",
@@ -207,17 +211,9 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginBottom: 14,
     },
-    iconBox: {
-        width: 50,
-        height: 50,
-        borderRadius: 16,
-        backgroundColor: "#FFF5F5",
-        justifyContent: "center",
-        alignItems: "center",
-    },
     actionIcon: {
-        width: 24,
-        height: 24,
+        width: 22,
+        height: 22,
         tintColor: AppColors.babyPink,
     },
     tagFree: {
@@ -273,15 +269,8 @@ const styles = StyleSheet.create({
         fontFamily: fonts.InterSemiBold,
     },
     messageCard: {
-        backgroundColor: "#fff",
-        borderRadius: 24,
         padding: 18,
         marginBottom: 16,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.03,
-        shadowRadius: 8,
-        elevation: 2,
     },
     messageTop: {
         flexDirection: "row",

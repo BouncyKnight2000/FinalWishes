@@ -1,16 +1,16 @@
 import { fonts } from '@/FontFamily/Fonts';
 import { Feather, FontAwesome6 } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { ActivityIndicator, Dimensions, Image, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useAuthContext } from '../../AuthContext';
 import { AppColors } from '../../color';
+import CircularProgress from '../../components/CircularProgress';
 import Header from '../../components/Header';
 import PrimaryButton from '../../components/PrimaryButton';
 import { useAboutViewModel } from '../../Hooks/useAboutViewModel';
 import { homeImages, Images } from '../../image';
-import CircularProgress from '../../components/CircularProgress';
-import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
 const PROFILE_TOTAL_FIELDS = 11;
@@ -369,7 +369,7 @@ export default function About() {
             style={{ flex: 1 }}
         >
             <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 16, backgroundColor: AppColors.bgColor, paddingTop: 10 }}
+                contentContainerStyle={{ paddingHorizontal: 16, backgroundColor: AppColors.bgColor, }}
                 showsVerticalScrollIndicator={false}
             >
                 <Header />
@@ -551,214 +551,214 @@ export default function About() {
                                 </TouchableOpacity>
                             </View>
                         )}
-                </View>
-            </View>
-            {/* 7. ACCOMPLISHMENTS */}
-            <View style={{ marginBottom: 20 }}>
-                <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2 }}>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: expandedSections.accomplishments ? 16 : 0 }}>
-                        <Text style={{ fontSize: 13, fontFamily: 'InterSemiBold', color: '#1A1A1A', letterSpacing: 0.5 }}>ACCOMPLISHMENTS</Text>
-                        <TouchableOpacity onPress={() => toggleSection('accomplishments')} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
-                            <Feather name={expandedSections.accomplishments ? "minus" : "plus"} size={13} color="#ED9A9C" />
-                        </TouchableOpacity>
                     </View>
-                    {expandedSections.accomplishments && (
-                        <View>
-                            <View style={{ marginBottom: 16 }}>
-                                <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Proud Moments</Text>
-                                <TextInput
-                                    placeholder="Achievements, milestones..."
-                                    placeholderTextColor="#C7C7CD"
-                                    multiline={true}
-                                    numberOfLines={3}
-                                    value={proudMoments}
-                                    onChangeText={setProudMoments}
-                                    textAlignVertical="top"
-                                    style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
-                                />
-                            </View>
-                            <View style={{ marginBottom: 16 }}>
-                                <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>What You Loved</Text>
-                                <TextInput
-                                    placeholder="Hobbies, passions, lifestyles..."
-                                    placeholderTextColor="#C7C7CD"
-                                    multiline={true}
-                                    numberOfLines={3}
-                                    value={whatYouLoved}
-                                    onChangeText={setWhatYouLoved}
-                                    textAlignVertical="top"
-                                    style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
-                                />
-                            </View>
-                            <View>
-                                <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Favorite Memories</Text>
-                                <TextInput
-                                    placeholder="Moments you never want to be forgotten..."
-                                    placeholderTextColor="#C7C7CD"
-                                    multiline={true}
-                                    numberOfLines={3}
-                                    value={favoriteMemories}
-                                    onChangeText={setFavoriteMemories}
-
-                                    textAlignVertical="top"
-                                    style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
-                                />
-                            </View>
+                </View>
+                {/* 7. ACCOMPLISHMENTS */}
+                <View style={{ marginBottom: 20 }}>
+                    <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2 }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: expandedSections.accomplishments ? 16 : 0 }}>
+                            <Text style={{ fontSize: 13, fontFamily: 'InterSemiBold', color: '#1A1A1A', letterSpacing: 0.5 }}>ACCOMPLISHMENTS</Text>
+                            <TouchableOpacity onPress={() => toggleSection('accomplishments')} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
+                                <Feather name={expandedSections.accomplishments ? "minus" : "plus"} size={13} color="#ED9A9C" />
+                            </TouchableOpacity>
                         </View>
-                    )}
-                </View>
-            </View>
-
-            {/* 8. ADVICE & WISDOM */}
-            <View style={{ marginBottom: 20 }}>
-                <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2 }}>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: expandedSections.advice ? 16 : 0 }}>
-                        <Text style={{ fontSize: 13, fontFamily: 'InterSemiBold', color: '#1A1A1A', letterSpacing: 0.5 }}>ADVICE & WISDOM</Text>
-                        <TouchableOpacity onPress={() => toggleSection('advice')} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
-                            <Feather name={expandedSections.advice ? "minus" : "plus"} size={13} color="#ED9A9C" />
-                        </TouchableOpacity>
-                    </View>
-                    {expandedSections.advice && (
-                        <View>
-                            <View style={{ marginBottom: 16 }}>
-                                <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Legacy Statement</Text>
-                                <TextInput
-                                    placeholder="Messages you wish to be remembered by..."
-                                    placeholderTextColor="#C7C7CD"
-                                    multiline={true}
-                                    numberOfLines={3}
-                                    value={legacyStatement}
-                                    onChangeText={setLegacyStatement}
-                                    textAlignVertical="top"
-                                    style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
-                                />
-                            </View>
-
+                        {expandedSections.accomplishments && (
                             <View>
-                                <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Advice for the Future</Text>
-                                <TextInput
-                                    placeholder="What would you tell the next generation?"
-                                    placeholderTextColor="#C7C7CD"
-                                    multiline={true}
-                                    numberOfLines={3}
-                                    value={adviceFuture}
-                                    onChangeText={setAdviceFuture}
-                                    textAlignVertical="top"
-                                    style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
-                                />
+                                <View style={{ marginBottom: 16 }}>
+                                    <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Proud Moments</Text>
+                                    <TextInput
+                                        placeholder="Achievements, milestones..."
+                                        placeholderTextColor="#C7C7CD"
+                                        multiline={true}
+                                        numberOfLines={3}
+                                        value={proudMoments}
+                                        onChangeText={setProudMoments}
+                                        textAlignVertical="top"
+                                        style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
+                                    />
+                                </View>
+                                <View style={{ marginBottom: 16 }}>
+                                    <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>What You Loved</Text>
+                                    <TextInput
+                                        placeholder="Hobbies, passions, lifestyles..."
+                                        placeholderTextColor="#C7C7CD"
+                                        multiline={true}
+                                        numberOfLines={3}
+                                        value={whatYouLoved}
+                                        onChangeText={setWhatYouLoved}
+                                        textAlignVertical="top"
+                                        style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
+                                    />
+                                </View>
+                                <View>
+                                    <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Favorite Memories</Text>
+                                    <TextInput
+                                        placeholder="Moments you never want to be forgotten..."
+                                        placeholderTextColor="#C7C7CD"
+                                        multiline={true}
+                                        numberOfLines={3}
+                                        value={favoriteMemories}
+                                        onChangeText={setFavoriteMemories}
+
+                                        textAlignVertical="top"
+                                        style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
+                                    />
+                                </View>
                             </View>
+                        )}
+                    </View>
+                </View>
+
+                {/* 8. ADVICE & WISDOM */}
+                <View style={{ marginBottom: 20 }}>
+                    <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2 }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: expandedSections.advice ? 16 : 0 }}>
+                            <Text style={{ fontSize: 13, fontFamily: 'InterSemiBold', color: '#1A1A1A', letterSpacing: 0.5 }}>ADVICE & WISDOM</Text>
+                            <TouchableOpacity onPress={() => toggleSection('advice')} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
+                                <Feather name={expandedSections.advice ? "minus" : "plus"} size={13} color="#ED9A9C" />
+                            </TouchableOpacity>
                         </View>
-                    )}
+                        {expandedSections.advice && (
+                            <View>
+                                <View style={{ marginBottom: 16 }}>
+                                    <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Legacy Statement</Text>
+                                    <TextInput
+                                        placeholder="Messages you wish to be remembered by..."
+                                        placeholderTextColor="#C7C7CD"
+                                        multiline={true}
+                                        numberOfLines={3}
+                                        value={legacyStatement}
+                                        onChangeText={setLegacyStatement}
+                                        textAlignVertical="top"
+                                        style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
+                                    />
+                                </View>
+
+                                <View>
+                                    <Text style={{ fontSize: 13, fontFamily: 'InterMedium', color: '#666666', marginBottom: 8 }}>Advice for the Future</Text>
+                                    <TextInput
+                                        placeholder="What would you tell the next generation?"
+                                        placeholderTextColor="#C7C7CD"
+                                        multiline={true}
+                                        numberOfLines={3}
+                                        value={adviceFuture}
+                                        onChangeText={setAdviceFuture}
+                                        textAlignVertical="top"
+                                        style={{ borderWidth: 1, borderColor: '#F2C9CB', borderRadius: 16, padding: 14, fontSize: 13, fontFamily: 'InterRegular', color: '#1A1A1A', backgroundColor: '#FFFDFB', height: 74 }}
+                                    />
+                                </View>
+                            </View>
+                        )}
+                    </View>
                 </View>
-            </View>
 
-            {/* 9. OBITUARY BUILDER GRADIENT CARD */}
-            <LinearGradient
-                colors={['#F3B9BC', '#ED9A9C', '#FCD7D8']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={{ borderRadius: 24, padding: 20, shadowColor: '#ED9A9C', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.15, shadowRadius: 15, elevation: 5 }}
-            >
-                {/* Title with magic star icon */}
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
-                    <FontAwesome6 name="wand-magic-sparkles" size={16} color="#FFFFFF" style={{ marginRight: 10 }} />
-                    <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#FFFFFF', letterSpacing: 0.5 }}>OBITUARY BUILDER</Text>
+                {/* 9. OBITUARY BUILDER GRADIENT CARD */}
+                <LinearGradient
+                    colors={['#F3B9BC', '#ED9A9C', '#FCD7D8']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={{ borderRadius: 24, padding: 20, shadowColor: '#ED9A9C', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.15, shadowRadius: 15, elevation: 5 }}
+                >
+                    {/* Title with magic star icon */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                        <FontAwesome6 name="wand-magic-sparkles" size={16} color="#FFFFFF" style={{ marginRight: 10 }} />
+                        <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#FFFFFF', letterSpacing: 0.5 }}>OBITUARY BUILDER</Text>
+                    </View>
+
+                    <Text style={{ fontSize: 12, fontFamily: 'InterRegular', color: '#FFFFFF', lineHeight: 18, marginBottom: 20 }}>
+                        Select a style of your life story layout. Our AI generator will build a dedicated, customized obituary based on the details you entered.
+                    </Text>
+
+                    {/* Interactive Selection List */}
+
+                    {/* Style 1: Warm & Personal */}
+                    <TouchableOpacity
+                        onPress={() => setObituaryStyle('warm')}
+                        style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}
+                    >
+                        <View>
+                            <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Warm & Personal</Text>
+                            <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Heartfelt and intimate</Text>
+                        </View>
+                        <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
+                            {obituaryStyle === 'warm' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* Style 2: Formal & Traditional */}
+                    <TouchableOpacity
+                        onPress={() => setObituaryStyle('formal')}
+                        style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}
+                    >
+                        <View>
+                            <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Formal & Traditional</Text>
+                            <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Professional and dignified</Text>
+                        </View>
+                        <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
+                            {obituaryStyle === 'formal' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* Style 3: Celebratory & Uplifting */}
+                    <TouchableOpacity
+                        onPress={() => setObituaryStyle('celebratory')}
+                        style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}
+                    >
+                        <View>
+                            <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Celebratory & Uplifting</Text>
+                            <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Joyful and festive tribute</Text>
+                        </View>
+                        <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
+                            {obituaryStyle === 'celebratory' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* Main Generate Button */}
+                    <TouchableOpacity
+                        onPress={handleGenerateObituary}
+                        style={{ backgroundColor: '#FFFFFF', borderRadius: 25, paddingVertical: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}
+                    >
+                        <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#ED9A9C' }}>Generate My Obituary  ➔</Text>
+                    </TouchableOpacity>
+
+                    {/* Edit Button */}
+                    <TouchableOpacity style={{ borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.3)', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: 25, paddingVertical: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                        <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#FFFFFF' }}>Edit</Text>
+                    </TouchableOpacity>
+
+
+                    {/* Privacy Pill */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', borderRadius: 20, paddingVertical: 10, paddingHorizontal: 12 }}>
+                        <Feather name="shield" size={13} color="#ED9A9C" style={{ marginRight: 8 }} />
+                        <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#666666' }}>Your information is private and only shared.</Text>
+                    </View>
+                </LinearGradient>
+
+                <View style={{ height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10, marginTop: 20, marginBottom: 12 }}>
+                    {/* Save Button */}
+                    <TouchableOpacity
+                        onPress={handleSave}
+                        disabled={isSaving}
+                        style={{ width: width * 0.38, height: 50, borderRadius: 25, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#EDE8E0' }}
+                    >
+                        {isSaving ? (
+                            <ActivityIndicator size="small" color="#1A1A1A" />
+                        ) : (
+                            <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Save</Text>
+                        )}
+                    </TouchableOpacity>
+
+                    {/* Draft Button */}
+                    <PrimaryButton
+                        title="Draft"
+                        onPress={() => console.log('Draft')}
+                        style={{ width: width * 0.44, height: 50, borderRadius: 25, elevation: 0, shadowOpacity: 0 }}
+                        textStyle={{ fontSize: 15, fontFamily: 'InterSemiBold' }}
+                    />
                 </View>
-
-                <Text style={{ fontSize: 12, fontFamily: 'InterRegular', color: '#FFFFFF', lineHeight: 18, marginBottom: 20 }}>
-                    Select a style of your life story layout. Our AI generator will build a dedicated, customized obituary based on the details you entered.
-                </Text>
-
-                {/* Interactive Selection List */}
-
-                {/* Style 1: Warm & Personal */}
-                <TouchableOpacity
-                    onPress={() => setObituaryStyle('warm')}
-                    style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}
-                >
-                    <View>
-                        <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Warm & Personal</Text>
-                        <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Heartfelt and intimate</Text>
-                    </View>
-                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
-                        {obituaryStyle === 'warm' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
-                    </View>
-                </TouchableOpacity>
-
-                {/* Style 2: Formal & Traditional */}
-                <TouchableOpacity
-                    onPress={() => setObituaryStyle('formal')}
-                    style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}
-                >
-                    <View>
-                        <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Formal & Traditional</Text>
-                        <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Professional and dignified</Text>
-                    </View>
-                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
-                        {obituaryStyle === 'formal' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
-                    </View>
-                </TouchableOpacity>
-
-                {/* Style 3: Celebratory & Uplifting */}
-                <TouchableOpacity
-                    onPress={() => setObituaryStyle('celebratory')}
-                    style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}
-                >
-                    <View>
-                        <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Celebratory & Uplifting</Text>
-                        <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#888888', marginTop: 2 }}>Joyful and festive tribute</Text>
-                    </View>
-                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#ED9A9C', justifyContent: 'center', alignItems: 'center' }}>
-                        {obituaryStyle === 'celebratory' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#ED9A9C' }} />}
-                    </View>
-                </TouchableOpacity>
-
-                {/* Main Generate Button */}
-                <TouchableOpacity
-                    onPress={handleGenerateObituary}
-                    style={{ backgroundColor: '#FFFFFF', borderRadius: 25, paddingVertical: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}
-                >
-                    <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#ED9A9C' }}>Generate My Obituary  ➔</Text>
-                </TouchableOpacity>
-
-                {/* Edit Button */}
-                <TouchableOpacity style={{ borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.3)', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: 25, paddingVertical: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-                    <Text style={{ fontSize: 14, fontFamily: 'InterSemiBold', color: '#FFFFFF' }}>Edit</Text>
-                </TouchableOpacity>
-
-
-                {/* Privacy Pill */}
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', borderRadius: 20, paddingVertical: 10, paddingHorizontal: 12 }}>
-                    <Feather name="shield" size={13} color="#ED9A9C" style={{ marginRight: 8 }} />
-                    <Text style={{ fontSize: 11, fontFamily: 'InterMedium', color: '#666666' }}>Your information is private and only shared.</Text>
-                </View>
-            </LinearGradient>
-
-            <View style={{ height: 74, backgroundColor: '#FAF6F0', borderRadius: 37, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.06, shadowRadius: 15, elevation: 10, marginTop: 20, marginBottom: 12 }}>
-                {/* Save Button */}
-                <TouchableOpacity
-                    onPress={handleSave}
-                    disabled={isSaving}
-                    style={{ width: width * 0.38, height: 50, borderRadius: 25, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#EDE8E0' }}
-                >
-                    {isSaving ? (
-                        <ActivityIndicator size="small" color="#1A1A1A" />
-                    ) : (
-                        <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>Save</Text>
-                    )}
-                </TouchableOpacity>
-
-                {/* Draft Button */}
-                <PrimaryButton
-                    title="Draft"
-                    onPress={() => console.log('Draft')}
-                    style={{ width: width * 0.44, height: 50, borderRadius: 25, elevation: 0, shadowOpacity: 0 }}
-                    textStyle={{ fontSize: 15, fontFamily: 'InterSemiBold' }}
-                />
-            </View>
-            {renderDatePickerModal()}
-            {renderPersonModal()}
-        </ScrollView>
+                {renderDatePickerModal()}
+                {renderPersonModal()}
+            </ScrollView>
         </KeyboardAvoidingView >
     );
 }
