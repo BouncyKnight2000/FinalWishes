@@ -5,21 +5,18 @@ import { fonts } from "@/FontFamily/Fonts";
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState } from 'react';
+import React from 'react';
 import { Alert, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useUpgradeViewModel } from "@/app/Hooks/useUpgradeViewModel";
 
 export default function Upgrade() {
   const navigation = useNavigation();
-  const [modalVisible, setModalVisible] = useState(false);
-
-  const handleUpgrade = () => {
-    setModalVisible(true);
-  };
-
-  const handleConfirmPurchase = () => {
-    setModalVisible(false);
-    Alert.alert('Success', 'Thank you for upgrading to Premium! Full access unlocked.');
-  };
+  const {
+    modalVisible,
+    setModalVisible,
+    handleUpgrade,
+    handleConfirmPurchase,
+  } = useUpgradeViewModel();
 
   return (
     <View style={styles.safeArea}>

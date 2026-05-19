@@ -1,16 +1,12 @@
 import { fonts } from '@/FontFamily/Fonts';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Alert, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-import { useAuthContext } from '../../AuthContext';
 import { AppColors, AppSpacing } from '../../color';
 import Header from '../../components/Header';
 import PrimaryButton from '../../components/PrimaryButton';
 import { homeImages, Images } from '../../image';
-import * as ImagePicker from 'expo-image-picker';
-import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { db, auth } from '../../firebaseConfig';
+import { useMoreViewModel } from '../../Hooks/useMoreViewModel';
 
 const { width } = Dimensions.get('window');
 
@@ -24,67 +20,13 @@ interface MenuItem {
 }
 
 export default function More() {
-    const navigation = useNavigation();
-    const { logout, authData } = useAuthContext();
-    const [isUploading, setIsUploading] = useState(false);
-
-    const handlePickImage = async () => {
-        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (status !== 'granted') {
-            Alert.alert('Permission Denied', 'Sorry, we need camera roll permissions to change your profile picture.');
-            return;
-        }
-
-        const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [1, 1],
-            quality: 0.3, // reduce quality to save space in Firestore
-            base64: true,
-        });
-
-        if (!result.canceled && result.assets && result.assets.length > 0) {
-            const asset = result.assets[0];
-            const base64Uri = `data:image/jpeg;base64,${asset.base64}`;
-            setIsUploading(true);
-
-            try {
-                const currentUser = auth.currentUser;
-                if (currentUser) {
-                    const userRef = doc(db, 'users', currentUser.uid);
-                    await setDoc(userRef, { profilePic: base64Uri }, { merge: true });
-                    Alert.alert('Success', 'Profile picture updated successfully!');
-                }
-            } catch (error) {
-                console.error("Error saving profile pic: ", error);
-                Alert.alert('Error', 'Failed to save profile picture.');
-            } finally {
-                setIsUploading(false);
-            }
-        }
-    };
-
-    const handleLogout = () => {
-        Alert.alert(
-            'Logout',
-            'Are you sure you want to sign out?',
-            [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Logout',
-                    style: 'destructive',
-                    onPress: async () => {
-                        try {
-                            await logout();
-                            Alert.alert('Signed Out', 'You have been successfully signed out.');
-                        } catch (error) {
-                            Alert.alert('Error', 'Failed to sign out. Please try again.');
-                        }
-                    }
-                }
-            ]
-        );
-    };
+    const {
+        navigation,
+        authData,
+        isUploading,
+        handlePickImage,
+        handleLogout
+    } = useMoreViewModel();
 
 
     const MENU_ITEMS: MenuItem[] = [

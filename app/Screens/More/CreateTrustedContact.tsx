@@ -1,68 +1,40 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import BottomSaveActions from "@/app/components/BottomSaveActions";
 import { fonts } from "@/FontFamily/Fonts";
-import { Feather, Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
-import React, { useState } from 'react';
+import { Feather } from '@expo/vector-icons';
+import React from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, SafeAreaView } from 'react-native';
+import { useCreateTrustedContactViewModel } from "@/app/Hooks/useCreateTrustedContactViewModel";
 
 const MODULES = ['About Me', 'Healthcare', 'Funeral', 'Legal/Financial', 'Messages'];
 
 export default function CreateTrustedContact() {
-  const navigation = useNavigation();
-
-  // Form states
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [relation, setRelation] = useState('');
-  const [selectedModules, setSelectedModules] = useState<string[]>(['About Me']);
-  const [isLegacy, setIsLegacy] = useState(true);
-  const [notes, setNotes] = useState('');
-
-  // Expand/Collapse states
-  const [infoExpanded, setInfoExpanded] = useState(true);
-  const [accessExpanded, setAccessExpanded] = useState(true);
-  const [notesExpanded, setNotesExpanded] = useState(true);
-
-  // Helper check for dirty state
-  const isDirty =
-    name !== '' ||
-    phone !== '' ||
-    email !== '' ||
-    relation !== '' ||
-    selectedModules.length !== 1 ||
-    selectedModules[0] !== 'About Me' ||
-    !isLegacy ||
-    notes !== '';
-
-  const handleRevert = () => {
-    setName('');
-    setPhone('');
-    setEmail('');
-    setRelation('');
-    setSelectedModules(['About Me']);
-    setIsLegacy(true);
-    setNotes('');
-  };
-
-  const handleSave = () => {
-    if (!name.trim()) {
-      Alert.alert('Error', 'Please enter a contact name.');
-      return;
-    }
-    Alert.alert('Success', 'Trusted contact created successfully!', [
-      { text: 'OK', onPress: () => navigation.goBack() }
-    ]);
-  };
-
-  const toggleModule = (mod: string) => {
-    if (selectedModules.includes(mod)) {
-      setSelectedModules(selectedModules.filter(m => m !== mod));
-    } else {
-      setSelectedModules([...selectedModules, mod]);
-    }
-  };
+  const {
+    navigation,
+    name,
+    setName,
+    phone,
+    setPhone,
+    email,
+    setEmail,
+    relation,
+    setRelation,
+    selectedModules,
+    isLegacy,
+    setIsLegacy,
+    notes,
+    setNotes,
+    infoExpanded,
+    setInfoExpanded,
+    accessExpanded,
+    setAccessExpanded,
+    notesExpanded,
+    setNotesExpanded,
+    isDirty,
+    handleRevert,
+    handleSave,
+    toggleModule
+  } = useCreateTrustedContactViewModel();
 
   return (
     <SafeAreaView style={styles.safeArea}>

@@ -12,8 +12,20 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import { useHomeViewModel } from "@/app/Hooks/useHomeViewModel";
 
 export default function Home() {
+    const {
+        handleNavigateToAbout,
+        handleNavigateToTrustedContacts,
+        handleNavigateToMessages,
+        handleNavigateToHealthcare,
+        handleNavigateToFuneral,
+        handleNavigateToLegalFinancial,
+        handleNavigateToSummary,
+        handleNavigateToUpgrade
+    } = useHomeViewModel();
+
     return (
         <ScrollView
             showsVerticalScrollIndicator={false}
@@ -29,7 +41,11 @@ export default function Home() {
                 subtitle="Organize your wishes so your loved ones never have to guess."
             >
                 {/* PROGRESS CARD */}
-                <View style={styles.progressCard}>
+                <TouchableOpacity 
+                    style={styles.progressCard} 
+                    onPress={handleNavigateToTrustedContacts}
+                    activeOpacity={0.7}
+                >
                     {/* PROGRESS */}
                     <View style={styles.progressWrapper}>
                         <View style={styles.progressOuter}>
@@ -55,7 +71,7 @@ export default function Home() {
                         resizeMode="contain"
                         style={styles.arrow}
                     />
-                </View>
+                </TouchableOpacity>
             </HeroBanner>
 
             {/* ACTION CARDS */}
@@ -76,7 +92,11 @@ export default function Home() {
                         </Text>
                     </View>
                 </View>
-                <TouchableOpacity style={styles.updateButton}>
+                <TouchableOpacity 
+                    style={styles.updateButton} 
+                    onPress={handleNavigateToTrustedContacts}
+                    activeOpacity={0.7}
+                >
                     <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
             </View>
@@ -98,14 +118,22 @@ export default function Home() {
                         </Text>
                     </View>
                 </View>
-                <TouchableOpacity style={[styles.updateButton, { backgroundColor: '#E4B5B6' }]}>
+                <TouchableOpacity 
+                    style={[styles.updateButton, { backgroundColor: '#E4B5B6' }]} 
+                    onPress={handleNavigateToUpgrade}
+                    activeOpacity={0.7}
+                >
                     <Text style={[styles.updateText, { color: '#000' }]}>Upgrade</Text>
                 </TouchableOpacity>
             </View>
 
             {/* GRID */}
             <View style={styles.gridContainer}>
-                <View style={styles.gridCard}>
+                <TouchableOpacity 
+                    style={styles.gridCard} 
+                    onPress={handleNavigateToAbout}
+                    activeOpacity={0.7}
+                >
                     <View style={styles.gridTop}>
                         <View style={styles.iconBox}>
                             <Image
@@ -121,9 +149,13 @@ export default function Home() {
                         <Text style={styles.gridTitle}>About Me</Text>
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
-                </View>
+                </TouchableOpacity>
 
-                <View style={styles.gridCard}>
+                <TouchableOpacity 
+                    style={styles.gridCard} 
+                    onPress={handleNavigateToTrustedContacts}
+                    activeOpacity={0.7}
+                >
                     <View style={styles.gridTop}>
                         <View style={styles.iconBox}>
                             <Image
@@ -136,7 +168,7 @@ export default function Home() {
                         <Text style={styles.gridTitle}>Trusted Contacts</Text>
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
-                </View>
+                </TouchableOpacity>
             </View>
 
             {/* EXTRAS SECTION */}
@@ -161,7 +193,11 @@ export default function Home() {
                         </Text>
                     </View>
                 </View>
-                <TouchableOpacity style={styles.updateButton}>
+                <TouchableOpacity 
+                    style={styles.updateButton} 
+                    onPress={handleNavigateToMessages}
+                    activeOpacity={0.7}
+                >
                     <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
             </View>
@@ -171,7 +207,11 @@ export default function Home() {
                 YOUR WISHES
             </Text>
 
-            <View style={[styles.listContainer, { marginBottom: 16 }]}>
+            <TouchableOpacity 
+                style={[styles.listContainer, { marginBottom: 16 }]} 
+                onPress={handleNavigateToHealthcare}
+                activeOpacity={0.7}
+            >
                 <View style={styles.listItem}>
                     <View style={styles.iconBox}>
                         <Image
@@ -188,9 +228,13 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </View>
+            </TouchableOpacity>
 
-            <View style={[styles.listContainer, { marginBottom: 16 }]}>
+            <TouchableOpacity 
+                style={[styles.listContainer, { marginBottom: 16 }]} 
+                onPress={handleNavigateToFuneral}
+                activeOpacity={0.7}
+            >
                 <View style={styles.listItem}>
                     <View style={styles.iconBox}>
                         <Image
@@ -207,9 +251,13 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </View>
+            </TouchableOpacity>
 
-            <View style={[styles.listContainer, { marginBottom: 16 }]}>
+            <TouchableOpacity 
+                style={[styles.listContainer, { marginBottom: 16 }]} 
+                onPress={handleNavigateToLegalFinancial}
+                activeOpacity={0.7}
+            >
                 <View style={styles.listItem}>
                     <View style={styles.iconBox}>
                         <Image
@@ -226,14 +274,18 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </View>
+            </TouchableOpacity>
 
             {/* REVIEW SECTION */}
             <Text style={styles.sectionTitle}>
                 REVIEW
             </Text>
 
-            <View style={[styles.listContainer, { marginBottom: 16 }]}>
+            <TouchableOpacity 
+                style={[styles.listContainer, { marginBottom: 16 }]} 
+                onPress={handleNavigateToSummary}
+                activeOpacity={0.7}
+            >
                 <View style={styles.listItem}>
                     <View style={styles.iconBox}>
                         <Image
@@ -250,9 +302,8 @@ export default function Home() {
                         style={styles.listArrow}
                     />
                 </View>
-            </View>
+            </TouchableOpacity>
 
-            {/* <View style={{ height: 120 }} /> */}
         </ScrollView>
     );
 }
