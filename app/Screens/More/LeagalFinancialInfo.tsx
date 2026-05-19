@@ -1,12 +1,12 @@
 import { AppColors } from "@/app/color";
+import BottomSaveActions from "@/app/components/BottomSaveActions";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
-import BottomSaveActions from "@/app/components/BottomSaveActions";
+import { useLeagalFinancialInfoViewModel } from "@/app/Hooks/useLeagalFinancialInfoViewModel";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useLeagalFinancialInfoViewModel } from "@/app/Hooks/useLeagalFinancialInfoViewModel";
 
 export default function LeagalFinancialInfo() {
   const {
@@ -45,16 +45,6 @@ export default function LeagalFinancialInfo() {
   return (
     <SafeAreaView style={styles.safeArea}>
       {/* Navigation Header bar with Back Arrow */}
-      <View style={styles.navBar}>
-        <TouchableOpacity style={styles.navCircleBtn} onPress={() => navigation.goBack()}>
-          <Feather name="chevron-left" size={20} color="#1A1A1A" />
-        </TouchableOpacity>
-        <Text style={styles.navTitle}>Legal & Financial</Text>
-        <TouchableOpacity style={styles.navCircleBtn} onPress={() => Alert.alert('Info', 'Manage your legal records and estate planners securely.')}>
-          <Feather name="info" size={16} color="#E3A3A4" />
-        </TouchableOpacity>
-      </View>
-
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -131,10 +121,10 @@ export default function LeagalFinancialInfo() {
                   value={executorEmail}
                   onChangeText={setExecutorEmail}
                 />
-                
+
                 {/* Selector block with Chevron down */}
-                <TouchableOpacity 
-                  style={styles.selectorContainer} 
+                <TouchableOpacity
+                  style={styles.selectorContainer}
                   onPress={() => {
                     Alert.alert('Select Relation', 'Choose relation to executor', [
                       { text: 'Spouse', onPress: () => setExecutorRelation('Spouse') },
@@ -300,7 +290,7 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: AppColors.bgColor,
-    paddingTop: Platform.OS === 'android' ? 30 : 0,
+    paddingTop: Platform.OS === 'android' ? 10 : 0,
   },
   navBar: {
     height: 56,
@@ -329,7 +319,6 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 10,
     paddingBottom: 40,
   },
   sectionCard: {
