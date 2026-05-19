@@ -1,10 +1,11 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import BottomSaveActions from "@/app/components/BottomSaveActions";
+import { useCreateTrustedContactViewModel } from "@/app/Hooks/useCreateTrustedContactViewModel";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, SafeAreaView } from 'react-native';
-import { useCreateTrustedContactViewModel } from "@/app/Hooks/useCreateTrustedContactViewModel";
+import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const MODULES = ['About Me', 'Healthcare', 'Funeral', 'Legal/Financial', 'Messages'];
 
@@ -30,6 +31,9 @@ export default function CreateTrustedContact() {
     setAccessExpanded,
     notesExpanded,
     setNotesExpanded,
+    isRelationDropdownOpen,
+    setIsRelationDropdownOpen,
+    relations,
     isDirty,
     handleRevert,
     handleSave,
@@ -37,7 +41,7 @@ export default function CreateTrustedContact() {
   } = useCreateTrustedContactViewModel();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       {/* 1. TOP NAV BAR */}
       <View style={styles.navBar}>
         <TouchableOpacity style={styles.navCircleBtn} onPress={() => navigation.goBack()}>
@@ -64,11 +68,11 @@ export default function CreateTrustedContact() {
               <Feather name={infoExpanded ? "minus" : "plus"} size={16} color="#E3A3A4" />
             </TouchableOpacity>
           </View>
-          
+
           {infoExpanded && (
             <View style={styles.cardContent}>
               <Text style={styles.cardSubtitle}>Enter details about this contact.</Text>
-              
+
               <TextInput
                 style={styles.textInput}
                 placeholder="Name"
@@ -76,7 +80,7 @@ export default function CreateTrustedContact() {
                 value={name}
                 onChangeText={setName}
               />
-              
+
               <TextInput
                 style={styles.textInput}
                 placeholder="Phone number"
@@ -85,7 +89,7 @@ export default function CreateTrustedContact() {
                 value={phone}
                 onChangeText={setPhone}
               />
-              
+
               <TextInput
                 style={styles.textInput}
                 placeholder="Email address"
@@ -96,29 +100,50 @@ export default function CreateTrustedContact() {
                 onChangeText={setEmail}
               />
 
-              {/* Relation selector mock dropdown */}
-              <TouchableOpacity 
-                style={styles.dropdownInput} 
-                onPress={() => {
-                  Alert.alert(
-                    'Select Relation',
-                    'Choose connection type',
-                    [
-                      { text: 'Son', onPress: () => setRelation('Son') },
-                      { text: 'Daughter', onPress: () => setRelation('Daughter') },
-                      { text: 'Spouse', onPress: () => setRelation('Spouse') },
-                      { text: 'Executor', onPress: () => setRelation('Executor') },
-                      { text: 'Attorney', onPress: () => setRelation('Attorney') },
-                      { text: 'Other', onPress: () => setRelation('Other') },
-                    ]
-                  );
-                }}
-              >
-                <Text style={[styles.dropdownText, relation ? styles.dropdownSelectedText : null]}>
-                  {relation || "Relation"}
-                </Text>
-                <Feather name="chevron-down" size={16} color="#E3A3A4" />
-              </TouchableOpacity>
+              {/* Relation selector dropdown */}
+              <View>
+                <TouchableOpacity
+                  style={styles.dropdownInput}
+                  onPress={() => setIsRelationDropdownOpen(!isRelationDropdownOpen)}
+                >
+                  <Text style={[styles.dropdownText, relation ? styles.dropdownSelectedText : null]}>
+                    {relation || "Relation"}
+                  </Text>
+                  <Feather name="chevron-down" size={16} color="#E3A3A4" />
+                </TouchableOpacity>
+
+                {isRelationDropdownOpen && (
+                  <View style={{
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: 16,
+                    borderWidth: 1,
+                    borderColor: '#F3EBE6',
+                    marginTop: 8,
+                    maxHeight: 180,
+                    overflow: 'hidden',
+                  }}>
+                    <ScrollView nestedScrollEnabled={true} keyboardShouldPersistTaps="handled" style={{ maxHeight: 180 }}>
+                      {relations.map((rel, idx) => (
+                        <TouchableOpacity
+                          key={idx}
+                          onPress={() => {
+                            setRelation(rel);
+                            setIsRelationDropdownOpen(false);
+                          }}
+                          style={{
+                            padding: 14,
+                            backgroundColor: '#FFF9F9',
+                            borderBottomWidth: idx === relations.length - 1 ? 0 : 1,
+                            borderBottomColor: '#FDF0F1'
+                          }}
+                        >
+                          <Text style={{ fontSize: 13, fontFamily: fonts.InterMedium, color: '#1A1A1A' }}>{rel}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
+                )}
+              </View>
             </View>
           )}
         </View>
@@ -161,7 +186,7 @@ export default function CreateTrustedContact() {
             <Text style={styles.toggleTitle}>Legacy Contact</Text>
             <Text style={styles.toggleSubtitle}>Automatically receives access upon your passing</Text>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={[styles.switchContainer, isLegacy ? styles.switchActive : styles.switchInactive]}
             onPress={() => setIsLegacy(!isLegacy)}
             activeOpacity={0.8}
@@ -230,7 +255,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 20,
     backgroundColor: "transparent",
-    marginTop: 10,
   },
   navCircleBtn: {
     width: 36,

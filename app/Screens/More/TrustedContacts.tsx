@@ -3,12 +3,19 @@ import Header from "@/app/components/Header";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, ActivityIndicator } from 'react-native';
+import { useTrustedContactsViewModel } from "@/app/Hooks/useTrustedContactsViewModel";
 
 export default function TrustedContacts() {
-  const navigation = useNavigation();
+  const { navigation, contacts, isLoading } = useTrustedContactsViewModel();
+
+  const getInitials = (name: string) => {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 0) return '';
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
 
   return (
     <View style={styles.safeArea}>
@@ -32,37 +39,35 @@ export default function TrustedContacts() {
           />
         </View>
 
-
         {/* 3. LIST HEADER */}
         <Text style={styles.listHeaderTitle}>TRUSTED CONTACTS</Text>
 
-        {/* CONTACT 1 */}
-        <View style={styles.contactCard}>
-          <View style={styles.avatarCircle}>
-            <Text style={styles.avatarText}>MJ</Text>
+        {isLoading ? (
+          <ActivityIndicator size="large" color={AppColors.babyPink} style={{ marginVertical: 20 }} />
+        ) : contacts.length === 0 ? (
+          <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 24, alignItems: 'center', marginBottom: 24 }}>
+            <Text style={{ fontFamily: fonts.InterRegular, fontSize: 14, color: '#888888', textAlign: 'center' }}>
+              No trusted contacts added yet.
+            </Text>
           </View>
-          <View style={styles.contactDetails}>
-            <Text style={styles.contactAccessType}>Legacy</Text>
-            <Text style={styles.contactName}>Michael Jenkins</Text>
-          </View>
-          <View style={styles.relationBadge}>
-            <Text style={styles.relationText}>Son</Text>
-          </View>
-        </View>
-
-        {/* CONTACT 2 */}
-        <View style={styles.contactCard}>
-          <View style={styles.avatarCircle}>
-            <Text style={styles.avatarText}>MJ</Text>
-          </View>
-          <View style={styles.contactDetails}>
-            <Text style={styles.contactAccessType}>Partial</Text>
-            <Text style={styles.contactName}>Mithail Jenkins</Text>
-          </View>
-          <View style={styles.relationBadge}>
-            <Text style={styles.relationText}>Daughter</Text>
-          </View>
-        </View>
+        ) : (
+          contacts.map((contact) => (
+            <View key={contact.id} style={styles.contactCard}>
+              <View style={styles.avatarCircle}>
+                <Text style={styles.avatarText}>{getInitials(contact.name)}</Text>
+              </View>
+              <View style={styles.contactDetails}>
+                <Text style={styles.contactAccessType}>{contact.isLegacy ? 'Legacy' : 'Partial'}</Text>
+                <Text style={styles.contactName}>{contact.name}</Text>
+              </View>
+              {contact.relation ? (
+                <View style={styles.relationBadge}>
+                  <Text style={styles.relationText}>{contact.relation}</Text>
+                </View>
+              ) : null}
+            </View>
+          ))
+        )}
 
         {/* 4. HOW IT WORKS CARD */}
         <View style={styles.howItWorksCard}>
