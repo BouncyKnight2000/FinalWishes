@@ -1,11 +1,11 @@
 import { AppColors, AppSpacing } from "@/app/color";
 import Header from "@/app/components/Header";
+import PrimaryButton from "@/app/components/PrimaryButton";
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import PrimaryButton from "@/app/components/PrimaryButton";
 import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function TrustedContacts() {
   const navigation = useNavigation();
@@ -22,13 +22,16 @@ export default function TrustedContacts() {
         </View>
 
         {/* 2. CREATE BUTTON */}
-        <PrimaryButton
-          title="Create Trusted Contact"
-          onPress={() => navigation.navigate('CreateTrustedContact' as never)}
-          icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
-          iconPosition="right"
-          style={styles.buttonOuterCapsule}
-        />
+        <View style={styles.buttonOuterCapsule}>
+          <PrimaryButton
+            title="Create Trusted Contact"
+            onPress={() => navigation.navigate('CreateTrustedContact' as never)}
+            icon={<Feather name="arrow-right" size={14} color="#1A1A1A" />}
+            iconPosition="right"
+            style={{ flex: 1 }}
+          />
+        </View>
+
 
         {/* 3. LIST HEADER */}
         <Text style={styles.listHeaderTitle}>TRUSTED CONTACTS</Text>
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
   buttonOuterCapsule: {
     backgroundColor: '#FFFFFF',
     borderRadius: 45,
-    padding: 8,
+    padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
@@ -174,6 +177,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     borderWidth: 1,
     borderColor: '#FDF7F5',
+    height: 86,
   },
   createButton: {
     flex: 1,
