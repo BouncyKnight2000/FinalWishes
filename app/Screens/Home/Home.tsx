@@ -134,10 +134,10 @@ export default function Home() {
                     <Text style={[styles.updateText, { color: '#000' }]}>Upgrade</Text>
                 </TouchableOpacity>
 
-            </TouchableOpacity>
+            </TouchableOpacity >
 
             {/* GRID */}
-            <View style={styles.gridContainer}>
+            < View style={styles.gridContainer} >
                 <TouchableOpacity
                     style={styles.gridCard}
                     onPress={handleNavigateToAbout}
@@ -178,12 +178,12 @@ export default function Home() {
                         <Image source={homeImages.Right_Arrow} style={styles.gridArrow} />
                     </View>
                 </TouchableOpacity>
-            </View>
+            </View >
 
             {/* EXTRAS SECTION */}
-            <Text style={styles.sectionTitle}>
+            < Text style={styles.sectionTitle} >
                 EXTRAS
-            </Text>
+            </Text >
 
             <TouchableOpacity
                 activeOpacity={0.8}
@@ -215,109 +215,109 @@ export default function Home() {
                 </TouchableOpacity>
             </TouchableOpacity>
 
-            {/* YOUR WISHES SECTION */}
-            <Text style={styles.sectionTitle}>
-                YOUR WISHES
-            </Text>
+                {/* YOUR WISHES SECTION */}
+                <Text style={styles.sectionTitle}>
+                    YOUR WISHES
+                </Text>
 
-            <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
-                onPress={handleNavigateToHealthcare}
-                activeOpacity={0.7}
-            >
-                <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                <TouchableOpacity
+                    style={[styles.listContainer, { marginBottom: 16 }]}
+                    onPress={handleNavigateToHealthcare}
+                    activeOpacity={0.7}
+                >
+                    <View style={styles.listItem}>
+                        <View style={styles.iconBox}>
+                            <Image
+                                source={homeImages.health}
+                                style={styles.listIcon}
+                            />
+                        </View>
+                        <View style={{ flex: 1, paddingRight: 10 }}>
+                            <Text style={styles.listTitle}>Healthcare</Text>
+                            <Text style={styles.listSubtitle}>Directives and wishes.</Text>
+                        </View>
                         <Image
-                            source={homeImages.health}
-                            style={styles.listIcon}
+                            source={homeImages.Right_Arrow}
+                            style={styles.listArrow}
                         />
                     </View>
-                    <View style={{ flex: 1, paddingRight: 10 }}>
-                        <Text style={styles.listTitle}>Healthcare</Text>
-                        <Text style={styles.listSubtitle}>Directives and wishes.</Text>
-                    </View>
-                    <Image
-                        source={homeImages.Right_Arrow}
-                        style={styles.listArrow}
-                    />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-            <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
-                onPress={handleNavigateToFuneral}
-                activeOpacity={0.7}
-            >
-                <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                <TouchableOpacity
+                    style={[styles.listContainer, { marginBottom: 16 }]}
+                    onPress={handleNavigateToFuneral}
+                    activeOpacity={0.7}
+                >
+                    <View style={styles.listItem}>
+                        <View style={styles.iconBox}>
+                            <Image
+                                source={homeImages.Funeral}
+                                style={styles.listIcon}
+                            />
+                        </View>
+                        <View style={{ flex: 1, paddingRight: 10 }}>
+                            <Text style={styles.listTitle}>Funeral</Text>
+                            <Text style={styles.listSubtitle}>Arrangements and preferences</Text>
+                        </View>
                         <Image
-                            source={homeImages.Funeral}
-                            style={styles.listIcon}
+                            source={homeImages.Right_Arrow}
+                            style={styles.listArrow}
                         />
                     </View>
-                    <View style={{ flex: 1, paddingRight: 10 }}>
-                        <Text style={styles.listTitle}>Funeral</Text>
-                        <Text style={styles.listSubtitle}>Arrangements and preferences</Text>
-                    </View>
-                    <Image
-                        source={homeImages.Right_Arrow}
-                        style={styles.listArrow}
-                    />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-            <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
-                onPress={handleNavigateToLegalFinancial}
-                activeOpacity={0.7}
-            >
-                <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                <TouchableOpacity
+                    style={[styles.listContainer, { marginBottom: 16 }]}
+                    onPress={handleNavigateToLegalFinancial}
+                    activeOpacity={0.7}
+                >
+                    <View style={styles.listItem}>
+                        <View style={styles.iconBox}>
+                            <Image
+                                source={homeImages.bank}
+                                style={styles.listIcon}
+                            />
+                        </View>
+                        <View style={{ flex: 1, paddingRight: 10 }}>
+                            <Text style={styles.listTitle}>Legal & Financial</Text>
+                            <Text style={styles.listSubtitle}>Documents and accounts</Text>
+                        </View>
                         <Image
-                            source={homeImages.bank}
-                            style={styles.listIcon}
+                            source={homeImages.Right_Arrow}
+                            style={styles.listArrow}
                         />
                     </View>
-                    <View style={{ flex: 1, paddingRight: 10 }}>
-                        <Text style={styles.listTitle}>Legal & Financial</Text>
-                        <Text style={styles.listSubtitle}>Documents and accounts</Text>
-                    </View>
-                    <Image
-                        source={homeImages.Right_Arrow}
-                        style={styles.listArrow}
-                    />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-            {/* REVIEW SECTION */}
-            <Text style={styles.sectionTitle}>
-                REVIEW
-            </Text>
+                {/* REVIEW SECTION */}
+                <Text style={styles.sectionTitle}>
+                    REVIEW
+                </Text>
 
-            <TouchableOpacity
-                style={[styles.listContainer, { marginBottom: 16 }]}
-                onPress={handleNavigateToSummary}
-                activeOpacity={0.7}
-            >
-                <View style={styles.listItem}>
-                    <View style={styles.iconBox}>
+                <TouchableOpacity
+                    style={[styles.listContainer, { marginBottom: 16 }]}
+                    onPress={handleNavigateToSummary}
+                    activeOpacity={0.7}
+                >
+                    <View style={styles.listItem}>
+                        <View style={styles.iconBox}>
+                            <Image
+                                source={homeImages.about}
+                                style={styles.listIcon}
+                            />
+                        </View>
+                        <View style={{ flex: 1, paddingRight: 10 }}>
+                            <Text style={styles.listTitle}>Summary</Text>
+                            <Text style={styles.listSubtitle}>Review your complete plan</Text>
+                        </View>
                         <Image
-                            source={homeImages.about}
-                            style={styles.listIcon}
+                            source={homeImages.Right_Arrow}
+                            style={styles.listArrow}
                         />
                     </View>
-                    <View style={{ flex: 1, paddingRight: 10 }}>
-                        <Text style={styles.listTitle}>Summary</Text>
-                        <Text style={styles.listSubtitle}>Review your complete plan</Text>
-                    </View>
-                    <Image
-                        source={homeImages.Right_Arrow}
-                        style={styles.listArrow}
-                    />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-        </ScrollView>
+        </ScrollView >
     );
 }
 

@@ -19,7 +19,7 @@ export default function MoreStack() {
             }}
         >
             <Stack.Screen
-                name="More"
+                name="MoreMain"
                 component={More}
             />
 

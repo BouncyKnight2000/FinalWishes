@@ -10,7 +10,7 @@ export const useHomeViewModel = () => {
   };
 
   const handleNavigateToTrustedContacts = () => {
-    navigation.navigate('TrustedContacts' as any);
+    navigation.navigate('More' as any, { screen: 'TrustedContacts' });
   };
 
   const handleNavigateToMessages = () => {
@@ -18,23 +18,23 @@ export const useHomeViewModel = () => {
   };
 
   const handleNavigateToHealthcare = () => {
-    navigation.navigate('HelthCareWishes' as any);
+    navigation.navigate('More' as any, { screen: 'HelthCareWishes' });
   };
 
   const handleNavigateToFuneral = () => {
-    navigation.navigate('FuneralPreferences' as any);
+    navigation.navigate('More' as any, { screen: 'FuneralPreferences' });
   };
 
   const handleNavigateToLegalFinancial = () => {
-    navigation.navigate('LeagalFinancialInfo' as any);
+    navigation.navigate('More' as any, { screen: 'LeagalFinancialInfo' });
   };
 
   const handleNavigateToSummary = () => {
-    navigation.navigate('Summary' as any);
+    navigation.navigate('More' as any, { screen: 'Summary' });
   };
 
   const handleNavigateToUpgrade = () => {
-    navigation.navigate('Upgrade' as any);
+    navigation.navigate('More' as any, { screen: 'Upgrade' });
   };
 
   return {

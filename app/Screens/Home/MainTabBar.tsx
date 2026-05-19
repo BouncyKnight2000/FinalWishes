@@ -1,7 +1,7 @@
 import { AppColors } from "@/app/color";
 import { homeImages } from "@/app/image";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, CommonActions } from "@react-navigation/native";
 import React from "react";
 import {
   Image,
@@ -86,8 +86,12 @@ function CustomTabBar({ state, navigation }: any) {
               canPreventDefault: true,
             });
 
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate({ name: route.name, merge: true });
+            if (!event.defaultPrevented) {
+              if (route.name === 'More') {
+                navigation.navigate('More', { screen: 'MoreMain' });
+              } else if (!isFocused) {
+                navigation.navigate({ name: route.name, merge: true });
+              }
             }
           };
 
