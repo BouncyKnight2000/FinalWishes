@@ -1,12 +1,12 @@
 import { AppColors } from "@/app/color";
+import BottomSaveActions from "@/app/components/BottomSaveActions";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
-import BottomSaveActions from "@/app/components/BottomSaveActions";
+import { useHelthCareWishesViewModel } from "@/app/Hooks/useHelthCareWishesViewModel";
 import { fonts } from "@/FontFamily/Fonts";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useHelthCareWishesViewModel } from "@/app/Hooks/useHelthCareWishesViewModel";
+import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function HelthCareWishes() {
   const {
@@ -307,9 +307,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   sectionSubtitleText: {
-    fontFamily: fonts.InterMedium,
+    fontFamily: fonts.InterLight,
     fontSize: 13,
-    color: AppColors.lightBlack,
+    color: AppColors.color_342F43,
     marginBottom: 10,
   },
   inputWrapper: {

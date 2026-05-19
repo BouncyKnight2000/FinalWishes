@@ -16,7 +16,7 @@ export default function HeroBanner({ titleLight, titleBold, subtitle, children }
         <LinearGradient
             colors={['#F2BBBD', '#F3DDD7']}
             start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+            end={{ x: 0, y: 1 }}
             style={styles.heroCard}
         >
             <View>
