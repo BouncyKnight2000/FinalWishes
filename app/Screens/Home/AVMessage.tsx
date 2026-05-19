@@ -67,7 +67,7 @@ export const AVMessage = () => {
                         onPress={() => navigation.goBack()}
                         style={{ width: 40, height: 40, marginLeft: 16, borderRadius: 20, borderWidth: 1, borderColor: '#FEEBEB', backgroundColor: '#FFFDFB', justifyContent: 'center', alignItems: 'center' }}
                     >
-                        <Feather name="arrow-left" size={18} color="#ED9A9C" />
+                        <Image source={require('@/assets/icons/arrow-left.png')} style={{ width: 18, height: 18, tintColor: '#ED9A9C' }} resizeMode="contain" />
                     </TouchableOpacity>
 
                     <Text style={{ fontSize: 18, fontFamily: 'InterSemiBold', color: '#1A1A1A' }}>{mode === 'video' ? 'Video message' : 'Audio message'}</Text>
@@ -76,13 +76,13 @@ export const AVMessage = () => {
                         onPress={() => Alert.alert('Information', mode === 'video' ? 'Record a video message to be delivered to your loved ones at a designated future event.' : 'Record an audio message to be delivered to your loved ones at a designated future event.')}
                         style={{ width: 40, height: 40, marginRight: 12, justifyContent: 'center', alignItems: 'center' }}
                     >
-                        <Feather name="info" size={20} color="#ED9A9C" />
+                        <Image source={require('@/assets/icons/info-circle.png')} style={{ width: 20, height: 20, tintColor: '#ED9A9C' }} resizeMode="contain" />
                     </TouchableOpacity>
                 </View>
                 {/* Voice/Video Message Info Card */}
                 <View style={{ backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.02, shadowRadius: 12, elevation: 2, marginBottom: 12 }}>
                     <View style={{ width: 46, height: 46, borderRadius: 12, backgroundColor: '#FFF5F5', borderWidth: 1, borderColor: '#FEEBEB', justifyContent: 'center', alignItems: 'center', marginRight: 16 }}>
-                        <Feather name={'heart'} size={20} color="#ED9A9C" />
+                        <Image source={require('@/assets/icons/heart.png')} style={{ width: 20, height: 20, tintColor: '#ED9A9C' }} resizeMode="contain" />
                     </View>
                     <View style={{ flex: 1 }}>
                         <Text style={{ fontSize: 15, fontFamily: 'InterSemiBold', color: '#1A1A1A', marginBottom: 4 }}>{'Leave a Lasting Memory'}</Text>

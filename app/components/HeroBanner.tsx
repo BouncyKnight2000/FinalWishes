@@ -1,42 +1,42 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { LinearGradient } from "expo-linear-gradient";
 import { AppColors } from "@/app/color";
 import { fonts } from "@/FontFamily/Fonts";
+import { LinearGradient } from "expo-linear-gradient";
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 type HeroBannerProps = {
-  titleLight: string;
-  titleBold?: string;
-  subtitle: string;
-  children?: React.ReactNode;
+    titleLight: string;
+    titleBold?: string;
+    subtitle: string;
+    children?: React.ReactNode;
 };
 
 export default function HeroBanner({ titleLight, titleBold, subtitle, children }: HeroBannerProps) {
-  return (
-    <LinearGradient
-        colors={["#E4B5B6", "#EBC9C4", "#F3DDD7"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.heroCard}
-    >
-        <View>
-            <Text style={styles.heroTitleLight}>
-                {titleLight}
-            </Text>
-            {titleBold && (
-                <Text style={styles.heroTitleBold}>
-                    {titleBold}
+    return (
+        <LinearGradient
+            colors={['#F2BBBD', '#F3DDD7']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.heroCard}
+        >
+            <View>
+                <Text style={styles.heroTitleLight}>
+                    {titleLight}
                 </Text>
-            )}
-        </View>
+                {titleBold && (
+                    <Text style={styles.heroTitleBold}>
+                        {titleBold}
+                    </Text>
+                )}
+            </View>
 
-        <Text style={styles.heroSubtitle}>
-            {subtitle}
-        </Text>
+            <Text style={styles.heroSubtitle}>
+                {subtitle}
+            </Text>
 
-        {children}
-    </LinearGradient>
-  );
+            {children}
+        </LinearGradient>
+    );
 }
 
 const styles = StyleSheet.create({
