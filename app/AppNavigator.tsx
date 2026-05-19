@@ -12,7 +12,6 @@ import MainTabBar from "./Screens/Home/MainTabBar";
 import MessageDetails from "./Screens/Home/MessageDetails";
 import { RecordScreen } from "./Screens/Home/Record";
 import { WrittenLetterScreen } from "./Screens/Home/WrittenLetterScreen";
-import Upgrade from "./Screens/More/Upgrade";
 import CreateTrustedContact from "./Screens/More/CreateTrustedContact";
 import { OnboardingScreen } from "./Screens/OnboardingScreen";
 import { SplashScreen } from "./Screens/SplashScreen";
@@ -25,7 +24,7 @@ export type AuthStackParamList = {
 };
 
 export type AppStackParamList = {
-    MainTabBar: { screen?: 'Home' | 'About' | 'Messages' | 'More' } | undefined;
+    MainTabBar: undefined;
     WrittenLetter: undefined;
     Calendar: { pendingMessage: any } | undefined;
     AVMessage: undefined;
@@ -33,7 +32,6 @@ export type AppStackParamList = {
     AllMessage: undefined;
     MessageDetails: { message: any };
     Access: undefined;
-    Upgrade: undefined;
     CreateTrustedContact: undefined;
 };
 
@@ -58,7 +56,6 @@ const AppStack = () => (
         <App.Screen name="AllMessage" component={AllMessage} />
         <App.Screen name="MessageDetails" component={MessageDetails} />
         <App.Screen name="Access" component={Access} />
-        <App.Screen name="Upgrade" component={Upgrade} />
         <App.Screen name="CreateTrustedContact" component={CreateTrustedContact} />
     </App.Navigator>
 )

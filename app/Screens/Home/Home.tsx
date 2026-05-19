@@ -1,9 +1,11 @@
 import { AppColors } from "@/app/color";
+import CircularProgress from "@/app/components/CircularProgress";
 import Header from "@/app/components/Header";
 import HeroBanner from "@/app/components/HeroBanner";
 import { useHomeViewModel } from "@/app/Hooks/useHomeViewModel";
 import { homeImages } from "@/app/image";
 import { fonts } from "@/FontFamily/Fonts";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import {
     Image,
@@ -13,20 +15,13 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
-import CircularProgress from "@/app/components/CircularProgress";
 
 export default function Home() {
     const {
         handleNavigateToAbout,
-        handleNavigateToTrustedContacts,
         handleNavigateToMessages,
-        handleNavigateToHealthcare,
-        handleNavigateToFuneral,
-        handleNavigateToLegalFinancial,
-        handleNavigateToSummary,
-        handleNavigateToUpgrade
     } = useHomeViewModel();
-
+    const navigation = useNavigation<any>();
     return (
         <ScrollView
             showsVerticalScrollIndicator={false}
@@ -44,7 +39,7 @@ export default function Home() {
                 {/* PROGRESS CARD */}
                 <TouchableOpacity
                     style={styles.progressCard}
-                    onPress={handleNavigateToTrustedContacts}
+                    onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
                     activeOpacity={0.7}
                 >
                     {/* PROGRESS */}
@@ -73,7 +68,7 @@ export default function Home() {
             <TouchableOpacity
                 activeOpacity={0.8}
                 style={styles.actionCard}
-                onPress={handleNavigateToTrustedContacts}
+                onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
             >
                 <View style={styles.actionLeft}>
                     <View style={styles.iconBox}>
@@ -93,7 +88,7 @@ export default function Home() {
                 </View>
                 <TouchableOpacity
                     style={styles.updateButton}
-                    onPress={handleNavigateToTrustedContacts}
+                    onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
                     activeOpacity={0.7}
                 >
                     <Text style={styles.updateText}>Update</Text>
@@ -103,7 +98,7 @@ export default function Home() {
             <TouchableOpacity
                 activeOpacity={0.8}
                 style={styles.actionCard}
-                onPress={handleNavigateToUpgrade}
+                onPress={() => navigation.navigate("More", { screen: "Upgrade" })}
             >
                 <View style={styles.actionLeft}>
                     <View style={styles.iconBox}>
@@ -123,7 +118,7 @@ export default function Home() {
                 </View>
                 <TouchableOpacity
                     style={[styles.updateButton, { backgroundColor: '#E4B5B6' }]}
-                    onPress={handleNavigateToUpgrade}
+                    onPress={() => navigation.navigate("More", { screen: "Upgrade" })}
                     activeOpacity={0.7}
                 >
                     <Text style={[styles.updateText, { color: '#000' }]}>Upgrade</Text>
@@ -157,7 +152,7 @@ export default function Home() {
 
                 <TouchableOpacity
                     style={styles.gridCard}
-                    onPress={handleNavigateToTrustedContacts}
+                    onPress={() => navigation.navigate("More", { screen: "TrustedContacts" })}
                     activeOpacity={0.7}
                 >
                     <View style={styles.gridTop}>
@@ -210,107 +205,107 @@ export default function Home() {
                 </TouchableOpacity>
             </TouchableOpacity>
 
-                {/* YOUR WISHES SECTION */}
-                <Text style={styles.sectionTitle}>
-                    YOUR WISHES
-                </Text>
+            {/* YOUR WISHES SECTION */}
+            <Text style={styles.sectionTitle}>
+                YOUR WISHES
+            </Text>
 
-                <TouchableOpacity
-                    style={[styles.listContainer, { marginBottom: 16 }]}
-                    onPress={handleNavigateToHealthcare}
-                    activeOpacity={0.7}
-                >
-                    <View style={styles.listItem}>
-                        <View style={styles.iconBox}>
-                            <Image
-                                source={homeImages.health}
-                                style={styles.listIcon}
-                            />
-                        </View>
-                        <View style={{ flex: 1, paddingRight: 10 }}>
-                            <Text style={styles.listTitle}>Healthcare</Text>
-                            <Text style={styles.listSubtitle}>Directives and wishes.</Text>
-                        </View>
+            <TouchableOpacity
+                style={[styles.listContainer, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate("More", { screen: "HelthCareWishes" })}
+                activeOpacity={0.7}
+            >
+                <View style={styles.listItem}>
+                    <View style={styles.iconBox}>
                         <Image
-                            source={homeImages.Right_Arrow}
-                            style={styles.listArrow}
+                            source={homeImages.health}
+                            style={styles.listIcon}
                         />
                     </View>
-                </TouchableOpacity>
+                    <View style={{ flex: 1, paddingRight: 10 }}>
+                        <Text style={styles.listTitle}>Healthcare</Text>
+                        <Text style={styles.listSubtitle}>Directives and wishes.</Text>
+                    </View>
+                    <Image
+                        source={homeImages.Right_Arrow}
+                        style={styles.listArrow}
+                    />
+                </View>
+            </TouchableOpacity>
 
-                <TouchableOpacity
-                    style={[styles.listContainer, { marginBottom: 16 }]}
-                    onPress={handleNavigateToFuneral}
-                    activeOpacity={0.7}
-                >
-                    <View style={styles.listItem}>
-                        <View style={styles.iconBox}>
-                            <Image
-                                source={homeImages.Funeral}
-                                style={styles.listIcon}
-                            />
-                        </View>
-                        <View style={{ flex: 1, paddingRight: 10 }}>
-                            <Text style={styles.listTitle}>Funeral</Text>
-                            <Text style={styles.listSubtitle}>Arrangements and preferences</Text>
-                        </View>
+            <TouchableOpacity
+                style={[styles.listContainer, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate("More", { screen: "FuneralPreferences" })}
+                activeOpacity={0.7}
+            >
+                <View style={styles.listItem}>
+                    <View style={styles.iconBox}>
                         <Image
-                            source={homeImages.Right_Arrow}
-                            style={styles.listArrow}
+                            source={homeImages.Funeral}
+                            style={styles.listIcon}
                         />
                     </View>
-                </TouchableOpacity>
+                    <View style={{ flex: 1, paddingRight: 10 }}>
+                        <Text style={styles.listTitle}>Funeral</Text>
+                        <Text style={styles.listSubtitle}>Arrangements and preferences</Text>
+                    </View>
+                    <Image
+                        source={homeImages.Right_Arrow}
+                        style={styles.listArrow}
+                    />
+                </View>
+            </TouchableOpacity>
 
-                <TouchableOpacity
-                    style={[styles.listContainer, { marginBottom: 16 }]}
-                    onPress={handleNavigateToLegalFinancial}
-                    activeOpacity={0.7}
-                >
-                    <View style={styles.listItem}>
-                        <View style={styles.iconBox}>
-                            <Image
-                                source={homeImages.bank}
-                                style={styles.listIcon}
-                            />
-                        </View>
-                        <View style={{ flex: 1, paddingRight: 10 }}>
-                            <Text style={styles.listTitle}>Legal & Financial</Text>
-                            <Text style={styles.listSubtitle}>Documents and accounts</Text>
-                        </View>
+            <TouchableOpacity
+                style={[styles.listContainer, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate("More", { screen: "LeagalFinancialInfo" })}
+                activeOpacity={0.7}
+            >
+                <View style={styles.listItem}>
+                    <View style={styles.iconBox}>
                         <Image
-                            source={homeImages.Right_Arrow}
-                            style={styles.listArrow}
+                            source={homeImages.bank}
+                            style={styles.listIcon}
                         />
                     </View>
-                </TouchableOpacity>
+                    <View style={{ flex: 1, paddingRight: 10 }}>
+                        <Text style={styles.listTitle}>Legal & Financial</Text>
+                        <Text style={styles.listSubtitle}>Documents and accounts</Text>
+                    </View>
+                    <Image
+                        source={homeImages.Right_Arrow}
+                        style={styles.listArrow}
+                    />
+                </View>
+            </TouchableOpacity>
 
-                {/* REVIEW SECTION */}
-                <Text style={styles.sectionTitle}>
-                    REVIEW
-                </Text>
+            {/* REVIEW SECTION */}
+            <Text style={styles.sectionTitle}>
+                REVIEW
+            </Text>
 
-                <TouchableOpacity
-                    style={[styles.listContainer, { marginBottom: 16 }]}
-                    onPress={handleNavigateToSummary}
-                    activeOpacity={0.7}
-                >
-                    <View style={styles.listItem}>
-                        <View style={styles.iconBox}>
-                            <Image
-                                source={homeImages.about}
-                                style={styles.listIcon}
-                            />
-                        </View>
-                        <View style={{ flex: 1, paddingRight: 10 }}>
-                            <Text style={styles.listTitle}>Summary</Text>
-                            <Text style={styles.listSubtitle}>Review your complete plan</Text>
-                        </View>
+            <TouchableOpacity
+                style={[styles.listContainer, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate("More", { screen: "Summary" })}
+                activeOpacity={0.7}
+            >
+                <View style={styles.listItem}>
+                    <View style={styles.iconBox}>
                         <Image
-                            source={homeImages.Right_Arrow}
-                            style={styles.listArrow}
+                            source={homeImages.about}
+                            style={styles.listIcon}
                         />
                     </View>
-                </TouchableOpacity>
+                    <View style={{ flex: 1, paddingRight: 10 }}>
+                        <Text style={styles.listTitle}>Summary</Text>
+                        <Text style={styles.listSubtitle}>Review your complete plan</Text>
+                    </View>
+                    <Image
+                        source={homeImages.Right_Arrow}
+                        style={styles.listArrow}
+                    />
+                </View>
+            </TouchableOpacity>
 
         </ScrollView >
     );

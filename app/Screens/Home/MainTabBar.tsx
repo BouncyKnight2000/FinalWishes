@@ -1,7 +1,7 @@
 import { AppColors } from "@/app/color";
 import { homeImages } from "@/app/image";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { useNavigation, CommonActions } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import {
   Image,
@@ -28,7 +28,7 @@ export default function MainTabBar() {
       <View style={{ flex: 1 }}>
         <Tab.Navigator
           initialRouteName="Home"
-          screenOptions={{ headerShown: false }}
+          screenOptions={{ headerShown: false, lazy: false }}
           tabBar={(props) => <CustomTabBar {...props} />} // 🔥 custom tab
         >
           <Tab.Screen name="Home" component={Home} />
@@ -63,7 +63,6 @@ const tabs = [
 
 function CustomTabBar({ state, navigation }: any) {
   const insets = useSafeAreaInsets();
-
   return (
     <View
       style={[
@@ -86,12 +85,8 @@ function CustomTabBar({ state, navigation }: any) {
               canPreventDefault: true,
             });
 
-            if (!event.defaultPrevented) {
-              if (route.name === 'More') {
-                navigation.navigate('More', { screen: 'MoreMain' });
-              } else if (!isFocused) {
-                navigation.navigate({ name: route.name, merge: true });
-              }
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate({ name: route.name, merge: true });
             }
           };
 
