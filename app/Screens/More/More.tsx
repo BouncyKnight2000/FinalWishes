@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     contentContainer: {
         paddingHorizontal: AppSpacing.horizontal,
         backgroundColor: AppColors.bgColor,
-
+        paddingBottom: 30,
     },
     heroSection: {
         backgroundColor: "#FFFFFF",

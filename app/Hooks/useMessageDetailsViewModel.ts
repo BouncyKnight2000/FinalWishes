@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Audio, Video } from 'expo-av';
-import { auth } from '../firebaseConfig';
+import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { db, auth } from '../firebaseConfig';
 
 export const useMessageDetailsViewModel = () => {
     const navigation = useNavigation();
@@ -17,9 +18,16 @@ export const useMessageDetailsViewModel = () => {
 
     const soundRef = useRef<Audio.Sound | null>(null);
     const videoRef = useRef<Video | null>(null);
+    const inputRef = useRef<any>(null);
+
     const [isReplaying, setIsReplaying] = useState(false);
     const [replayTime, setReplayTime] = useState(0);
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
+    const defaultBody = `Dear ${message.recipient ? message.recipient.split(' ')[0] : 'Michael'},\n\nAs you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.`;
+    const [isEditing, setIsEditing] = useState(false);
+    const [content, setContent] = useState(message.content || defaultBody);
+    const [saving, setSaving] = useState(false);
 
     // Clean up playback resources on unmount
     useEffect(() => {
@@ -38,6 +46,15 @@ export const useMessageDetailsViewModel = () => {
             navigation.goBack();
         }
     }, [message, navigation]);
+
+    // Auto-focus when editing starts
+    useEffect(() => {
+        if (isEditing) {
+            setTimeout(() => {
+                inputRef.current?.focus();
+            }, 100);
+        }
+    }, [isEditing]);
 
     const formatTime = (secs: number) => {
         const minutes = Math.floor(secs / 60);
@@ -94,6 +111,57 @@ export const useMessageDetailsViewModel = () => {
         }
     };
 
+    const handleEditToggle = async () => {
+        if (isEditing) {
+            if (!message.id) {
+                Alert.alert('Error', 'Cannot edit a message without a valid ID.');
+                return;
+            }
+            setSaving(true);
+            try {
+                const docRef = doc(db, 'messages', message.id);
+                await updateDoc(docRef, { content });
+                setIsEditing(false);
+                Alert.alert('Success', 'Message updated successfully.');
+            } catch (error) {
+                console.error('Error updating message: ', error);
+                Alert.alert('Error', 'Failed to save changes to Firestore.');
+            } finally {
+                setSaving(false);
+            }
+        } else {
+            setIsEditing(true);
+        }
+    };
+
+    const handleDelete = () => {
+        if (!message.id) {
+            Alert.alert('Error', 'Cannot delete a message without a valid ID.');
+            return;
+        }
+        Alert.alert(
+            'Delete Message',
+            'Are you sure you want to permanently delete this message?',
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Delete',
+                    style: 'destructive',
+                    onPress: async () => {
+                        try {
+                            const docRef = doc(db, 'messages', message.id);
+                            await deleteDoc(docRef);
+                            navigation.goBack();
+                        } catch (error) {
+                            console.error('Error deleting message: ', error);
+                            Alert.alert('Error', 'Failed to delete message from Firestore.');
+                        }
+                    }
+                }
+            ]
+        );
+    };
+
     const initials = message.recipient
         ? message.recipient.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()
         : 'MJ';
@@ -103,6 +171,7 @@ export const useMessageDetailsViewModel = () => {
         navigation,
         soundRef,
         videoRef,
+        inputRef,
         isReplaying,
         setIsReplaying,
         replayTime,
@@ -111,6 +180,12 @@ export const useMessageDetailsViewModel = () => {
         setIsVideoPlaying,
         formatTime,
         togglePlayback,
-        initials
+        initials,
+        isEditing,
+        content,
+        setContent,
+        saving,
+        handleEditToggle,
+        handleDelete
     };
 };

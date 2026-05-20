@@ -318,6 +318,7 @@ const styles = StyleSheet.create({
     contentContainer: {
         paddingHorizontal: 16,
         backgroundColor: AppColors.bgColor,
+        paddingBottom: 20,
     },
     heroCard: {
         borderRadius: 20,

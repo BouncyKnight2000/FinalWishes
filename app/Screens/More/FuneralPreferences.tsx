@@ -7,7 +7,7 @@ import { useFuneralPreferencesViewModel } from "@/app/Hooks/useFuneralPreference
 import { fonts } from "@/FontFamily/Fonts";
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function FuneralPreferences() {
   const {
@@ -48,13 +48,13 @@ export default function FuneralPreferences() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView
-        style={styles.keyboardAvoidingView}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <Header />
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={50}
+      style={styles.keyboardAvoidingView}
+    >
+      <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <Header />
 
           {/* Hero Banner */}
           <HeroBanner
@@ -335,9 +335,8 @@ export default function FuneralPreferences() {
             isDirty={isDirty}
           />
 
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -356,7 +355,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 40,
+    backgroundColor: AppColors.bgColor,
+    paddingBottom: 60,
   },
   sectionCard: {
     backgroundColor: "#FFFFFF",

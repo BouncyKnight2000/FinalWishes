@@ -94,7 +94,13 @@ export const useAboutViewModel = () => {
                     const data = docSnap.data();
                     if (data.name) setFullName(data.name);
                     if (data.location) setLocation(data.location);
-                    if (data.dob) setDob(data.dob);
+                    if (data.dob) {
+                        setDob(data.dob);
+                        const parsedDate = new Date(data.dob);
+                        if (!isNaN(parsedDate.getTime())) {
+                            setPickerDate(parsedDate);
+                        }
+                    }
                     if (data.lifeStory) setLifeStory(data.lifeStory);
                     if (data.mementos) setMementos(data.mementos);
                     if (data.people) setPeople(data.people);
@@ -148,8 +154,23 @@ export const useAboutViewModel = () => {
 
     // Date Picker States
     const [isDatePickerVisible, setIsDatePickerVisible] = useState(false);
-    const [pickerDate, setPickerDate] = useState(new Date(1980, 0, 1));
+    const [pickerDate, setPickerDateRaw] = useState(() => {
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        const defaultDate = new Date(1980, 0, 1);
+        return defaultDate > maxDate ? maxDate : defaultDate;
+    });
     const [isYearPicker, setIsYearPicker] = useState(false);
+
+    const setPickerDate = (date: Date) => {
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        if (date > maxDate) {
+            setPickerDateRaw(maxDate);
+        } else {
+            setPickerDateRaw(date);
+        }
+    };
 
     // Person Modal States
     const [isPersonModalVisible, setIsPersonModalVisible] = useState(false);

@@ -6,7 +6,7 @@ import { useHelthCareWishesViewModel } from "@/app/Hooks/useHelthCareWishesViewM
 import { fonts } from "@/FontFamily/Fonts";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function HelthCareWishes() {
   const {
@@ -59,13 +59,13 @@ export default function HelthCareWishes() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView
-        style={styles.keyboardAvoidingView}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <Header />
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={50}
+      style={styles.keyboardAvoidingView}
+    >
+      <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <Header />
 
           {/* Hero Banner */}
           <HeroBanner
@@ -249,9 +249,8 @@ export default function HelthCareWishes() {
             isDirty={isDirty}
           />
 
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -270,7 +269,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 40,
+    backgroundColor: AppColors.bgColor,
+    paddingBottom: 60,
   },
   sectionCard: {
     backgroundColor: "#FFFFFF",

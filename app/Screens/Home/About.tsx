@@ -106,6 +106,10 @@ export default function About() {
     const profileCompletionPercentage = Math.round((profileCompletedFields / PROFILE_TOTAL_FIELDS) * 100);
 
     const renderDatePickerModal = () => {
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        const maxYear = maxDate.getFullYear();
+
         const currentYear = pickerDate.getFullYear();
         const currentMonth = pickerDate.getMonth();
         const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -115,7 +119,10 @@ export default function About() {
         const calendarDays = Array(startOffset).fill(null).concat(Array.from({ length: daysInMonth }, (_, i) => i + 1));
 
         const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        const years = Array.from({ length: 120 }, (_, i) => new Date().getFullYear() - i);
+        const years = Array.from({ length: 120 }, (_, i) => maxYear - i);
+
+        const nextMonthDate = new Date(currentYear, currentMonth + 1, 1);
+        const isNextMonthDisabled = nextMonthDate > maxDate;
 
         return (
             <Modal visible={isDatePickerVisible} transparent animationType="fade">
@@ -135,7 +142,11 @@ export default function About() {
                                         <Feather name="chevron-down" size={16} color="#1A1A1A" />
                                     </TouchableOpacity>
 
-                                    <TouchableOpacity onPress={() => setPickerDate(new Date(currentYear, currentMonth + 1, 1))} style={{ padding: 5 }}>
+                                    <TouchableOpacity
+                                        onPress={() => !isNextMonthDisabled && setPickerDate(nextMonthDate)}
+                                        disabled={isNextMonthDisabled}
+                                        style={{ padding: 5, opacity: isNextMonthDisabled ? 0.3 : 1 }}
+                                    >
                                         <Feather name="chevron-right" size={24} color="#1A1A1A" />
                                     </TouchableOpacity>
                                 </View>
@@ -149,24 +160,28 @@ export default function About() {
                                 </View>
 
                                 <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-                                    {calendarDays.map((day, idx) => (
-                                        <TouchableOpacity
-                                            key={idx}
-                                            disabled={!day}
-                                            onPress={() => day && handleDateSelect(day)}
-                                            style={{
-                                                width: `${100 / 7}%`,
-                                                aspectRatio: 1,
-                                                justifyContent: 'center',
-                                                alignItems: 'center',
-                                            }}>
-                                            {day && (
-                                                <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
-                                                    <Text style={{ fontSize: 14, fontFamily: 'InterRegular', color: '#1A1A1A' }}>{day}</Text>
-                                                </View>
-                                            )}
-                                        </TouchableOpacity>
-                                    ))}
+                                    {calendarDays.map((day, idx) => {
+                                        const isDayDisabled = !day || new Date(currentYear, currentMonth, day) > maxDate;
+                                        return (
+                                            <TouchableOpacity
+                                                key={idx}
+                                                disabled={isDayDisabled}
+                                                onPress={() => day && handleDateSelect(day)}
+                                                style={{
+                                                    width: `${100 / 7}%`,
+                                                    aspectRatio: 1,
+                                                    justifyContent: 'center',
+                                                    alignItems: 'center',
+                                                    opacity: isDayDisabled ? 0.3 : 1,
+                                                }}>
+                                                {day && (
+                                                    <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#FFF5F5', justifyContent: 'center', alignItems: 'center' }}>
+                                                        <Text style={{ fontSize: 14, fontFamily: 'InterRegular', color: '#1A1A1A' }}>{day}</Text>
+                                                    </View>
+                                                )}
+                                            </TouchableOpacity>
+                                        );
+                                    })}
                                 </View>
                             </>
                         ) : (
@@ -369,7 +384,7 @@ export default function About() {
             style={{ flex: 1 }}
         >
             <ScrollView
-                contentContainerStyle={{ paddingHorizontal: 16, backgroundColor: AppColors.bgColor, }}
+                contentContainerStyle={{ paddingHorizontal: 16, backgroundColor: AppColors.bgColor, paddingBottom: 40 }}
                 showsVerticalScrollIndicator={false}
             >
                 <Header />

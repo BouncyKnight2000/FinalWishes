@@ -12,7 +12,8 @@ import {
     TouchableOpacity,
     View,
     StatusBar,
-    Alert
+    Alert,
+    TextInput
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { homeImages } from "@/app/image";
@@ -26,13 +27,20 @@ export default function MessageDetails() {
         navigation,
         soundRef,
         videoRef,
+        inputRef,
         isReplaying,
         replayTime,
         isVideoPlaying,
         setIsVideoPlaying,
         formatTime,
         togglePlayback,
-        initials
+        initials,
+        isEditing,
+        content,
+        setContent,
+        saving,
+        handleEditToggle,
+        handleDelete
     } = useMessageDetailsViewModel();
 
     return (
@@ -54,7 +62,11 @@ export default function MessageDetails() {
                             <Feather name="arrow-left" size={20} color="#ED9A9C" />
                         </TouchableOpacity>
                         
-                        <Text style={styles.headerTitle}>Written letter Details</Text>
+                        <Text style={styles.headerTitle}>
+                            {message.type === 'audio' ? 'Audio letter Details' : 
+                             message.type === 'video' ? 'Video letter Details' : 
+                             'Written letter Details'}
+                        </Text>
                         
                         <TouchableOpacity 
                             style={styles.headerButton}
@@ -105,17 +117,18 @@ export default function MessageDetails() {
                         {message.type === 'written' && (
                             /* IMAGE 1 DETAILS: Written Letter Body */
                             <View style={styles.letterBodyContainer}>
-                                {message.content ? (
-                                    <Text style={styles.letterText}>
-                                        {message.content}
-                                    </Text>
+                                {isEditing ? (
+                                    <TextInput
+                                        ref={inputRef}
+                                        value={content}
+                                        onChangeText={setContent}
+                                        multiline
+                                        style={styles.letterTextInput}
+                                    />
                                 ) : (
-                                    <>
-                                        <Text style={styles.letterTextBold}>Dear {message.recipient ? message.recipient.split(' ')[0] : 'Michael'},</Text>
-                                        <Text style={styles.letterText}>
-                                            As you embark on this new journey, I want you to remember a few things. College is not just about the grades you get, but the people you meet and the experiences you have.
-                                        </Text>
-                                    </>
+                                    <Text style={styles.letterText}>
+                                        {content}
+                                    </Text>
                                 )}
                             </View>
                         )}
@@ -211,23 +224,36 @@ export default function MessageDetails() {
 
                 {/* Bottom action bar */}
                 <View style={styles.bottomBarContainer}>
-                    <View style={styles.bottomBar}>
-                        <TouchableOpacity 
-                            style={styles.editButton}
-                            activeOpacity={0.85}
-                            onPress={() => Alert.alert('Edit Message', 'The edit feature is currently locked for secure delivery.')}
-                        >
-                            <Text style={styles.editButtonText}>Edit</Text>
-                        </TouchableOpacity>
+                    {message.type === 'written' ? (
+                        <View style={styles.bottomBar}>
+                            <TouchableOpacity 
+                                style={styles.editButton}
+                                activeOpacity={0.85}
+                                onPress={handleEditToggle}
+                                disabled={saving}
+                            >
+                                <Text style={styles.editButtonText}>{isEditing ? (saving ? 'Saving...' : 'Save') : 'Edit'}</Text>
+                            </TouchableOpacity>
 
-                        <TouchableOpacity 
-                            style={styles.deleteButton}
-                            activeOpacity={0.85}
-                            onPress={() => Alert.alert('Delete Message', 'The delete feature is currently locked for secure delivery.')}
-                        >
-                            <Feather name="trash-2" size={20} color="#1A1A1A" />
-                        </TouchableOpacity>
-                    </View>
+                            <TouchableOpacity 
+                                style={styles.deleteButton}
+                                activeOpacity={0.85}
+                                onPress={handleDelete}
+                            >
+                                <Feather name="trash-2" size={20} color="#1A1A1A" />
+                            </TouchableOpacity>
+                        </View>
+                    ) : (
+                        <View style={[styles.bottomBar, { backgroundColor: 'transparent', shadowOpacity: 0, elevation: 0, justifyContent: 'flex-end' }]}>
+                            <TouchableOpacity 
+                                style={styles.deleteButtonSquare}
+                                activeOpacity={0.85}
+                                onPress={handleDelete}
+                            >
+                                <Feather name="trash-2" size={20} color="#1A1A1A" />
+                            </TouchableOpacity>
+                        </View>
+                    )}
                 </View>
             </View>
         </SafeAreaView>
@@ -519,5 +545,30 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    deleteButtonSquare: {
+        width: 48,
+        height: 48,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#FAF0E6',
+        backgroundColor: '#FFFFFF',
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.04,
+        shadowRadius: 10,
+        elevation: 4,
+    },
+    letterTextInput: {
+        fontSize: 14,
+        fontFamily: fonts.InterRegular,
+        color: '#444444',
+        lineHeight: 22,
+        minHeight: 120,
+        textAlignVertical: 'top',
+        padding: 0,
+        margin: 0,
     }
 });
